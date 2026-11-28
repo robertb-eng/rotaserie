@@ -14,12 +14,13 @@
 - "I can't make it" from the staff phone; the manager can offer the shift to people who can work it.
 - Swaps, pickups, time off and availability.
 - Washington rules checked while building: meal breaks, rest between shifts, overtime, minors' hours, minimum wage (helpers, not legal advice).
+- Team chat: one room for the whole team, and a private thread between each person and the managers.
 - Hours and labor cost for the owner, a pay summary to download, an optional time clock.
 
 ## What it doesn't do
 - No payroll, tip payouts or point-of-sale connection. No GPS tracking.
 - No AI building the schedule; the one AI step is reading a setup photo, if the manager chooses it.
-- Store apps for iPhone and Android aren't out yet.
+- Store apps for iPhone, Android and Windows aren't out yet.
 
 ## Price
 - One price per location, unlimited staff, every feature included. Cancel any time in the app; data downloadable any time.

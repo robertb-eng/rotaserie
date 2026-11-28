@@ -15,12 +15,13 @@
 - "No puedo ir" desde el teléfono del empleado; el gerente puede ofrecer el turno a quienes pueden trabajarlo.
 - Cambios, turnos tomados, días libres y disponibilidad.
 - Se revisan las reglas de Washington mientras armas el horario: descansos para comer, descanso entre turnos, tiempo extra, horas de menores, salario mínimo (son ayudas, no asesoría legal).
+- Chat del equipo: una sala para todo el equipo y una conversación privada entre cada persona y los gerentes.
 - Horas y costo de mano de obra para el dueño, un resumen de pagos para descargar y la opción de marcar entrada y salida.
 
 ## Qué no hace
 - No hace nómina, no paga propinas ni se conecta a un punto de venta. No rastrea por GPS.
 - Ninguna IA arma el horario; el único paso con IA es leer una foto al configurar, si el gerente lo elige.
-- Las apps de tienda para iPhone y Android todavía no están disponibles.
+- Las apps de tienda para iPhone, Android y Windows todavía no están disponibles.
 
 ## Precio
 - Un precio por local, personal ilimitado, todas las funciones incluidas. Puedes cancelar cuando quieras desde la app y descargar los datos en cualquier momento.
