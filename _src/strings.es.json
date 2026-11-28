@@ -142,7 +142,7 @@
           "k": "Avisos",
           "title": "Avisos, no bloqueos.",
           "body": "Te avisa de tiempo extra, días libres, doble turno, poco descanso y días con poco personal mientras armas el horario. Tú decides qué hacer.",
-          "alt": "Las sugerencias del creador, incluida “Maya Torres: 48 h esta semana, 8 h extra a 1.5×”."
+          "alt": "Las sugerencias del creador, incluida “Maya Torres: 48 h esta semana, 8 h de tiempo extra a 1.5×”."
         },
         {
           "k": "Reglas laborales",
@@ -160,7 +160,7 @@
           "k": "Publicar",
           "title": "Publica y mira quién no lo ha visto.",
           "body": "A cada persona se le avisa qué cambió para ella, por correo y con un aviso al teléfono. Avisar a todos manda el horario completo otra vez.",
-          "alt": "Revisar y publicar: turnos, personas, horas y costo de mano de obra, nada urgente, y correo y avisos al teléfono marcados.",
+          "alt": "Publicar la semana: lo que Rotaserie todavía señala aparece por persona, con Mostrar, antes de Publicar horario.",
           "alt2": "“Avisar a todos”: mandar de nuevo el horario publicado a todo el equipo, por correo y aviso al teléfono."
         },
         {
@@ -174,7 +174,7 @@
           "title": "Ausencias.",
           "body": "“No puedo ir” te llega al momento, y puedes ofrecer el turno a quienes pueden trabajarlo.",
           "alt": "“No puedo ir” en el próximo turno de un empleado, con un motivo y Avisar a mi gerente.",
-          "alt2": "Buscar reemplazo después de una ausencia: las mejores personas para el turno del viernes de Sam, cada una con Asignar.",
+          "alt2": "Buscar reemplazo después de una ausencia: las personas que podrían tomar el turno del sábado de Sam, cada una con Asignar.",
           "cap": "Su teléfono",
           "cap2": "Tu teléfono"
         },
@@ -273,7 +273,7 @@
           "lang": "",
           "cap": "Disponibilidad",
           "sub": "cuándo pueden trabajar",
-          "alt": "La disponibilidad de un empleado: horas preferidas entre semana, no disponible los fines de semana."
+          "alt": "La disponibilidad de un empleado: horas preferidas el lunes, miércoles y viernes, no disponible el martes ni el jueves."
         },
         {
           "shot": "join-qr",

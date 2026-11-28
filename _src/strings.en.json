@@ -160,7 +160,7 @@
           "k": "Publish",
           "title": "Publish, and see who hasn't looked.",
           "body": "Each person is told what changed for them, by email and phone alert. Tell everyone sends the whole schedule again.",
-          "alt": "Review and publish: shifts, people, hours and labor cost, nothing urgent, and email and phone alerts ticked.",
+          "alt": "Publishing the week: what Rotaserie still flags is listed by person, with Show, before Publish schedule.",
           "alt2": "“Tell everyone”: send the whole published schedule to the team again, by email and phone alert."
         },
         {
@@ -174,7 +174,7 @@
           "title": "Call-outs.",
           "body": "“I can't make it” reaches you at once, and you can offer the shift to people who can work it.",
           "alt": "“I can't make it” on an employee's next shift, with a reason and Tell my manager.",
-          "alt2": "Find cover after a call-out: the best people to take Sam's Friday shift, each with Assign.",
+          "alt2": "Find cover after a call-out: the people who could take Sam's Saturday shift, each with Assign.",
           "cap": "Their phone",
           "cap2": "Your phone"
         },
@@ -273,7 +273,7 @@
           "lang": "",
           "cap": "Availability",
           "sub": "when they can work",
-          "alt": "An employee's availability: preferred hours on weekdays, not available on weekends."
+          "alt": "An employee's availability: preferred hours on Monday, Wednesday and Friday, not available on Tuesday or Thursday."
         },
         {
           "shot": "join-qr",
