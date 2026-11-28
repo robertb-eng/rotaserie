@@ -424,6 +424,8 @@ button.ph-btn.go{outline:2px solid var(--fill);outline-offset:3px}
 .ph-end.ok{border-top-color:var(--fill)}
 .ph-end p{font-size:var(--t-14)}
 .ph-nav.five{grid-template-columns:repeat(5,1fr)}
+.ph-nav.six{grid-template-columns:repeat(6,1fr)}
+.ph-nav.six span{padding-inline:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (prefers-reduced-motion:no-preference){.swap-phone .ph-body{animation:fadein var(--dur-state) var(--ease-out)}}
 
 /* staff */

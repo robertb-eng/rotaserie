@@ -18,7 +18,7 @@
       done: 'Shift trade approved', now: '{name} now works {gets} instead of {gives}.', both: 'Both people get an email.',
       declined: 'Trade declined.', declined2: 'Maya still has her shift. Nothing changed on the schedule.',
       denied: 'Shift trade not approved', denied2: 'They both keep their original shifts, and both are told.',
-      again: 'Start over', step: 'Step {n} of 4', home: 'Home', sched: 'Schedule', shifts: 'Shifts', me: 'Me', today: 'Today', team: 'Team', more: 'More'
+      again: 'Start over', step: 'Step {n} of 4', home: 'Home', sched: 'Schedule', shifts: 'Shifts', me: 'Me', chat: 'Chat', today: 'Today', team: 'Team', more: 'More'
     },
     es: {
       who: ['El teléfono de Maya', 'El teléfono de Maya', 'El teléfono de Diego', 'Tu teléfono', 'Listo'],
@@ -33,14 +33,15 @@
       done: 'Cambio de turno aprobado', now: '{name} ahora trabaja el {gets} en lugar del {gives}.', both: 'A las dos personas les llega un correo.',
       declined: 'Cambio rechazado.', declined2: 'Maya conserva su turno. No cambió nada en el horario.',
       denied: 'Cambio de turno no aprobado', denied2: 'Los dos mantienen sus turnos originales, y se les avisa a los dos.',
-      again: 'Empezar de nuevo', step: 'Paso {n} de 4', home: 'Inicio', sched: 'Horario', shifts: 'Turnos', me: 'Mi cuenta', today: 'Hoy', team: 'Equipo', more: 'Más'
+      again: 'Empezar de nuevo', step: 'Paso {n} de 4', home: 'Inicio', sched: 'Horario', shifts: 'Turnos', me: 'Mi cuenta', chat: 'Chat', today: 'Hoy', team: 'Equipo', more: 'Más'
     }
   };
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function top(L) { return '<div class="ph-top"><span class="ph-logo" aria-hidden="true"></span><b>Rotaserie</b><span>' + esc(L.forb) + '</span></div>'; }
   function navbar(L, mgr, on) {
-    var items = mgr ? [L.today, L.sched, L.requests, L.team, L.more] : [L.home, L.sched, L.shifts, L.me];
-    return '<div class="ph-nav' + (mgr ? ' five' : '') + '" aria-hidden="true">' + items.map(function (t, i) { return '<span' + (i === on ? ' class="on"' : '') + '>' + esc(t) + '</span>'; }).join('') + '</div>';
+    // (the app's tab bars: staff have Chat since Nov 26 2026, managers their own Chat tab since Nov 28 2026)
+    var items = mgr ? [L.today, L.sched, L.requests, L.chat, L.team, L.more] : [L.home, L.sched, L.shifts, L.chat, L.me];
+    return '<div class="ph-nav' + (mgr ? ' six' : ' five') + '" aria-hidden="true">' + items.map(function (t, i) { return '<span' + (i === on ? ' class="on"' : '') + '>' + esc(t) + '</span>'; }).join('') + '</div>';
   }
   function tag(L) { return ' <span class="ph-role s0">' + esc(L.role) + '</span>'; }
   function go(label, to, gold) { return '<button type="button" class="ph-btn' + (gold ? ' gold go' : '') + '" data-swap-to="' + to + '">' + esc(label) + '</button>'; }
