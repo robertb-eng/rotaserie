@@ -31,7 +31,8 @@
     "contact": "Email Robert",
     "copy": "TICO VENTURES LLC · Shoreline, Washington",
     "zoom_aria": "Screenshot",
-    "zoom_close": "Close"
+    "zoom_close": "Close",
+    "storefront": "Websites for local businesses"
   },
   "home": {
     "hero": {
@@ -587,6 +588,82 @@
       "description": "This page isn't on the schedule.",
       "og_title": "Page not found · Rotaserie",
       "og_description": ""
+    },
+    "storefront": {
+      "title": "Rotaserie Storefront · Websites for local businesses",
+      "description": "A website made for your business, not a template, for small businesses in Spokane and Shoreline. $399 plus tax to build, $49 a month, and nothing to pay until you like it.",
+      "og_title": "Rotaserie Storefront · Websites for local businesses",
+      "og_description": "A website made for your business, not a template. Nothing to pay until you like it.",
+      "s": {
+        "label": "Rotaserie Storefront",
+        "title_a": "A website made for your business,",
+        "title_b": "not a template.",
+        "lead": "For small businesses in Spokane and Shoreline. We build your site first, and you pay nothing until you like it.",
+        "text": "Text Robert",
+        "call": "Call 425-414-0518",
+        "samples_label": "Samples",
+        "samples_title": "Three made-up businesses, three different sites.",
+        "samples_lead": "These businesses don't exist. Each site is designed around its own place: its sign, its room, its menu. Open one on your phone.",
+        "open": "Open the sample",
+        "samples": [
+          {
+            "name": "Lilac Street Café",
+            "what": "A café. The shopfront follows the time of day, from the ovens at dawn to the chairs up at night.",
+            "img": "lilac",
+            "href": "https://sites.rotaserie.com/lilac-street-cafe/",
+            "alt": "The Lilac Street Café sample on a phone: a drawn shopfront with the name in gold on the window"
+          },
+          {
+            "name": "Nettleton Barber Co.",
+            "what": "A barbershop. The pole turns as you scroll, and the prices are painted on a board.",
+            "img": "nettleton",
+            "href": "https://sites.rotaserie.com/nettleton-barber-co/",
+            "alt": "The Nettleton Barber Co. sample on a phone: the name in navy and red beside a barber pole"
+          },
+          {
+            "name": "Wren Nail Studio",
+            "what": "A nail studio. Tap a bottle of polish and the whole page wears its color.",
+            "img": "wren",
+            "href": "https://sites.rotaserie.com/wren-nail-studio/",
+            "alt": "The Wren Nail Studio sample on a phone: shelves of polish bottles under the words Pick a color"
+          }
+        ],
+        "how_label": "How it works",
+        "how_title": "Three steps, and about ten minutes of your time.",
+        "steps": [
+          {
+            "k": "We build it first",
+            "body": "We make your site from what's public about your business and show it to you before you pay anything."
+          },
+          {
+            "k": "You say yes",
+            "body": "We finish it with your photos and your words, put it on your own web address and link it from your Google listing, usually within two days."
+          },
+          {
+            "k": "You text us changes",
+            "body": "New hours, a new price, this week's special: text it and it's done within two working days. Up to 4 changes a month are included."
+          }
+        ],
+        "own_label": "It's yours",
+        "own_title": "Your site, at your own address.",
+        "own_lead": "We register your web address in your name and look after everything else.",
+        "checks": [
+          "No contract. Cancel any time.",
+          "If you leave, we hand your web address over for free.",
+          "No account to make, no password, nothing to install.",
+          "Something bigger, like a new section or a new look: we tell you the price before we start."
+        ],
+        "price_label": "The price",
+        "price_build": "$399",
+        "price_build_note": "plus tax, to build your site and put it live.",
+        "price_month": "$49 a month",
+        "price_month_note": "to keep it running, your web address included, with up to 4 changes a month.",
+        "price_free": "Nothing to pay until you like it.",
+        "end_title_a": "Want to see",
+        "end_title_b": "yours?",
+        "end_lead": "Text or call Robert, and we'll show you a site made for your business.",
+        "mail": "Email Robert"
+      }
     }
   },
   "prev": "Back",
