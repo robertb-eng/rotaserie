@@ -688,3 +688,17 @@ html:not(.js) .ttb-text{pointer-events:none}
 }
 /* the swipe rows' scrollbars in the page's own colours */
 .tiles,.phones{scrollbar-color:var(--n-line-2) transparent}
+
+/* Rotaserie Storefront page: the samples, each a phone screenshot that opens the sample; the price card */
+.samples{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-6);grid-template-columns:1fr}
+.samples li{display:grid;gap:8px;align-content:start}
+.samples img{display:block;width:100%;height:auto;max-width:300px;border:1px solid var(--n-line-2);border-radius:var(--r-3);box-shadow:var(--sh-2)}
+.samples b{font-size:var(--t-21);margin-top:var(--sp-2)}
+.samples p{color:var(--muted)}
+.sample-open{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.sample-open svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.price-card{align-self:start;display:grid;gap:4px;padding:var(--sp-4);border:1px solid var(--n-line-2);border-radius:var(--r-2);background:var(--n-surface);box-shadow:var(--sh-1)}
+.price-big{font-size:var(--t-40);font-weight:700;line-height:1.1;margin-top:var(--sp-2)}
+.price-card p:not(.label):not(.price-big){color:var(--muted)}
+.price-card .price-free{margin-top:var(--sp-3);padding-top:var(--sp-2);border-top:1px solid var(--n-line-2);color:var(--ink);font-weight:600}
+@media (min-width:720px){.samples{grid-template-columns:repeat(3,minmax(0,1fr))}}

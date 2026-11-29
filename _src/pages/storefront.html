@@ -1,0 +1,69 @@
+<!--meta
+{
+  "sitemap_order": 30
+}
+-->
+
+<section class="page-hero">
+  <div class="wrap page-hero-in">
+    <p class="label">{{s.label}}</p>
+    <h1>{{s.title_a}} <em>{{s.title_b}}</em></h1>
+    <p class="lead">{{s.lead}}</p>
+    <div class="actions"><a class="btn btn-big" href="sms:+14254140518">{{s.text}}</a><a class="btn btn-big btn-ghost" href="tel:+14254140518">{{s.call}}</a></div>
+  </div>
+</section>
+
+<section class="sec" id="samples">
+  <div class="wrap">
+    <header class="sec-head"><p class="label"><span class="idx">01</span>{{s.samples_label}}</p><h2>{{s.samples_title}}</h2><p class="lead">{{s.samples_lead}}</p></header>
+    <ul class="samples">
+      {{#each s.samples}}<li>
+        <a href="{{href}}" target="_blank" rel="noopener"><img src="{{base}}img/storefront/{{img}}.webp" width="780" height="1688" loading="lazy" decoding="async" alt="{{alt}}"></a>
+        <b>{{name}}</b>
+        <p>{{what}}</p>
+        <a class="sample-open" href="{{href}}" target="_blank" rel="noopener">{{s.open}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="how">
+  <div class="wrap">
+    <header class="sec-head"><p class="label"><span class="idx">02</span>{{s.how_label}}</p><h2>{{s.how_title}}</h2></header>
+    <div class="values">
+      {{#each s.steps}}<div><p class="label"><span class="idx">{{@nn}}</span></p><b>{{k}}</b><p>{{body}}</p></div>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="yours">
+  <div class="wrap split">
+    <div>
+      <header class="sec-head"><p class="label"><span class="idx">03</span>{{s.own_label}}</p><h2>{{s.own_title}}</h2><p class="lead">{{s.own_lead}}</p></header>
+      <ul class="checks">{{#each s.checks}}<li>{{this}}</li>{{/each}}</ul>
+    </div>
+    <div class="price-card">
+      <p class="label">{{s.price_label}}</p>
+      <p class="price-big">{{s.price_build}}</p>
+      <p>{{s.price_build_note}}</p>
+      <p class="price-big">{{s.price_month}}</p>
+      <p>{{s.price_month_note}}</p>
+      <p class="price-free">{{s.price_free}}</p>
+    </div>
+  </div>
+</section>
+
+<section class="start end" id="start">
+  <div class="wrap start-in">
+    <div class="start-text">
+      <h2 class="display">{{s.end_title_a}} <em>{{s.end_title_b}}</em></h2>
+      <p class="lead">{{s.end_lead}}</p>
+      <div class="actions">
+        <a class="btn btn-big" href="sms:+14254140518">{{s.text}}</a>
+        <a class="btn btn-big btn-ghost" href="mailto:{{email}}?subject=Rotaserie%20Storefront">{{s.mail}}</a>
+      </div>
+    </div>
+  </div>
+</section>
