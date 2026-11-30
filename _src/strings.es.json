@@ -12,6 +12,7 @@
     "staff": "Para el equipo",
     "pricing": "Precio",
     "faq": "Preguntas",
+    "websites": "Sitios web",
     "about": "Quiénes somos",
     "menu": "Menú",
     "theme": "Cambiar entre claro y oscuro",
@@ -33,6 +34,12 @@
     "zoom_aria": "Captura de pantalla",
     "zoom_close": "Cerrar",
     "storefront": "Sitios web para negocios locales"
+  },
+  "promo": {
+    "new": "Nuevo",
+    "text": "Rotaserie Storefront hace sitios web para negocios locales, y no pagas nada hasta que el tuyo te guste.",
+    "link": "Ver los ejemplos (en inglés)",
+    "short": "Sitios web para negocios locales."
   },
   "home": {
     "hero": {
@@ -512,6 +519,14 @@
       "whose": "El teléfono de",
       "phone_note": "Su teléfono muestra la misma semana. Agrega o mueve un turno y aquí también cambia.",
       "week_label": "Harbor Street Bistro · 16 – 22 nov"
+    },
+    "storefront": {
+      "label": "Rotaserie Storefront",
+      "title_a": "Sitios web para negocios locales,",
+      "title_b": "hechos uno por uno.",
+      "lead": "Primero hacemos tu sitio con lo que es público de tu negocio, y no pagas nada hasta que te guste. Después son $399 más impuestos por hacerlo y $49 al mes por mantenerlo funcionando. Cancelas cuando quieras.",
+      "go": "Ver Rotaserie Storefront (en inglés)",
+      "alt": "Un sitio web de ejemplo en un teléfono"
     }
   },
   "langbar": {

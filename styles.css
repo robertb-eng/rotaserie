@@ -83,6 +83,21 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .nav-links{display:flex;align-items:center;gap:4px;margin-left:auto}
 .nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);font-weight:600;text-decoration:none;border-radius:var(--r-1)}
 .nav-links a:hover{background:var(--sel);color:var(--accent)}
+/* (seven links in Spanish fill the bar: each stays on one line, and the gaps close up before the bar runs out of room) */
+.nav-links a,.nav-cta .btn{white-space:nowrap}
+@media (max-width:1499px){[lang="es"] .nav .btn-sm .cta-long{display:none}[lang="es"] .nav .btn-sm .cta-short{display:inline}}
+@media (max-width:1439px){.nav-links{gap:0}.nav-links a{padding:0 9px}}
+@media (max-width:1279px){.nav-links a{padding:0 7px}}
+/* (in Spanish the seven links only fit from 1280px: narrower, they fold into the menu button, as they do below 1024px) */
+@media (min-width:1024px) and (max-width:1279px){
+  html[lang="es"] .nav-cta{margin-left:auto}
+  html[lang="es"].js .menu-btn{display:inline-grid}
+  html[lang="es"].js .nav-links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px var(--gutter) 16px;background:var(--n-bg);border-bottom:1px solid var(--n-line-2);box-shadow:var(--sh-3)}
+  html[lang="es"].js .nav.open .nav-links{display:flex}
+  html[lang="es"].js .nav-links a{min-height:48px;padding:0 4px;border-bottom:1px solid var(--n-line);font-size:var(--t-18)}
+  html[lang="es"]:not(.js) .nav-in{flex-wrap:wrap}
+  html[lang="es"]:not(.js) .nav-links{order:3;width:100%;margin:0;overflow-x:auto}
+}
 .nav-cta{display:flex;align-items:center;gap:8px}
 .theme-btn .moon{display:none}
 :root[data-theme=dark] .theme-btn .sun{display:none}
@@ -703,3 +718,21 @@ html:not(.js) .ttb-text{pointer-events:none}
 .price-card .price-free{margin-top:var(--sp-3);padding-top:var(--sp-2);border-top:1px solid var(--n-line-2);color:var(--ink);font-weight:600}
 .price-terms{margin-top:12px;font-size:var(--t-14)}.price-terms a{color:inherit}
 @media (min-width:720px){.samples{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Rotaserie Storefront: a strip above the top bar on every page but its own, and a section under the home hero */
+.promo{margin:0;background:var(--ink);color:var(--n-bg);font-size:var(--t-14);text-align:center}
+.promo a{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px;min-height:44px;padding:6px var(--gutter);color:inherit;text-decoration:none}
+.promo b{font-weight:700;color:var(--fill)}
+.promo-go{font-weight:700;text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
+.promo a:hover .promo-go{text-decoration-thickness:2px}
+body.sf .promo{display:none}
+.promo-short{display:none}
+@media (max-width:699px){.promo-text{display:none}.promo-short{display:inline}}
+.sf-home-in{display:grid;gap:var(--sp-6);align-items:center}
+.sf-home h2{margin-top:var(--sp-2)}
+.sf-home .lead{margin-top:var(--sp-3);max-width:34em}
+.sf-home .actions{margin-top:var(--sp-4)}
+.sf-home-phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);max-width:560px}
+.sf-home-phones img{display:block;width:100%;height:auto;border:1px solid var(--n-line-2);border-radius:var(--r-3);box-shadow:var(--sh-2)}
+.sf-home-phones img:nth-child(2){transform:translateY(-18px)}
+@media (min-width:960px){.sf-home-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-8)}}
