@@ -83,6 +83,21 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .nav-links{display:flex;align-items:center;gap:4px;margin-left:auto}
 .nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);font-weight:600;text-decoration:none;border-radius:var(--r-1)}
 .nav-links a:hover{background:var(--sel);color:var(--accent)}
+/* (seven links in Spanish fill the bar: each stays on one line, and the gaps close up before the bar runs out of room) */
+.nav-links a,.nav-cta .btn{white-space:nowrap}
+@media (max-width:1499px){[lang="es"] .nav .btn-sm .cta-long{display:none}[lang="es"] .nav .btn-sm .cta-short{display:inline}}
+@media (max-width:1439px){.nav-links{gap:0}.nav-links a{padding:0 9px}}
+@media (max-width:1279px){.nav-links a{padding:0 7px}}
+/* (in Spanish the seven links only fit from 1280px: narrower, they fold into the menu button, as they do below 1024px) */
+@media (min-width:1024px) and (max-width:1279px){
+  html[lang="es"] .nav-cta{margin-left:auto}
+  html[lang="es"].js .menu-btn{display:inline-grid}
+  html[lang="es"].js .nav-links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px var(--gutter) 16px;background:var(--n-bg);border-bottom:1px solid var(--n-line-2);box-shadow:var(--sh-3)}
+  html[lang="es"].js .nav.open .nav-links{display:flex}
+  html[lang="es"].js .nav-links a{min-height:48px;padding:0 4px;border-bottom:1px solid var(--n-line);font-size:var(--t-18)}
+  html[lang="es"]:not(.js) .nav-in{flex-wrap:wrap}
+  html[lang="es"]:not(.js) .nav-links{order:3;width:100%;margin:0;overflow-x:auto}
+}
 .nav-cta{display:flex;align-items:center;gap:8px}
 .theme-btn .moon{display:none}
 :root[data-theme=dark] .theme-btn .sun{display:none}
