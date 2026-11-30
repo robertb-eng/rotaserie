@@ -701,4 +701,5 @@ html:not(.js) .ttb-text{pointer-events:none}
 .price-big{font-size:var(--t-40);font-weight:700;line-height:1.1;margin-top:var(--sp-2)}
 .price-card p:not(.label):not(.price-big){color:var(--muted)}
 .price-card .price-free{margin-top:var(--sp-3);padding-top:var(--sp-2);border-top:1px solid var(--n-line-2);color:var(--ink);font-weight:600}
+.price-terms{margin-top:12px;font-size:var(--t-14)}.price-terms a{color:inherit}
 @media (min-width:720px){.samples{grid-template-columns:repeat(3,minmax(0,1fr))}}

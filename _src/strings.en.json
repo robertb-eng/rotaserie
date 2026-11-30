@@ -662,8 +662,15 @@
         "end_title_a": "Want to see",
         "end_title_b": "yours?",
         "end_lead": "Text or call Robert, and we'll show you a site made for your business.",
-        "mail": "Email Robert"
+        "mail": "Email Robert",
+        "terms_link": "Read the terms"
       }
+    },
+    "storefront-terms": {
+      "title": "Rotaserie Storefront · The terms",
+      "description": "Rotaserie Storefront's terms in plain words: what you get, what it costs, cancelling any time, and what's yours.",
+      "og_title": "Rotaserie Storefront · The terms",
+      "og_description": "What you get, what it costs, and what's yours."
     }
   },
   "prev": "Back",
