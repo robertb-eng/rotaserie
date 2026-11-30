@@ -35,6 +35,12 @@
     "zoom_close": "Close",
     "storefront": "Websites for local businesses"
   },
+  "promo": {
+    "new": "New",
+    "text": "Rotaserie Storefront builds websites for local businesses, and you pay nothing until you like yours.",
+    "link": "See the samples",
+    "short": "Websites for local businesses."
+  },
   "home": {
     "hero": {
       "label": "Small business scheduling, for teams of any size",
@@ -513,6 +519,14 @@
       "whose": "Whose phone",
       "phone_note": "Their phone shows the same week. Add or move a shift and it changes here too.",
       "week_label": "Harbor Street Bistro · Nov 16 – 22"
+    },
+    "storefront": {
+      "label": "Rotaserie Storefront",
+      "title_a": "Websites for local businesses,",
+      "title_b": "made one at a time.",
+      "lead": "We build your site first, from what's public about your business, and you pay nothing until you like it. Then it's $399 plus tax to build and $49 a month to keep it running. Cancel any time.",
+      "go": "See Rotaserie Storefront",
+      "alt": "A sample website on a phone"
     }
   },
   "langbar": {
