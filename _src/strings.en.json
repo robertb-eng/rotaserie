@@ -678,7 +678,12 @@
         "end_title_b": "yours?",
         "end_lead": "Text or call Robert, and we'll show you a site made for your business.",
         "mail": "Email Robert",
-        "terms_link": "Read the terms"
+        "terms_link": "Read the terms",
+        "order_q": "Seen your preview and like it?",
+        "order": "Order your site",
+        "order_note": "$448 plus tax today: $399 to build and your first month. Then $49 a month plus tax. Checkout is by Stripe.",
+        "order_end": "Order it here.",
+        "order_url": "https://buy.stripe.com/28E14nfh28m865H7Xc2Fa01"
       }
     },
     "storefront-terms": {
