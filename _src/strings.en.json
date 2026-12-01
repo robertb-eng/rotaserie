@@ -524,7 +524,7 @@
       "label": "Rotaserie Storefront",
       "title_a": "Websites for local businesses,",
       "title_b": "made one at a time.",
-      "lead": "We build your site first, from what's public about your business, and you pay nothing until you like it. Then it's $399 plus tax to build and $49 a month to keep it running. Cancel any time.",
+      "lead": "We build your site first, from what's public about your business, and you pay nothing until you like it. Then it's $399 plus tax to build and $49 a month plus tax to keep it running. Cancel any time.",
       "go": "See Rotaserie Storefront",
       "alt": "A sample website on a phone"
     }
@@ -606,7 +606,7 @@
     },
     "storefront": {
       "title": "Rotaserie Storefront · Websites for local businesses",
-      "description": "A website made for your business, not a template, for small businesses in Spokane and Shoreline. $399 plus tax to build, $49 a month, and nothing to pay until you like it.",
+      "description": "A website made for your business, not a template, for small businesses in Spokane and Shoreline. $399 plus tax to build, $49 a month plus tax, and nothing to pay until you like it.",
       "og_title": "Rotaserie Storefront · Websites for local businesses",
       "og_description": "A website made for your business, not a template. Nothing to pay until you like it.",
       "s": {
@@ -672,7 +672,7 @@
         "price_build": "$399",
         "price_build_note": "plus tax, to build your site and put it live.",
         "price_month": "$49 a month",
-        "price_month_note": "to keep it running, your web address included, with up to 4 changes a month.",
+        "price_month_note": "plus tax, to keep it running, your web address included, with up to 4 changes a month.",
         "price_free": "Nothing to pay until you like it.",
         "end_title_a": "Want to see",
         "end_title_b": "yours?",
