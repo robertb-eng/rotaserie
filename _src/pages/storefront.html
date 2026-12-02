@@ -52,6 +52,11 @@
       <p class="price-big">{{s.price_month}}</p>
       <p>{{s.price_month_note}}</p>
       <p class="price-free">{{s.price_free}}</p>
+      <div class="price-order">
+        <p class="price-order-q">{{s.order_q}}</p>
+        <a class="btn btn-big" href="{{s.order_url}}">{{s.order}}</a>
+        <p>{{s.order_note}}</p>
+      </div>
       <p class="price-terms"><a href="{{to.storefront-terms}}">{{s.terms_link}}</a></p>
     </div>
   </div>
@@ -66,6 +71,7 @@
         <a class="btn btn-big" href="sms:+14254140518">{{s.text}}</a>
         <a class="btn btn-big btn-ghost" href="mailto:{{email}}?subject=Rotaserie%20Storefront">{{s.mail}}</a>
       </div>
+      <p class="end-order">{{s.order_q}} <a href="{{s.order_url}}">{{s.order_end}}</a></p>
     </div>
   </div>
 </section>
