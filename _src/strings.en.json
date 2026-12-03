@@ -648,6 +648,24 @@
             "what": "Spanish and English on one page: how the bakery's day goes, what's in the case, cake orders and weekend tamales.",
             "href": "https://sites.rotaserie.com/panaderia-la-charola/",
             "alt": "The Panadería La Charola sample on a phone: baskets of pan dulce above the name in cream on cactus green, the hours and the Llamar button"
+          },
+          {
+            "name": "Nettleton Barber Co.",
+            "kind": "A barbershop in West Central",
+            "fan": false,
+            "img": "nettleton",
+            "what": "Open now, Call and Directions come first, and the prices sit on a painted board like the one on the shop wall.",
+            "href": "https://sites.rotaserie.com/nettleton-barber-co/",
+            "alt": "The Nettleton Barber Co. sample on a phone: the name in white and red on navy beside a barber pole, Open now and a Call button"
+          },
+          {
+            "name": "Wren Nail Studio",
+            "kind": "A nail studio on the South Hill",
+            "fan": false,
+            "img": "wren",
+            "what": "Tap a bottle of polish and the whole page wears its color, with Call and Text right under it.",
+            "href": "https://sites.rotaserie.com/wren-nail-studio/",
+            "alt": "The Wren Nail Studio sample on a phone: shelves of polish bottles with Spokane names under the words Pick a color, and a Call button"
           }
         ],
         "how_title": "Your part takes about ten minutes, all by text.",
