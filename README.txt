@@ -40,6 +40,7 @@ WHAT'S HERE
   tokens.css    the app's colours, type, shapes and motion, copied from the app's stylesheet: change a value there
                 and only there
   styles.css    the layout and components (light and dark, phone to wide screen)
+  storefront.css  the Rotaserie Storefront page's own look, loaded by that page only (its meta: "page_css")
   site.js       light/dark switch, the phone menu, the film player, early access form, screenshot zoom
   demo/         the demos: state.js (the made-up sample week they share), read.js (reads and draws typed lines),
                 ttb.js (the Type to Build pane), week.js (the week you can move shifts on, and the phone),
@@ -47,6 +48,8 @@ WHAT'S HERE
   vendor/       typebuild.js: the app's own Type to Build parser, copied byte for byte (never edit it here);
                 typebuild.version records the app commit and the file's SHA-256
   fonts/        the app's fonts (Atkinson Hyperlegible Next and Mono), self-hosted. Licenses in fonts/OFL.txt
+                and Fraunces (fraunces.woff2, the Storefront page's headings; licence in fonts/OFL-Fraunces.txt)
+  img/storefront/  the Storefront page's pictures: what each is and which are stand-ins, in its README.txt
   img/app/      real screenshots of the app with the made-up "Harbor Street Bistro" demo:
                 <screen>-<en|es>-<light|dark>-<pixel width>.webp and .avif
   img/film/     the film, its posters, captions (WebVTT) and chapter times

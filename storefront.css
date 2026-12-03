@@ -1,0 +1,183 @@
+/* Rotaserie Storefront page (storefront.html) only: loaded by that page alone, so nothing here touches another page.
+   A showroom on warm dark for the samples, then plain paper (following light or dark) for how it works, who makes it,
+   the price and the questions. Display face: Fraunces (fonts/fraunces.woff2, SIL OFL, fonts/OFL-Fraunces.txt). */
+
+@font-face{font-family:"Fraunces SR";src:url(fonts/fraunces.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+
+body.sfp{--display:"Fraunces SR",Georgia,"Times New Roman",serif;
+  --d-bg:#1d1712;--d-raise:#271f19;--d-ledge:#33271e;--d-line:rgba(244,236,224,.14);--d-ink:#f4ece0;--d-muted:#cbbfae;
+  --gold:#f2a33a;--gold-edge:#d98a1f;--gold-ink:#2b1404}
+body.sfp::before{background:var(--n-bg)}  /* (no gold wash behind this page) */
+
+/* the top bar sits on the showroom: dark in both themes */
+body.sfp .nav{--glass:rgba(29,23,18,.92);--glass-line:rgba(244,236,224,.12);--ink:#f4ece0;--muted:#cbbfae;--n-bg:#1d1712;--n-surface:#271f19;
+  --n-sunk:#221b16;--n-line:rgba(244,236,224,.12);--n-line-2:rgba(244,236,224,.24);--sel:rgba(242,163,58,.16);--accent:#f4bb63;--focus:#f4bb63;color-scheme:dark}
+
+/* ---------- shared pieces ---------- */
+.sr-dark,.sr-end{--ink:var(--d-ink);--muted:var(--d-muted);--accent:#f4bb63;--focus:#f4bb63;--n-line:var(--d-line);
+  background:var(--d-bg);color:var(--d-ink);color-scheme:dark}
+body.sfp main h2,body.sfp main h3,body.sfp main h1{font-family:var(--display);font-weight:600;letter-spacing:-.012em;text-wrap:balance}
+body.sfp main h2{font-size:clamp(30px,2.4vw + 18px,52px);line-height:1.06}
+.sr-lead{font-size:var(--t-18);line-height:1.55;color:var(--muted);text-wrap:pretty;max-width:36em}
+.sr-acts{display:flex;flex-wrap:wrap;gap:12px}
+.sr-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:var(--r-2);font-size:var(--t-18);font-weight:700;line-height:1.2;text-align:center;text-decoration:none;
+  transition:background-color var(--dur-out) var(--ease-out),border-color var(--dur-out) var(--ease-out),transform var(--dur-press) var(--ease-out)}
+.sr-btn:active{transform:translateY(1px)}
+.sr-btn-fill{background:var(--gold);border:1px solid var(--gold-edge);color:var(--gold-ink)}
+.sr-btn-fill:hover{background:#f4b158}
+.sr-btn-line{background:transparent;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);color:var(--ink)}
+.sr-btn-line:hover{border-color:var(--ink)}
+.sr-vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sr-dark ::selection,.sr-end ::selection{background:var(--gold);color:var(--gold-ink)}
+
+/* a phone: a dark case around the screenshot, sized by --w */
+.sr-phone{display:block;width:var(--w,220px);padding:calc(var(--w) * .035);background:#0c0a08;border-radius:calc(var(--w) * .15);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 calc(var(--w) * .1) calc(var(--w) * .16) calc(var(--w) * -.06) rgba(0,0,0,.65)}
+.sr-phone img{display:block;width:100%;height:auto;border-radius:calc(var(--w) * .12);background:#2a221b}
+
+/* ---------- the first screen: the words, and three samples standing on a shelf ---------- */
+.sr-hero{padding-block:clamp(40px,6vw,104px) clamp(56px,6vw,96px);
+  background:radial-gradient(52% 62% at 76% 46%,#2b2119 0,rgba(43,33,25,0) 100%)}
+.sr-hero-in{display:grid;gap:clamp(48px,6vw,72px);align-items:center}
+.sr-hero h1{font-size:clamp(40px,3.3vw + 22px,76px);line-height:1.03;max-width:11.5em}
+.sr-hero .sr-lead{margin-top:var(--sp-3)}
+.sr-hero .sr-acts{margin-top:var(--sp-4)}
+.sr-price-line{margin-top:var(--sp-2);color:var(--muted);font-size:var(--t-16)}
+
+.sr-shelf{--ledge:84px;--board:14px;container-type:inline-size;position:relative;list-style:none;margin:0;padding:0;display:flex;justify-content:center;align-items:flex-end;gap:3cqi;max-width:640px;width:100%;justify-self:center}
+/* the shelf board the phones stand on; the labels sit under it, on the wall */
+.sr-shelf::before{content:"";position:absolute;left:-5%;right:-5%;bottom:calc(var(--ledge) - var(--board));height:var(--board);border-top:1px solid rgba(255,226,190,.28);border-radius:1px;
+  background:linear-gradient(#4a3829,#2f241b);box-shadow:0 16px 26px -12px rgba(0,0,0,.75)}
+.sr-shelf li{--w:28cqi;position:relative;display:flex}
+.sr-shelf li:nth-child(2){--w:34cqi;z-index:1}
+.sr-shelf a{display:flex;flex-direction:column;align-items:center;color:inherit;text-decoration:none}
+.sr-shelf .sr-phone{position:relative;z-index:1}
+.sr-tag{display:block;height:var(--ledge);padding-top:calc(var(--board) + 12px);text-align:center;font-size:var(--t-14);line-height:1.3;color:var(--d-muted);width:calc(var(--w) + 2cqi)}
+.sr-tag b{display:block;color:var(--d-ink);font-weight:700}
+.sr-shelf a:hover .sr-tag b{text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+  .sr-shelf .sr-phone{transition:transform var(--dur-state) var(--ease-out)}
+  .sr-shelf a:hover .sr-phone{transform:translateY(-6px)}
+}
+@media (max-width:699px){
+  .sr-shelf{--ledge:64px;--board:10px}
+  .sr-tag{font-size:var(--t-12);padding-top:calc(var(--board) + 8px)}
+  .sr-tag span{display:none}
+  .sr-hero .sr-btn{flex:1 1 100%}
+}
+@media (min-width:1040px){
+  .sr-hero-in{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr)}
+}
+
+/* ---------- got an email from Robert? ---------- */
+.sr-why{border-top:1px solid var(--d-line)}
+.sr-why-in{display:grid;gap:12px 64px;padding-block:var(--sp-6)}
+body.sfp main .sr-why h2{font-size:clamp(26px,1.2vw + 18px,34px)}
+.sr-why p{font-size:var(--t-18);color:var(--d-ink);max-width:40em;text-wrap:pretty}
+@media (min-width:900px){.sr-why-in{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
+
+/* ---------- the showroom: each sample's kind of place, full width, with its phone in front ---------- */
+.sr-show{padding-block:clamp(72px,8vw,128px) clamp(96px,10vw,160px);border-top:1px solid var(--d-line)}
+.sr-show-head{display:grid;gap:var(--sp-2)}
+.sr-show-head h2{max-width:15em}
+.sr-rooms{list-style:none;margin:clamp(48px,6vw,88px) 0 0;padding:0;display:grid;gap:clamp(72px,9vw,144px)}
+.sr-room{--ph:clamp(300px,44vw,660px);--up:min(420px,calc(var(--ph) - 96px));position:relative}
+.sr-place{display:block;width:100%;height:var(--ph);object-fit:cover;background:var(--d-raise)}
+.sr-room::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--ph);pointer-events:none;
+  background:linear-gradient(to top,var(--d-bg) 0,rgba(29,23,18,.55) 30%,rgba(29,23,18,0) 62%),linear-gradient(to right,rgba(29,23,18,.7) 0,rgba(29,23,18,0) 55%)}
+.sr-room:nth-child(even)::before{background:linear-gradient(to top,var(--d-bg) 0,rgba(29,23,18,.55) 30%,rgba(29,23,18,0) 62%),linear-gradient(to left,rgba(29,23,18,.7) 0,rgba(29,23,18,0) 55%)}
+.sr-room-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-6);margin-top:calc(-1 * var(--up))}
+.sr-room-words{display:grid;align-content:start;gap:10px;padding-top:calc(var(--up) - 200px);max-width:30em}
+.sr-kind{font-size:var(--t-16);font-weight:600;color:var(--d-ink)}
+body.sfp main .sr-room h3{font-size:clamp(28px,2.6vw + 14px,60px);line-height:1.02;margin-bottom:6px}
+.sr-what{font-size:var(--t-18);color:var(--d-muted);text-wrap:pretty}
+.sr-open{display:inline-flex;align-items:center;gap:8px;justify-self:start;min-height:44px;margin-top:6px;color:var(--gold);font-weight:700;font-size:var(--t-18);text-underline-offset:4px}
+.sr-open svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sr-room-phone{--w:clamp(172px,20vw,286px);align-self:start}
+@media (min-width:700px){
+  .sr-room:nth-child(even) .sr-room-in{grid-template-columns:auto minmax(0,1fr)}
+  .sr-room:nth-child(even) .sr-room-words{order:2;justify-self:end}
+  .sr-room-in{padding-inline:calc(var(--gutter) + 2vw)}
+}
+@media (max-width:699px){
+  .sr-room{--ph:300px;--up:150px}
+  .sr-room::before{background:linear-gradient(to top,var(--d-bg) 0,rgba(29,23,18,0) 45%)}
+  .sr-room:nth-child(even)::before{background:linear-gradient(to top,var(--d-bg) 0,rgba(29,23,18,0) 45%)}
+  .sr-room-in{gap:var(--sp-2)}
+  .sr-room-words{padding-top:calc(var(--up) + 12px)}
+  .sr-room-phone{--w:42vw}
+  .sr-kind{font-size:var(--t-14)}
+  .sr-what{font-size:var(--t-16)}
+  .sr-open{font-size:var(--t-16)}
+}
+
+/* ---------- paper: how it works, who, the price, questions (follows light or dark) ---------- */
+.sr-paper{padding-block:clamp(72px,8vw,120px);background:var(--n-bg)}
+.sr-paper + .sr-paper{border-top:1px solid var(--n-line)}
+
+.sr-how-in{display:grid;gap:var(--sp-6);align-items:start}
+.sr-steps{list-style:none;counter-reset:st;margin:var(--sp-4) 0 0;padding:0;max-width:36em}
+.sr-steps li{counter-increment:st;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding-block:20px;border-top:1px solid var(--n-line-2)}
+.sr-steps li::before{content:counter(st);grid-row:span 2;font:600 28px/1 var(--display);color:var(--accent)}
+.sr-steps b{font-size:var(--t-21);line-height:1.25}
+.sr-steps p{font-size:var(--t-18);color:var(--muted);text-wrap:pretty}
+
+.sr-thread{margin:0;justify-self:center;width:100%;max-width:400px}
+.sr-thread-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid var(--n-line);border-bottom:0;border-radius:var(--r-3) var(--r-3) 0 0;background:var(--n-sunk);font-weight:700}
+.sr-thread-top img{width:32px;height:32px;border-radius:50%}
+.sr-thread ol{list-style:none;margin:0;padding:16px 14px 20px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--n-line);border-radius:0 0 var(--r-3) var(--r-3);background:var(--n-surface);font-size:var(--t-16);line-height:1.4}
+.sr-thread li{max-width:82%;padding:8px 13px;border-radius:18px;text-wrap:balance}
+.sr-in{align-self:flex-start;background:var(--sr-bub,#ece7df);border-bottom-left-radius:6px}
+.sr-out{align-self:flex-end;background:var(--sr-out,#f7d398);color:var(--sr-out-ink,#3a1405);border-bottom-right-radius:6px}
+.sr-in + .sr-out,.sr-out + .sr-in{margin-top:6px}
+li.sr-day{align-self:center;max-width:none;margin-top:10px;padding:2px 0;font-size:var(--t-12);font-weight:600;letter-spacing:.04em;color:var(--muted)}
+li.sr-day:first-child{margin-top:0}
+.sr-thread figcaption{margin-top:12px;font-size:var(--t-14);color:var(--muted);text-align:center}
+:root[data-theme=dark] body.sfp{--sr-bub:#2c2723;--sr-out:#5a3e17;--sr-out-ink:#fbe9cb}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) body.sfp{--sr-bub:#2c2723;--sr-out:#5a3e17;--sr-out-ink:#fbe9cb}}
+@media (min-width:960px){.sr-how-in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--sp-8)}}
+
+.sr-who-in{display:grid;gap:var(--sp-6);align-items:center}
+.sr-who-photo{margin:0}
+.sr-who-photo img{display:block;width:100%;height:auto;border-radius:var(--r-3)}
+.sr-who-photo figcaption{margin-top:10px;font-size:var(--t-14);color:var(--muted)}
+.sr-who-words{display:grid;gap:16px;max-width:34em}
+.sr-who-words h2{margin-bottom:8px}
+.sr-who-words p{font-size:var(--t-18);text-wrap:pretty}
+.sr-who-words .sr-acts{margin-top:var(--sp-2)}
+@media (min-width:960px){.sr-who-in{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--sp-8)}}
+
+.sr-price-in{display:grid;gap:var(--sp-6);align-items:start}
+.sr-ledger{list-style:none;margin:var(--sp-4) 0 0;padding:0;border-bottom:1px solid var(--n-line-2)}
+.sr-ledger li{display:grid;grid-template-columns:clamp(88px,10vw,128px) minmax(0,1fr);gap:4px 16px;align-items:baseline;padding-block:20px;border-top:1px solid var(--n-line-2)}
+.sr-ledger b{grid-row:span 2;font:600 clamp(30px,1.4vw + 22px,42px)/1 var(--display);letter-spacing:-.01em}
+.sr-ledger strong{font-size:var(--t-21);line-height:1.25}
+.sr-ledger span{color:var(--muted);font-size:var(--t-16)}
+.sr-checks{list-style:none;margin:var(--sp-4) 0 0;padding:0;display:grid;gap:12px;max-width:38em}
+.sr-checks li{position:relative;padding-left:30px;font-size:var(--t-16);text-wrap:pretty}
+.sr-checks li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;background:var(--accent);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3 9.5l3.8 3.8L15 5' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3 9.5l3.8 3.8L15 5' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.sr-order{display:grid;gap:12px;padding:var(--sp-4);border:1px solid var(--n-line-2);border-radius:var(--r-3);background:var(--n-surface)}
+.sr-order-q{font-size:var(--t-21);font-weight:700}
+.sr-order .sr-btn{width:100%}
+.sr-order p{color:var(--muted);font-size:var(--t-16)}
+.sr-order .sr-order-q{color:var(--ink)}
+.sr-terms a{color:var(--ink);font-weight:600}
+@media (min-width:960px){.sr-price-in{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--sp-8)}.sr-order{margin-top:calc(var(--sp-4) + 60px);position:sticky;top:96px}}
+
+.sr-faq-in{display:grid;gap:var(--sp-4)}
+@media (min-width:960px){.sr-faq-in{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--sp-8)}}
+
+/* ---------- the end: back on the dark ---------- */
+/* (over a full-width photo of Spokane, Riverfront Park: img/storefront/README.txt) */
+.sr-end{position:relative;overflow:hidden;padding-block:clamp(96px,11vw,180px)}
+.sr-end-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%;filter:saturate(.8)}
+.sr-end::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to right,rgba(29,23,18,.94) 0,rgba(29,23,18,.82) 38%,rgba(29,23,18,.25) 75%,rgba(29,23,18,.1) 100%),linear-gradient(to top,rgba(29,23,18,.6),rgba(29,23,18,0) 40%)}
+.sr-end-in{position:relative;z-index:2;display:grid;gap:var(--sp-3);justify-items:start}
+.sr-end .sr-lead{color:var(--d-ink)}
+@media (max-width:699px){.sr-end{padding-top:200px}.sr-end-photo{object-position:62% 30%}.sr-end::before{background:linear-gradient(rgba(29,23,18,.1),rgba(29,23,18,.82) 42%,rgba(29,23,18,.96) 70%)}.sr-end .sr-acts{justify-self:stretch}.sr-end .sr-btn{flex:1 1 100%}}
+body.sfp main .sr-end h2{font-size:clamp(40px,3.4vw + 22px,80px);line-height:1}
+.sr-end-order{color:var(--d-muted)}
+.sr-end-order a{color:var(--d-ink);font-weight:700}

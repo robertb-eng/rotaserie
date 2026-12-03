@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-v="12b2d7b8b8">
+<html lang="en" data-v="8191b3dea8">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rotaserie Storefront · Websites for local businesses</title>
-<meta name="description" content="A website made for your business, not a template, for small businesses in Spokane and Shoreline. $399 plus tax to build, $49 a month plus tax, and nothing to pay until you like it.">
+<meta name="description" content="Websites for small businesses in Spokane and Shoreline, each designed around its own place. $399 plus tax to build, $49 a month plus tax, and nothing to pay until you like it.">
 <meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://rotaserie.com/storefront.html">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Rotaserie">
 <meta property="og:url" content="https://rotaserie.com/storefront.html">
 <meta property="og:title" content="Rotaserie Storefront · Websites for local businesses">
-<meta property="og:description" content="A website made for your business, not a template. Nothing to pay until you like it.">
+<meta property="og:description" content="We build your website first. Nothing to pay until you like it.">
 <meta property="og:image" content="https://rotaserie.com/img/share-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,12 +24,14 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("sb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="tokens.css?v=12b2d7b8b8">
-<link rel="stylesheet" href="styles.css?v=12b2d7b8b8">
-<script src="site.js?v=12b2d7b8b8" defer></script>
+<link rel="stylesheet" href="tokens.css?v=8191b3dea8">
+<link rel="stylesheet" href="styles.css?v=8191b3dea8">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="storefront.css?v=8191b3dea8">
+<script src="site.js?v=8191b3dea8" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/img/*"}},{"not":{"href_matches":"/demo/*"}},{"not":{"href_matches":"/fonts/*"}},{"not":{"href_matches":"/vendor/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
-<body class="sf">
+<body class="sf sfp">
 <a class="skip" href="#main">Skip to content</a>
 
 <p class="promo"><a href="storefront.html"><b>New</b> <span class="promo-text">Rotaserie Storefront builds websites for local businesses, and you pay nothing until you like yours.</span><span class="promo-short">Websites for local businesses.</span> <span class="promo-go">See the samples <span aria-hidden="true">→</span></span></a></p>
@@ -49,7 +51,7 @@
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
       </button>
-      <a class="btn btn-sm" href="index.html#start" data-start><span class="cta-long">Get early access</span><span class="cta-short" aria-hidden="true">Get access</span></a>
+      <a class="btn btn-sm" href="sms:+14254140518"><span class="cta-long">Text Robert</span><span class="cta-short" aria-hidden="true">Text Robert</span></a>
       <button class="icon-btn menu-btn" type="button" data-menu aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path class="m1" d="M4 7h16"/><path class="m2" d="M4 12h16"/><path class="m3" d="M4 17h16"/></svg>
       </button>
@@ -58,89 +60,205 @@
 </header>
 
 <main id="main">
+<!-- ROTASERIE STOREFRONT, the page for owners. Words: _src/strings.en.json, pages.storefront. Styles: storefront.css
+     (loaded by this page only). The showroom is built from the "samples" list there, 3 to 6 of them. Each sample needs:
+       img/storefront/<img>.webp              its phone screenshot, 780 x 1688 (390 x 844 at 2x)
+       img/storefront/place-<img>.webp        a photo of its kind of place, 2000 x 1250
+       img/storefront/place-<img>-1000.webp   the same photo, 1000 x 625
+     "fan": true puts it on the shelf beside the headline (three of them). Images marked STAND-IN are temporary. -->
 
-<section class="page-hero">
-  <div class="wrap page-hero-in">
-    <p class="label">Rotaserie Storefront</p>
-    <h1>A website made for your business, <em>not a template.</em></h1>
-    <p class="lead">For small businesses in Spokane and Shoreline. We build your site first, and you pay nothing until you like it.</p>
-    <div class="actions"><a class="btn btn-big" href="sms:+14254140518">Text Robert</a><a class="btn btn-big btn-ghost" href="tel:+14254140518">Call 425-414-0518</a></div>
-  </div>
-</section>
-
-<section class="sec" id="samples">
-  <div class="wrap">
-    <header class="sec-head"><p class="label"><span class="idx">01</span>Samples</p><h2>Three made-up businesses, three different sites.</h2><p class="lead">These businesses don't exist. Each site is designed around its own place: its sign, its room, its menu. Open one on your phone.</p></header>
-    <ul class="samples">
+<div class="sr-dark">
+<section class="sr-hero" aria-labelledby="sr-h1">
+  <div class="wrap sr-hero-in">
+    <div class="sr-hero-words">
+      <h1 id="sr-h1">We build your website first. Nothing to pay until you like it.</h1>
+      <p class="sr-lead">Rotaserie Storefront makes websites for small businesses in Spokane and Shoreline, each one designed around its own place. You see yours finished before you decide anything.</p>
+      <div class="sr-acts">
+        <a class="sr-btn sr-btn-fill" href="sms:+14254140518">Text Robert</a>
+        <a class="sr-btn sr-btn-line" href="tel:+14254140518">Call 425-414-0518</a>
+      </div>
+      <p class="sr-price-line">$399 plus tax to build it, then $49 a month plus tax. No contract.</p>
+    </div>
+    <ul class="sr-shelf" aria-label="Three of the sample sites">
       <li>
-        <a href="https://sites.rotaserie.com/lilac-street-cafe/" target="_blank" rel="noopener"><img src="img/storefront/lilac.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The Lilac Street Café sample on a phone: a drawn shopfront with the name in gold on the window"></a>
-        <b>Lilac Street Café</b>
-        <p>A café. The shopfront follows the time of day, from the ovens at dawn to the chairs up at night.</p>
-        <a class="sample-open" href="https://sites.rotaserie.com/lilac-street-cafe/" target="_blank" rel="noopener">Open the sample<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <a href="https://sites.rotaserie.com/haven-street-diner/" target="_blank" rel="noopener">
+          <span class="sr-phone"><img src="img/storefront/diner.webp" width="780" height="1688" fetchpriority="high" decoding="async" alt=""></span>
+          <span class="sr-tag"><b>Haven Street Diner</b> <span>A diner in Hillyard</span></span>
+        </a>
+      </li><li>
+        <a href="https://sites.rotaserie.com/basalt-garage/" target="_blank" rel="noopener">
+          <span class="sr-phone"><img src="img/storefront/basalt.webp" width="780" height="1688" fetchpriority="high" decoding="async" alt=""></span>
+          <span class="sr-tag"><b>Basalt Garage</b> <span>An auto repair shop in Spokane Valley</span></span>
+        </a>
+      </li><li>
+        <a href="https://sites.rotaserie.com/panaderia-la-charola/" target="_blank" rel="noopener">
+          <span class="sr-phone"><img src="img/storefront/charola.webp" width="780" height="1688" fetchpriority="high" decoding="async" alt=""></span>
+          <span class="sr-tag"><b>Panadería La Charola</b> <span>A Mexican bakery on East Sprague</span></span>
+        </a>
       </li>
-      <li>
-        <a href="https://sites.rotaserie.com/nettleton-barber-co/" target="_blank" rel="noopener"><img src="img/storefront/nettleton.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The Nettleton Barber Co. sample on a phone: the name in navy and red beside a barber pole"></a>
-        <b>Nettleton Barber Co.</b>
-        <p>A barbershop. The pole turns as you scroll, and the prices are painted on a board.</p>
-        <a class="sample-open" href="https://sites.rotaserie.com/nettleton-barber-co/" target="_blank" rel="noopener">Open the sample<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-      </li>
-      <li>
-        <a href="https://sites.rotaserie.com/wren-nail-studio/" target="_blank" rel="noopener"><img src="img/storefront/wren.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The Wren Nail Studio sample on a phone: shelves of polish bottles under the words Pick a color"></a>
-        <b>Wren Nail Studio</b>
-        <p>A nail studio. Tap a bottle of polish and the whole page wears its color.</p>
-        <a class="sample-open" href="https://sites.rotaserie.com/wren-nail-studio/" target="_blank" rel="noopener">Open the sample<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-      </li>
-      
     </ul>
   </div>
 </section>
 
-<section class="sec sec-alt" id="how">
-  <div class="wrap">
-    <header class="sec-head"><p class="label"><span class="idx">02</span>How it works</p><h2>Three steps, and about ten minutes of your time.</h2></header>
-    <div class="values">
-      <div><p class="label"><span class="idx">01</span></p><b>We build it first</b><p>We make your site from what's public about your business and show it to you before you pay anything.</p></div>
-      <div><p class="label"><span class="idx">02</span></p><b>You say yes</b><p>We finish it with your photos and your words, put it on your own web address and link it from your Google listing, usually within two days.</p></div>
-      <div><p class="label"><span class="idx">03</span></p><b>You text us changes</b><p>New hours, a new price, this week's special: text it and it's done within two working days. Up to 4 changes a month are included.</p></div>
+<section class="sr-why" id="preview" aria-labelledby="why-h">
+  <div class="wrap sr-why-in">
+    <h2 id="why-h">Got an email from Robert?</h2>
+    <p>Then you already have a preview of your site. We made it from what's public about your business, like your Google listing and your own pages, so you can see what your site could be before deciding anything. It isn't listed on Google or anywhere else. If something on it is wrong, tell us and we'll fix it. If you'd rather it came down, it comes down the same day.</p>
+  </div>
+</section>
+
+<section class="sr-show" id="samples" aria-labelledby="samples-h">
+  <header class="wrap sr-show-head">
+    <h2 id="samples-h">Open a sample on your phone and try it.</h2>
+    <p class="sr-lead">These businesses are made up. Each site is designed around its own kind of place, the way yours would be.</p>
+  </header>
+  <ul class="sr-rooms">
+    <li class="sr-room">
+      <img class="sr-place" src="img/storefront/place-diner-1000.webp" srcset="img/storefront/place-diner-1000.webp 1000w, img/storefront/place-diner.webp 2000w" sizes="100vw" width="2000" height="1250" loading="lazy" decoding="async" alt="">
+      <div class="wrap sr-room-in">
+        <div class="sr-room-words">
+          <p class="sr-kind">A diner in Hillyard</p>
+          <h3>Haven Street Diner</h3>
+          <p class="sr-what">Today's special sits right under the hours, and all 57 items on the menu are easy to find on a phone.</p>
+          <a class="sr-open" href="https://sites.rotaserie.com/haven-street-diner/" target="_blank" rel="noopener">Open the sample<span class="sr-vh">: Haven Street Diner</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+        <span class="sr-phone sr-room-phone"><img src="img/storefront/diner.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The Haven Street Diner sample on a phone: the name in huge yellow letters over eggs and bacon on the griddle, the hours and a Call button"></span>
+      </div>
+    </li>
+    <li class="sr-room">
+      <img class="sr-place" src="img/storefront/place-basalt-1000.webp" srcset="img/storefront/place-basalt-1000.webp 1000w, img/storefront/place-basalt.webp 2000w" sizes="100vw" width="2000" height="1250" loading="lazy" decoding="async" alt="">
+      <div class="wrap sr-room-in">
+        <div class="sr-room-words">
+          <p class="sr-kind">An auto repair shop in Spokane Valley</p>
+          <h3>Basalt Garage</h3>
+          <p class="sr-what">Book with one text, and see how an estimate arrives: a photo of the worn part and the price, before any work starts.</p>
+          <a class="sr-open" href="https://sites.rotaserie.com/basalt-garage/" target="_blank" rel="noopener">Open the sample<span class="sr-vh">: Basalt Garage</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+        <span class="sr-phone sr-room-phone"><img src="img/storefront/basalt.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The Basalt Garage sample on a phone: the name over a photo of a mechanic's hand at a brake lathe, and a Book a service button"></span>
+      </div>
+    </li>
+    <li class="sr-room">
+      <img class="sr-place" src="img/storefront/place-charola-1000.webp" srcset="img/storefront/place-charola-1000.webp 1000w, img/storefront/place-charola.webp 2000w" sizes="100vw" width="2000" height="1250" loading="lazy" decoding="async" alt="">
+      <div class="wrap sr-room-in">
+        <div class="sr-room-words">
+          <p class="sr-kind">A Mexican bakery on East Sprague</p>
+          <h3>Panadería La Charola</h3>
+          <p class="sr-what">Spanish and English on one page: how the bakery's day goes, what's in the case, cake orders and weekend tamales.</p>
+          <a class="sr-open" href="https://sites.rotaserie.com/panaderia-la-charola/" target="_blank" rel="noopener">Open the sample<span class="sr-vh">: Panadería La Charola</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+        <span class="sr-phone sr-room-phone"><img src="img/storefront/charola.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The Panadería La Charola sample on a phone: baskets of pan dulce above the name in cream on cactus green, the hours and the Llamar button"></span>
+      </div>
+    </li>
+    
+  </ul>
+</section>
+</div>
+
+<section class="sr-paper sr-how" id="how" aria-labelledby="how-h">
+  <div class="wrap sr-how-in">
+    <div class="sr-how-words">
+      <h2 id="how-h">Your part takes about ten minutes, all by text.</h2>
+      <ol class="sr-steps">
+        <li><b>We make it first</b><p>We build your site from what's public about your business and send you the link. Tell us what to change, and text a few photos if you'd like them on it.</p></li>
+        <li><b>You say yes</b><p>You pay by card and add us as a manager on your Google listing. We text you the taps. Your site goes live on your own web address, usually within two days.</p></li>
+        <li><b>You text changes</b><p>New hours, a new price, this week's special: text it and it's usually done within two working days. Up to 4 changes a month are included.</p></li>
+        
+      </ol>
+    </div>
+    <figure class="sr-thread">
+      <p class="sr-thread-top" aria-hidden="true"><img src="img/storefront/robert-face.webp" width="96" height="96" loading="lazy" decoding="async" alt="">Robert</p>
+      <ol aria-label="An example text conversation with Robert">
+        <li class="sr-day">Monday</li>
+        <li class="sr-out"><span class="sr-vh">The owner: </span>Hi, I got your email about a website for Haven Street Diner.</li>
+        <li class="sr-in"><span class="sr-vh">Robert: </span>Thanks for texting! Here's your preview again. Tell me anything you'd change.</li>
+        <li class="sr-out"><span class="sr-vh">The owner: </span>Looks good. Sundays we open at 7, not 8.</li>
+        <li class="sr-in"><span class="sr-vh">Robert: </span>Fixed. To put it live it's $448 plus tax today: $399 to build and your first month. Here's the link to pay by card.</li>
+        <li class="sr-out"><span class="sr-vh">The owner: </span>Paid.</li>
+        <li class="sr-in"><span class="sr-vh">Robert: </span>Thank you! Last step: add me as a manager on your Google listing. I'll text you the taps.</li>
+        <li class="sr-out"><span class="sr-vh">The owner: </span>Done.</li>
+        <li class="sr-day">Wednesday</li>
+        <li class="sr-in"><span class="sr-vh">Robert: </span>You're live on your own web address.</li>
+        <li class="sr-day">Two weeks later</li>
+        <li class="sr-out"><span class="sr-vh">The owner: </span>We're open until 3 on Saturdays now.</li>
+        <li class="sr-in"><span class="sr-vh">Robert: </span>Got it. It'll be on the site by tomorrow.</li>
+        
+      </ol>
+      <figcaption>The diner is made up. The steps are the real ones.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sr-paper sr-who" id="who" aria-labelledby="who-h">
+  <div class="wrap sr-who-in">
+    <figure class="sr-who-photo">
+      <img src="img/founder.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Robert with three members of the Spiros kitchen team">
+      <figcaption>Robert, second from left, with the kitchen team at Spiros in Shoreline</figcaption>
+    </figure>
+    <div class="sr-who-words">
+      <h2 id="who-h">Robert Banchero, a Gonzaga student in Spokane</h2>
+      <p>I grew up in Shoreline working at Spiros, my family's pizza restaurant. I've done its IT work, and I built Rotaserie, the scheduling app the rest of this website is about, to run its schedule.</p>
+      <p>Now I'm at Gonzaga, and I make websites for businesses here in Spokane. If you'd rather talk it over in person, I can come by. Our emails carry a Shoreline address because that's home, and it's where the company is registered.</p>
+      <p>Text or call 425-414-0518 and you reach me.</p>
+      <div class="sr-acts">
+        <a class="sr-btn sr-btn-fill" href="sms:+14254140518">Text Robert</a>
+        <a class="sr-btn sr-btn-line" href="about.html">More about me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sr-paper sr-price" id="yours" aria-labelledby="price-h">
+  <div class="wrap sr-price-in">
+    <div class="sr-price-main">
+      <h2 id="price-h">The price, all of it</h2>
+      <ul class="sr-ledger">
+        <li><b>$0</b> <strong>Until you like it</strong> <span>We build your site and show it to you first.</span></li>
+        <li><b>$399</b> <strong>To build it and put it live</strong> <span>plus tax, once.</span></li>
+        <li><b>$49</b> <strong>Each month</strong> <span>plus tax. Keeps it running, with your web address and up to 4 changes a month.</span></li>
+        
+      </ul>
+      <ul class="sr-checks">
+        <li>No contract. Text us to cancel, any time.</li>
+        <li>Your web address is registered in your business's name. If you leave, we hand it over to you for free, with your site's files.</li>
+        <li>No account to make, no password, nothing to install.</li>
+        <li>Made so more people can use it: text that's easy to read, buttons big enough to tap, and a description on every picture for people who use screen readers. We check every site for these before it goes out.</li>
+        <li>Something bigger, like a new section or a new look: we tell you the price before we start.</li>
+        
+      </ul>
+    </div>
+    <div class="sr-order">
+      <p class="sr-order-q">Seen your preview and like it?</p>
+      <a class="sr-btn sr-btn-fill" href="https://buy.stripe.com/28E14nfh28m865H7Xc2Fa01">Order your site</a>
+      <p>$448 plus tax today: $399 to build and your first month. Then $49 a month plus tax. Checkout is by Stripe.</p>
+      <p class="sr-terms"><a href="storefront-terms.html">Read the terms</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sr-paper sr-faq" id="questions" aria-labelledby="faq-h">
+  <div class="wrap sr-faq-in">
+    <h2 id="faq-h">What owners ask us</h2>
+    <div class="faq">
+      <details><summary><span>Can it link to my online booking?</span><i aria-hidden="true"></i></summary><p>Yes. A Book button can open your booking page on Square, Booksy, Vagaro or whatever you use. If you don't use one, it can start a text to you with the details filled in.</p></details>
+      <details><summary><span>Will it show my Instagram and Facebook?</span><i aria-hidden="true"></i></summary><p>It links to them. It doesn't load anything from them, so the page stays fast and nobody has to log in to see your hours or menu.</p></details>
+      <details><summary><span>I already have a web address. Do I lose it?</span><i aria-hidden="true"></i></summary><p>No. You keep it, and your new site goes on it.</p></details>
+      <details><summary><span>What counts as one of the 4 changes a month?</span><i aria-hidden="true"></i></summary><p>New words, hours, prices, menu items or photos on the pages you have. One text is one change, even if it covers several things, like new prices across the whole menu. Fixing our own mistakes never counts.</p></details>
+      <details><summary><span>What if I want to stop?</span><i aria-hidden="true"></i></summary><p>There's no contract: text us and no more months are charged. Your site stays up for 30 days after the last month you paid for, and we hand your web address over to you for free, with your site's files.</p></details>
       
     </div>
   </div>
 </section>
 
-<section class="sec" id="yours">
-  <div class="wrap split">
-    <div>
-      <header class="sec-head"><p class="label"><span class="idx">03</span>It's yours</p><h2>Your site, at your own address.</h2><p class="lead">We register your web address in your name and look after everything else.</p></header>
-      <ul class="checks"><li>No contract. Cancel any time.</li><li>If you leave, we hand your web address over for free.</li><li>No account to make, no password, nothing to install.</li><li>Something bigger, like a new section or a new look: we tell you the price before we start.</li></ul>
+<section class="sr-end" id="start" aria-labelledby="end-h">
+  <img class="sr-end-photo" src="img/storefront/spokane-1000.webp" srcset="img/storefront/spokane-1000.webp 1000w, img/storefront/spokane.webp 2000w" sizes="100vw" width="2000" height="1333" loading="lazy" decoding="async" alt="">
+  <div class="wrap sr-end-in">
+    <h2 id="end-h">Want to see yours?</h2>
+    <p class="sr-lead">Text or call Robert, and we'll show you a site made for your business.</p>
+    <div class="sr-acts">
+      <a class="sr-btn sr-btn-fill" href="sms:+14254140518">Text Robert</a>
+      <a class="sr-btn sr-btn-line" href="mailto:robert@rotaserie.com?subject=Rotaserie%20Storefront">Email Robert</a>
     </div>
-    <div class="price-card">
-      <p class="label">The price</p>
-      <p class="price-big">$399</p>
-      <p>plus tax, to build your site and put it live.</p>
-      <p class="price-big">$49 a month</p>
-      <p>plus tax, to keep it running, your web address included, with up to 4 changes a month.</p>
-      <p class="price-free">Nothing to pay until you like it.</p>
-      <div class="price-order">
-        <p class="price-order-q">Seen your preview and like it?</p>
-        <a class="btn btn-big" href="https://buy.stripe.com/28E14nfh28m865H7Xc2Fa01">Order your site</a>
-        <p>$448 plus tax today: $399 to build and your first month. Then $49 a month plus tax. Checkout is by Stripe.</p>
-      </div>
-      <p class="price-terms"><a href="storefront-terms.html">Read the terms</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="start end" id="start">
-  <div class="wrap start-in">
-    <div class="start-text">
-      <h2 class="display">Want to see <em>yours?</em></h2>
-      <p class="lead">Text or call Robert, and we'll show you a site made for your business.</p>
-      <div class="actions">
-        <a class="btn btn-big" href="sms:+14254140518">Text Robert</a>
-        <a class="btn btn-big btn-ghost" href="mailto:robert@rotaserie.com?subject=Rotaserie%20Storefront">Email Robert</a>
-      </div>
-      <p class="end-order">Seen your preview and like it? <a href="https://buy.stripe.com/28E14nfh28m865H7Xc2Fa01">Order it here.</a></p>
-    </div>
+    <p class="sr-end-order">Seen your preview and like it? <a href="https://buy.stripe.com/28E14nfh28m865H7Xc2Fa01">Order it here.</a></p>
   </div>
 </section>
 </main>
@@ -149,7 +267,7 @@
   <div class="wrap foot-in">
     <div class="foot-brand">
       <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="28" height="28">Rotaserie</a>
-      <p>Small business scheduling, built in Washington State.</p>
+      <p>Websites for small businesses in Spokane and Shoreline.</p>
       
     </div>
     <nav class="foot-col" aria-label="Product">

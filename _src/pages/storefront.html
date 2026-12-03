@@ -1,77 +1,153 @@
 <!--meta
 {
-  "body_class": "sf",
-  "sitemap_order": 30
+  "body_class": "sf sfp",
+  "sitemap_order": 30,
+  "nav_cta_href": "sms:+14254140518",
+  "nav_cta": "Text Robert",
+  "nav_cta_short": "Text Robert",
+  "foot_line": "Websites for small businesses in Spokane and Shoreline.",
+  "page_css": "storefront.css",
+  "page_font": "fraunces.woff2"
 }
 -->
+<!-- ROTASERIE STOREFRONT, the page for owners. Words: _src/strings.en.json, pages.storefront. Styles: storefront.css
+     (loaded by this page only). The showroom is built from the "samples" list there, 3 to 6 of them. Each sample needs:
+       img/storefront/<img>.webp              its phone screenshot, 780 x 1688 (390 x 844 at 2x)
+       img/storefront/place-<img>.webp        a photo of its kind of place, 2000 x 1250
+       img/storefront/place-<img>-1000.webp   the same photo, 1000 x 625
+     "fan": true puts it on the shelf beside the headline (three of them). Images marked STAND-IN are temporary. -->
 
-<section class="page-hero">
-  <div class="wrap page-hero-in">
-    <p class="label">{{s.label}}</p>
-    <h1>{{s.title_a}} <em>{{s.title_b}}</em></h1>
-    <p class="lead">{{s.lead}}</p>
-    <div class="actions"><a class="btn btn-big" href="sms:+14254140518">{{s.text}}</a><a class="btn btn-big btn-ghost" href="tel:+14254140518">{{s.call}}</a></div>
-  </div>
-</section>
-
-<section class="sec" id="samples">
-  <div class="wrap">
-    <header class="sec-head"><p class="label"><span class="idx">01</span>{{s.samples_label}}</p><h2>{{s.samples_title}}</h2><p class="lead">{{s.samples_lead}}</p></header>
-    <ul class="samples">
-      {{#each s.samples}}<li>
-        <a href="{{href}}" target="_blank" rel="noopener"><img src="{{base}}img/storefront/{{img}}.webp" width="780" height="1688" loading="lazy" decoding="async" alt="{{alt}}"></a>
-        <b>{{name}}</b>
-        <p>{{what}}</p>
-        <a class="sample-open" href="{{href}}" target="_blank" rel="noopener">{{s.open}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-      </li>
-      {{/each}}
+<div class="sr-dark">
+<section class="sr-hero" aria-labelledby="sr-h1">
+  <div class="wrap sr-hero-in">
+    <div class="sr-hero-words">
+      <h1 id="sr-h1">{{s.h1}}</h1>
+      <p class="sr-lead">{{s.lead}}</p>
+      <div class="sr-acts">
+        <a class="sr-btn sr-btn-fill" href="sms:+14254140518">{{s.text}}</a>
+        <a class="sr-btn sr-btn-line" href="tel:+14254140518">{{s.call}}</a>
+      </div>
+      <p class="sr-price-line">{{s.price_line}}</p>
+    </div>
+    <ul class="sr-shelf" aria-label="{{s.shelf_aria}}">
+      {{#each s.samples}}{{#if fan}}<li>
+        <a href="{{href}}" target="_blank" rel="noopener">
+          <span class="sr-phone"><img src="{{base}}img/storefront/{{img}}.webp" width="780" height="1688" fetchpriority="high" decoding="async" alt=""></span>
+          <span class="sr-tag"><b>{{name}}</b> <span>{{kind}}</span></span>
+        </a>
+      </li>{{/if}}{{/each}}
     </ul>
   </div>
 </section>
 
-<section class="sec sec-alt" id="how">
-  <div class="wrap">
-    <header class="sec-head"><p class="label"><span class="idx">02</span>{{s.how_label}}</p><h2>{{s.how_title}}</h2></header>
-    <div class="values">
-      {{#each s.steps}}<div><p class="label"><span class="idx">{{@nn}}</span></p><b>{{k}}</b><p>{{body}}</p></div>
+<section class="sr-why" id="preview" aria-labelledby="why-h">
+  <div class="wrap sr-why-in">
+    <h2 id="why-h">{{s.why_title}}</h2>
+    <p>{{s.why_body}}</p>
+  </div>
+</section>
+
+<section class="sr-show" id="samples" aria-labelledby="samples-h">
+  <header class="wrap sr-show-head">
+    <h2 id="samples-h">{{s.samples_title}}</h2>
+    <p class="sr-lead">{{s.samples_lead}}</p>
+  </header>
+  <ul class="sr-rooms">
+    {{#each s.samples}}<li class="sr-room">
+      <img class="sr-place" src="{{base}}img/storefront/place-{{img}}-1000.webp" srcset="{{base}}img/storefront/place-{{img}}-1000.webp 1000w, {{base}}img/storefront/place-{{img}}.webp 2000w" sizes="100vw" width="2000" height="1250" loading="lazy" decoding="async" alt="">
+      <div class="wrap sr-room-in">
+        <div class="sr-room-words">
+          <p class="sr-kind">{{kind}}</p>
+          <h3>{{name}}</h3>
+          <p class="sr-what">{{what}}</p>
+          <a class="sr-open" href="{{href}}" target="_blank" rel="noopener">{{s.open}}<span class="sr-vh">: {{name}}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+        <span class="sr-phone sr-room-phone"><img src="{{base}}img/storefront/{{img}}.webp" width="780" height="1688" loading="lazy" decoding="async" alt="{{alt}}"></span>
+      </div>
+    </li>
+    {{/each}}
+  </ul>
+</section>
+</div>
+
+<section class="sr-paper sr-how" id="how" aria-labelledby="how-h">
+  <div class="wrap sr-how-in">
+    <div class="sr-how-words">
+      <h2 id="how-h">{{s.how_title}}</h2>
+      <ol class="sr-steps">
+        {{#each s.steps}}<li><b>{{k}}</b><p>{{body}}</p></li>
+        {{/each}}
+      </ol>
+    </div>
+    <figure class="sr-thread">
+      <p class="sr-thread-top" aria-hidden="true"><img src="{{base}}img/storefront/robert-face.webp" width="96" height="96" loading="lazy" decoding="async" alt="">{{s.thread_name}}</p>
+      <ol aria-label="{{s.thread_aria}}">
+        {{#each s.thread}}<li class="sr-{{k}}">{{#if who}}<span class="sr-vh">{{who}} </span>{{/if}}{{t}}</li>
+        {{/each}}
+      </ol>
+      <figcaption>{{s.thread_note}}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sr-paper sr-who" id="who" aria-labelledby="who-h">
+  <div class="wrap sr-who-in">
+    <figure class="sr-who-photo">
+      <img src="{{base}}img/founder.webp" width="1200" height="900" loading="lazy" decoding="async" alt="{{s.who_alt}}">
+      <figcaption>{{s.who_cap}}</figcaption>
+    </figure>
+    <div class="sr-who-words">
+      <h2 id="who-h">{{s.who_title}}</h2>
+      {{#each s.who_story}}<p>{{this}}</p>
+      {{/each}}<div class="sr-acts">
+        <a class="sr-btn sr-btn-fill" href="sms:+14254140518">{{s.text}}</a>
+        <a class="sr-btn sr-btn-line" href="{{to.about}}">{{s.who_more}}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sr-paper sr-price" id="yours" aria-labelledby="price-h">
+  <div class="wrap sr-price-in">
+    <div class="sr-price-main">
+      <h2 id="price-h">{{s.price_title}}</h2>
+      <ul class="sr-ledger">
+        {{#each s.price_rows}}<li><b>{{v}}</b> <strong>{{k}}</strong> <span>{{note}}</span></li>
+        {{/each}}
+      </ul>
+      <ul class="sr-checks">
+        {{#each s.checks}}<li>{{this}}</li>
+        {{/each}}
+      </ul>
+    </div>
+    <div class="sr-order">
+      <p class="sr-order-q">{{s.order_q}}</p>
+      <a class="sr-btn sr-btn-fill" href="{{s.order_url}}">{{s.order}}</a>
+      <p>{{s.order_note}}</p>
+      <p class="sr-terms"><a href="{{to.storefront-terms}}">{{s.terms_link}}</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sr-paper sr-faq" id="questions" aria-labelledby="faq-h">
+  <div class="wrap sr-faq-in">
+    <h2 id="faq-h">{{s.faq_title}}</h2>
+    <div class="faq">
+      {{#each s.faq}}<details><summary><span>{{q}}</span><i aria-hidden="true"></i></summary><p>{{a}}</p></details>
       {{/each}}
     </div>
   </div>
 </section>
 
-<section class="sec" id="yours">
-  <div class="wrap split">
-    <div>
-      <header class="sec-head"><p class="label"><span class="idx">03</span>{{s.own_label}}</p><h2>{{s.own_title}}</h2><p class="lead">{{s.own_lead}}</p></header>
-      <ul class="checks">{{#each s.checks}}<li>{{this}}</li>{{/each}}</ul>
+<section class="sr-end" id="start" aria-labelledby="end-h">
+  <img class="sr-end-photo" src="{{base}}img/storefront/spokane-1000.webp" srcset="{{base}}img/storefront/spokane-1000.webp 1000w, {{base}}img/storefront/spokane.webp 2000w" sizes="100vw" width="2000" height="1333" loading="lazy" decoding="async" alt="">
+  <div class="wrap sr-end-in">
+    <h2 id="end-h">{{s.end_title}}</h2>
+    <p class="sr-lead">{{s.end_lead}}</p>
+    <div class="sr-acts">
+      <a class="sr-btn sr-btn-fill" href="sms:+14254140518">{{s.text}}</a>
+      <a class="sr-btn sr-btn-line" href="mailto:{{email}}?subject=Rotaserie%20Storefront">{{s.mail}}</a>
     </div>
-    <div class="price-card">
-      <p class="label">{{s.price_label}}</p>
-      <p class="price-big">{{s.price_build}}</p>
-      <p>{{s.price_build_note}}</p>
-      <p class="price-big">{{s.price_month}}</p>
-      <p>{{s.price_month_note}}</p>
-      <p class="price-free">{{s.price_free}}</p>
-      <div class="price-order">
-        <p class="price-order-q">{{s.order_q}}</p>
-        <a class="btn btn-big" href="{{s.order_url}}">{{s.order}}</a>
-        <p>{{s.order_note}}</p>
-      </div>
-      <p class="price-terms"><a href="{{to.storefront-terms}}">{{s.terms_link}}</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="start end" id="start">
-  <div class="wrap start-in">
-    <div class="start-text">
-      <h2 class="display">{{s.end_title_a}} <em>{{s.end_title_b}}</em></h2>
-      <p class="lead">{{s.end_lead}}</p>
-      <div class="actions">
-        <a class="btn btn-big" href="sms:+14254140518">{{s.text}}</a>
-        <a class="btn btn-big btn-ghost" href="mailto:{{email}}?subject=Rotaserie%20Storefront">{{s.mail}}</a>
-      </div>
-      <p class="end-order">{{s.order_q}} <a href="{{s.order_url}}">{{s.order_end}}</a></p>
-    </div>
+    <p class="sr-end-order">{{s.order_q}} <a href="{{s.order_url}}">{{s.order_end}}</a></p>
   </div>
 </section>

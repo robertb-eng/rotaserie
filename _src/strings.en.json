@@ -606,84 +606,201 @@
     },
     "storefront": {
       "title": "Rotaserie Storefront · Websites for local businesses",
-      "description": "A website made for your business, not a template, for small businesses in Spokane and Shoreline. $399 plus tax to build, $49 a month plus tax, and nothing to pay until you like it.",
+      "description": "Websites for small businesses in Spokane and Shoreline, each designed around its own place. $399 plus tax to build, $49 a month plus tax, and nothing to pay until you like it.",
       "og_title": "Rotaserie Storefront · Websites for local businesses",
-      "og_description": "A website made for your business, not a template. Nothing to pay until you like it.",
+      "og_description": "We build your website first. Nothing to pay until you like it.",
       "s": {
-        "label": "Rotaserie Storefront",
-        "title_a": "A website made for your business,",
-        "title_b": "not a template.",
-        "lead": "For small businesses in Spokane and Shoreline. We build your site first, and you pay nothing until you like it.",
+        "h1": "We build your website first. Nothing to pay until you like it.",
+        "lead": "Rotaserie Storefront makes websites for small businesses in Spokane and Shoreline, each one designed around its own place. You see yours finished before you decide anything.",
         "text": "Text Robert",
         "call": "Call 425-414-0518",
-        "samples_label": "Samples",
-        "samples_title": "Three made-up businesses, three different sites.",
-        "samples_lead": "These businesses don't exist. Each site is designed around its own place: its sign, its room, its menu. Open one on your phone.",
+        "price_line": "$399 plus tax to build it, then $49 a month plus tax. No contract.",
+        "shelf_aria": "Three of the sample sites",
+        "why_title": "Got an email from Robert?",
+        "why_body": "Then you already have a preview of your site. We made it from what's public about your business, like your Google listing and your own pages, so you can see what your site could be before deciding anything. It isn't listed on Google or anywhere else. If something on it is wrong, tell us and we'll fix it. If you'd rather it came down, it comes down the same day.",
+        "samples_title": "Open a sample on your phone and try it.",
+        "samples_lead": "These businesses are made up. Each site is designed around its own kind of place, the way yours would be.",
         "open": "Open the sample",
         "samples": [
           {
-            "name": "Lilac Street Café",
-            "what": "A café. The shopfront follows the time of day, from the ovens at dawn to the chairs up at night.",
-            "img": "lilac",
-            "href": "https://sites.rotaserie.com/lilac-street-cafe/",
-            "alt": "The Lilac Street Café sample on a phone: a drawn shopfront with the name in gold on the window"
+            "name": "Haven Street Diner",
+            "kind": "A diner in Hillyard",
+            "fan": true,
+            "img": "diner",
+            "what": "Today's special sits right under the hours, and all 57 items on the menu are easy to find on a phone.",
+            "href": "https://sites.rotaserie.com/haven-street-diner/",
+            "alt": "The Haven Street Diner sample on a phone: the name in huge yellow letters over eggs and bacon on the griddle, the hours and a Call button"
           },
           {
-            "name": "Nettleton Barber Co.",
-            "what": "A barbershop. The pole turns as you scroll, and the prices are painted on a board.",
-            "img": "nettleton",
-            "href": "https://sites.rotaserie.com/nettleton-barber-co/",
-            "alt": "The Nettleton Barber Co. sample on a phone: the name in navy and red beside a barber pole"
+            "name": "Basalt Garage",
+            "kind": "An auto repair shop in Spokane Valley",
+            "fan": true,
+            "img": "basalt",
+            "what": "Book with one text, and see how an estimate arrives: a photo of the worn part and the price, before any work starts.",
+            "href": "https://sites.rotaserie.com/basalt-garage/",
+            "alt": "The Basalt Garage sample on a phone: the name over a photo of a mechanic's hand at a brake lathe, and a Book a service button"
           },
           {
-            "name": "Wren Nail Studio",
-            "what": "A nail studio. Tap a bottle of polish and the whole page wears its color.",
-            "img": "wren",
-            "href": "https://sites.rotaserie.com/wren-nail-studio/",
-            "alt": "The Wren Nail Studio sample on a phone: shelves of polish bottles under the words Pick a color"
+            "name": "Panadería La Charola",
+            "kind": "A Mexican bakery on East Sprague",
+            "fan": true,
+            "img": "charola",
+            "what": "Spanish and English on one page: how the bakery's day goes, what's in the case, cake orders and weekend tamales.",
+            "href": "https://sites.rotaserie.com/panaderia-la-charola/",
+            "alt": "The Panadería La Charola sample on a phone: baskets of pan dulce above the name in cream on cactus green, the hours and the Llamar button"
           }
         ],
-        "how_label": "How it works",
-        "how_title": "Three steps, and about ten minutes of your time.",
+        "how_title": "Your part takes about ten minutes, all by text.",
         "steps": [
           {
-            "k": "We build it first",
-            "body": "We make your site from what's public about your business and show it to you before you pay anything."
+            "k": "We make it first",
+            "body": "We build your site from what's public about your business and send you the link. Tell us what to change, and text a few photos if you'd like them on it."
           },
           {
             "k": "You say yes",
-            "body": "We finish it with your photos and your words, put it on your own web address and link it from your Google listing, usually within two days."
+            "body": "You pay by card and add us as a manager on your Google listing. We text you the taps. Your site goes live on your own web address, usually within two days."
           },
           {
-            "k": "You text us changes",
-            "body": "New hours, a new price, this week's special: text it and it's done within two working days. Up to 4 changes a month are included."
+            "k": "You text changes",
+            "body": "New hours, a new price, this week's special: text it and it's usually done within two working days. Up to 4 changes a month are included."
           }
         ],
-        "own_label": "It's yours",
-        "own_title": "Your site, at your own address.",
-        "own_lead": "We register your web address in your name and look after everything else.",
+        "thread_aria": "An example text conversation with Robert",
+        "thread_note": "The diner is made up. The steps are the real ones.",
+        "thread": [
+          {
+            "k": "day",
+            "who": "",
+            "t": "Monday"
+          },
+          {
+            "k": "out",
+            "who": "The owner:",
+            "t": "Hi, I got your email about a website for Haven Street Diner."
+          },
+          {
+            "k": "in",
+            "who": "Robert:",
+            "t": "Thanks for texting! Here's your preview again. Tell me anything you'd change."
+          },
+          {
+            "k": "out",
+            "who": "The owner:",
+            "t": "Looks good. Sundays we open at 7, not 8."
+          },
+          {
+            "k": "in",
+            "who": "Robert:",
+            "t": "Fixed. To put it live it's $448 plus tax today: $399 to build and your first month. Here's the link to pay by card."
+          },
+          {
+            "k": "out",
+            "who": "The owner:",
+            "t": "Paid."
+          },
+          {
+            "k": "in",
+            "who": "Robert:",
+            "t": "Thank you! Last step: add me as a manager on your Google listing. I'll text you the taps."
+          },
+          {
+            "k": "out",
+            "who": "The owner:",
+            "t": "Done."
+          },
+          {
+            "k": "day",
+            "who": "",
+            "t": "Wednesday"
+          },
+          {
+            "k": "in",
+            "who": "Robert:",
+            "t": "You're live on your own web address."
+          },
+          {
+            "k": "day",
+            "who": "",
+            "t": "Two weeks later"
+          },
+          {
+            "k": "out",
+            "who": "The owner:",
+            "t": "We're open until 3 on Saturdays now."
+          },
+          {
+            "k": "in",
+            "who": "Robert:",
+            "t": "Got it. It'll be on the site by tomorrow."
+          }
+        ],
+        "who_title": "Robert Banchero, a Gonzaga student in Spokane",
+        "who_story": [
+          "I grew up in Shoreline working at Spiros, my family's pizza restaurant. I've done its IT work, and I built Rotaserie, the scheduling app the rest of this website is about, to run its schedule.",
+          "Now I'm at Gonzaga, and I make websites for businesses here in Spokane. If you'd rather talk it over in person, I can come by. Our emails carry a Shoreline address because that's home, and it's where the company is registered.",
+          "Text or call 425-414-0518 and you reach me."
+        ],
+        "who_more": "More about me",
+        "who_alt": "Robert with three members of the Spiros kitchen team",
+        "who_cap": "Robert, second from left, with the kitchen team at Spiros in Shoreline",
+        "price_title": "The price, all of it",
+        "price_rows": [
+          {
+            "k": "Until you like it",
+            "v": "$0",
+            "note": "We build your site and show it to you first."
+          },
+          {
+            "k": "To build it and put it live",
+            "v": "$399",
+            "note": "plus tax, once."
+          },
+          {
+            "k": "Each month",
+            "v": "$49",
+            "note": "plus tax. Keeps it running, with your web address and up to 4 changes a month."
+          }
+        ],
         "checks": [
-          "No contract. Cancel any time.",
-          "If you leave, we hand your web address over for free.",
+          "No contract. Text us to cancel, any time.",
+          "Your web address is registered in your business's name. If you leave, we hand it over to you for free, with your site's files.",
           "No account to make, no password, nothing to install.",
+          "Made so more people can use it: text that's easy to read, buttons big enough to tap, and a description on every picture for people who use screen readers. We check every site for these before it goes out.",
           "Something bigger, like a new section or a new look: we tell you the price before we start."
         ],
-        "price_label": "The price",
-        "price_build": "$399",
-        "price_build_note": "plus tax, to build your site and put it live.",
-        "price_month": "$49 a month",
-        "price_month_note": "plus tax, to keep it running, your web address included, with up to 4 changes a month.",
-        "price_free": "Nothing to pay until you like it.",
-        "end_title_a": "Want to see",
-        "end_title_b": "yours?",
-        "end_lead": "Text or call Robert, and we'll show you a site made for your business.",
-        "mail": "Email Robert",
-        "terms_link": "Read the terms",
         "order_q": "Seen your preview and like it?",
         "order": "Order your site",
         "order_note": "$448 plus tax today: $399 to build and your first month. Then $49 a month plus tax. Checkout is by Stripe.",
+        "order_url": "https://buy.stripe.com/28E14nfh28m865H7Xc2Fa01",
+        "terms_link": "Read the terms",
+        "faq_title": "What owners ask us",
+        "faq": [
+          {
+            "q": "Can it link to my online booking?",
+            "a": "Yes. A Book button can open your booking page on Square, Booksy, Vagaro or whatever you use. If you don't use one, it can start a text to you with the details filled in."
+          },
+          {
+            "q": "Will it show my Instagram and Facebook?",
+            "a": "It links to them. It doesn't load anything from them, so the page stays fast and nobody has to log in to see your hours or menu."
+          },
+          {
+            "q": "I already have a web address. Do I lose it?",
+            "a": "No. You keep it, and your new site goes on it."
+          },
+          {
+            "q": "What counts as one of the 4 changes a month?",
+            "a": "New words, hours, prices, menu items or photos on the pages you have. One text is one change, even if it covers several things, like new prices across the whole menu. Fixing our own mistakes never counts."
+          },
+          {
+            "q": "What if I want to stop?",
+            "a": "There's no contract: text us and no more months are charged. Your site stays up for 30 days after the last month you paid for, and we hand your web address over to you for free, with your site's files."
+          }
+        ],
+        "end_title": "Want to see yours?",
+        "end_lead": "Text or call Robert, and we'll show you a site made for your business.",
+        "mail": "Email Robert",
         "order_end": "Order it here.",
-        "order_url": "https://buy.stripe.com/28E14nfh28m865H7Xc2Fa01"
+        "thread_name": "Robert"
       }
     },
     "storefront-terms": {
