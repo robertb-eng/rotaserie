@@ -1,7 +1,11 @@
 <!--meta
 {
   "body_class": "sf",
-  "sitemap_order": 30
+  "sitemap_order": 30,
+  "nav_cta_href": "sms:+14254140518",
+  "nav_cta": "Text Robert",
+  "nav_cta_short": "Text Robert",
+  "foot_line": "Websites for small businesses in Spokane and Shoreline."
 }
 -->
 
@@ -11,6 +15,16 @@
     <h1>{{s.title_a}} <em>{{s.title_b}}</em></h1>
     <p class="lead">{{s.lead}}</p>
     <div class="actions"><a class="btn btn-big" href="sms:+14254140518">{{s.text}}</a><a class="btn btn-big btn-ghost" href="tel:+14254140518">{{s.call}}</a></div>
+  </div>
+</section>
+
+<section class="sf-why" id="preview" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="why-card">
+      <p class="label">{{s.why_label}}</p>
+      <h2 id="why-h">{{s.why_title}}</h2>
+      <p>{{s.why_body}}</p>
+    </div>
   </div>
 </section>
 
@@ -29,9 +43,24 @@
   </div>
 </section>
 
-<section class="sec sec-alt" id="how">
+<section class="sec sec-alt" id="who">
+  <div class="wrap split who">
+    <div>
+      <header class="sec-head"><p class="label"><span class="idx">02</span>{{s.who_label}}</p><h2>{{s.who_title}}</h2></header>
+      <div class="who-story">{{#each s.who_story}}<p>{{this}}</p>
+      {{/each}}</div>
+      <div class="actions"><a class="btn" href="sms:+14254140518">{{s.text}}</a><a class="btn btn-ghost" href="{{to.about}}">{{s.who_more}}</a></div>
+    </div>
+    <figure class="photo">
+      <img src="{{base}}img/founder.webp" width="1200" height="900" loading="lazy" decoding="async" alt="{{s.who_alt}}" data-zoom>
+      <figcaption class="label">{{s.who_cap}}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="how">
   <div class="wrap">
-    <header class="sec-head"><p class="label"><span class="idx">02</span>{{s.how_label}}</p><h2>{{s.how_title}}</h2></header>
+    <header class="sec-head"><p class="label"><span class="idx">03</span>{{s.how_label}}</p><h2>{{s.how_title}}</h2></header>
     <div class="values">
       {{#each s.steps}}<div><p class="label"><span class="idx">{{@nn}}</span></p><b>{{k}}</b><p>{{body}}</p></div>
       {{/each}}
@@ -39,10 +68,10 @@
   </div>
 </section>
 
-<section class="sec" id="yours">
+<section class="sec sec-alt" id="yours">
   <div class="wrap split">
     <div>
-      <header class="sec-head"><p class="label"><span class="idx">03</span>{{s.own_label}}</p><h2>{{s.own_title}}</h2><p class="lead">{{s.own_lead}}</p></header>
+      <header class="sec-head"><p class="label"><span class="idx">04</span>{{s.own_label}}</p><h2>{{s.own_title}}</h2><p class="lead">{{s.own_lead}}</p></header>
       <ul class="checks">{{#each s.checks}}<li>{{this}}</li>{{/each}}</ul>
     </div>
     <div class="price-card">
@@ -58,6 +87,16 @@
         <p>{{s.order_note}}</p>
       </div>
       <p class="price-terms"><a href="{{to.storefront-terms}}">{{s.terms_link}}</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="questions">
+  <div class="wrap faq-in">
+    <header class="sec-head"><p class="label"><span class="idx">05</span>{{s.faq_label}}</p><h2>{{s.faq_title}}</h2></header>
+    <div class="faq">
+      {{#each s.faq}}<details><summary><span>{{q}}</span><i aria-hidden="true"></i></summary><p>{{a}}</p></details>
+      {{/each}}
     </div>
   </div>
 </section>

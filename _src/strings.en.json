@@ -616,10 +616,23 @@
         "lead": "For small businesses in Spokane and Shoreline. We build your site first, and you pay nothing until you like it.",
         "text": "Text Robert",
         "call": "Call 425-414-0518",
+        "why_label": "Got an email from Robert?",
+        "why_title": "Why you already have a preview",
+        "why_body": "We made it from what's public about your business, like your Google listing and your own pages, so you can see what your site could be before deciding anything. It isn't listed on Google or anywhere else. If something on it is wrong, tell us and we'll fix it. If you'd rather it came down, it comes down the same day.",
         "samples_label": "Samples",
         "samples_title": "Three made-up businesses, three different sites.",
         "samples_lead": "These businesses don't exist. Each site is designed around its own place: its sign, its room, its menu. Open one on your phone.",
         "open": "Open the sample",
+        "who_label": "Who makes it",
+        "who_title": "Robert Banchero, a Gonzaga student in Spokane.",
+        "who_story": [
+          "I grew up in Shoreline working at Spiros, my family's pizza restaurant. I've done its IT work, and I built Rotaserie, the scheduling app the rest of this website is about, to run its schedule.",
+          "Now I'm at Gonzaga, and I make websites for businesses here in Spokane. That's why the address on our emails is in Shoreline: it's home, and it's where the company is registered.",
+          "Text or call the number on this page and you reach me."
+        ],
+        "who_more": "More about me",
+        "who_alt": "Robert with three members of the Spiros kitchen team",
+        "who_cap": "Robert, second from left, with the kitchen team at Spiros, Shoreline",
         "samples": [
           {
             "name": "Lilac Street Café",
@@ -652,7 +665,7 @@
           },
           {
             "k": "You say yes",
-            "body": "We finish it with your photos and your words, put it on your own web address and link it from your Google listing, usually within two days."
+            "body": "You tell us what to change, and text us a few photos if you'd like them on it. Then you pay by card and add us as a manager on your Google listing: a few taps, and we send you which ones. Your site goes live on your own web address, usually within two days."
           },
           {
             "k": "You text us changes",
@@ -675,6 +688,30 @@
         "price_month": "$49 a month",
         "price_month_note": "plus tax, to keep it running, your web address included, with up to 4 changes a month.",
         "price_free": "Nothing to pay until you like it.",
+        "faq_label": "Questions",
+        "faq_title": "What owners ask us",
+        "faq": [
+          {
+            "q": "Can it link to my online booking?",
+            "a": "Yes. A Book button can open your booking page on Square, Booksy, Vagaro or whatever you use. If you don't use one, it can start a text to you with the details filled in."
+          },
+          {
+            "q": "Will it show my Instagram and Facebook?",
+            "a": "It links to them. It doesn't load anything from them, so the page stays fast and nobody has to log in to see your hours or menu."
+          },
+          {
+            "q": "I already have a web address. Do I lose it?",
+            "a": "No. You keep it, and your new site goes on it."
+          },
+          {
+            "q": "What counts as one of the 4 changes a month?",
+            "a": "New words, hours, prices, menu items or photos on the pages you have. One text is one change, even if it covers several things, like new prices across the whole menu. Fixing our own mistakes never counts."
+          },
+          {
+            "q": "What if I want to stop?",
+            "a": "There's no contract: text us and no more months are charged. Your site stays up for 30 days after the last month you paid for, and we hand your web address over to you for free, with your site's files."
+          }
+        ],
         "end_title_a": "Want to see",
         "end_title_b": "yours?",
         "end_lead": "Text or call Robert, and we'll show you a site made for your business.",

@@ -16,5 +16,9 @@
     "en": "en_US",
     "es": "es_US"
   },
-  "robots": ""
+  "robots": "",
+  "nav_cta_href": "",
+  "nav_cta": "",
+  "nav_cta_short": "",
+  "foot_line": ""
 }

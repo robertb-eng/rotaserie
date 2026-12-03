@@ -2,7 +2,7 @@
   <div class="wrap foot-in">
     <div class="foot-brand">
       <a class="logo" href="{{to.index}}"><img src="{{base}}img/logo.svg" alt="" width="28" height="28">Rotaserie</a>
-      <p>{{foot.line}}</p>
+      <p>{{#if foot_line}}{{foot_line}}{{else}}{{foot.line}}{{/if}}</p>
       {{#if has_es}}<div class="lang" role="group" aria-label="{{nav.lang_aria}}"><a href="{{href_en}}" lang="en" hreflang="en"{{#if is_en}} aria-current="true"{{/if}} data-lang="en">English</a><a href="{{href_es}}" lang="es" hreflang="es"{{#if is_es}} aria-current="true"{{/if}} data-lang="es">Español</a></div>{{/if}}
     </div>
     <nav class="foot-col" aria-label="{{foot.product}}">
