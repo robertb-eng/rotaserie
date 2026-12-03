@@ -290,7 +290,7 @@ def public_url(out):
     return ORIGIN + ("" if out == "index.html" else out[:-10] if out.endswith("/index.html") else out)
 
 
-ASSETS = ("tokens.css", "styles.css", "site.js", "demo", "vendor")  # (what the pages load; images and films keep their names)
+ASSETS = ("tokens.css", "styles.css", "storefront.css", "site.js", "demo", "vendor")  # (what the pages load; images and films keep their names)
 
 
 def asset_version():
