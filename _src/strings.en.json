@@ -620,7 +620,7 @@
         "why_title": "Why you already have a preview",
         "why_body": "We made it from what's public about your business, like your Google listing and your own pages, so you can see what your site could be before deciding anything. It isn't listed on Google or anywhere else. If something on it is wrong, tell us and we'll fix it. If you'd rather it came down, it comes down the same day.",
         "samples_label": "Samples",
-        "samples_title": "Three made-up businesses, three different sites.",
+        "samples_title": "Six made-up businesses, six different sites.",
         "samples_lead": "These businesses don't exist. Each site is designed around its own place: its sign, its room, its menu. Open one on your phone.",
         "open": "Open the sample",
         "who_label": "Who makes it",
@@ -654,6 +654,27 @@
             "img": "wren",
             "href": "https://sites.rotaserie.com/wren-nail-studio/",
             "alt": "The Wren Nail Studio sample on a phone: shelves of polish bottles under the words Pick a color"
+          },
+          {
+            "name": "Haven Street Diner",
+            "what": "A diner. All 57 items on the menu are easy to find on a phone, with the week's specials clipped on top and today's first.",
+            "img": "diner",
+            "href": "https://sites.rotaserie.com/haven-street-diner/",
+            "alt": "The Haven Street Diner sample on a phone: the name in green on a printed menu cover, the hours, Call and Directions, and the menu's sections"
+          },
+          {
+            "name": "Basalt Garage",
+            "what": "An auto repair shop. Pick the work and a day, and the page writes the booking text for you. Prices and the warranty are spelled out.",
+            "img": "basalt",
+            "href": "https://sites.rotaserie.com/basalt-garage/",
+            "alt": "The Basalt Garage sample on a phone: the name in cream on a black sign beside a line drawing of a brake, the hours and a Book a service button"
+          },
+          {
+            "name": "Panadería La Charola",
+            "what": "A Mexican bakery, in Spanish and English on one page: today's bread, cake orders and weekend tamales.",
+            "img": "charola",
+            "href": "https://sites.rotaserie.com/panaderia-la-charola/",
+            "alt": "The Panadería La Charola sample on a phone: the name in brown and pink above a drawn tray of conchas, with Llamar and Cómo llegar buttons"
           }
         ],
         "how_label": "How it works",
