@@ -27,6 +27,9 @@ body.sfp main h2{font-size:clamp(30px,2.4vw + 18px,52px);line-height:1.06}
 .sr-btn-fill:hover{background:#f4b158}
 .sr-btn-line{background:transparent;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);color:var(--ink)}
 .sr-btn-line:hover{border-color:var(--ink)}
+/* (the text face draws its zero with a slash; phone numbers people read aloud use the display face's plain zero) */
+.sr-num,.sr-who-words p:last-of-type{font-family:var(--display);font-weight:600;letter-spacing:0}
+.sr-who-words p:last-of-type{font-size:var(--t-21)}
 .sr-vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sr-dark ::selection,.sr-end ::selection{background:var(--gold);color:var(--gold-ink)}
 
@@ -201,6 +204,9 @@ body.sfp main .sr-room h3{font-size:clamp(36px,3.4vw + 16px,76px);line-height:1;
   .sr-open{justify-self:stretch}
   /* a tall piece shows in a window, and scrolling the page moves it through (where the browser can) */
   .sr-piece a{max-height:min(440px,58svh)}
+  /* its edges fade, so text cut by the window reads as more above and below */
+  @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+    .sr-piece a{-webkit-mask:linear-gradient(transparent,#000 28px,#000 calc(100% - 28px),transparent);mask:linear-gradient(transparent,#000 28px,#000 calc(100% - 28px),transparent)}}}
   .sr-room-nettleton{padding-left:6px}
 }
 

@@ -1,13 +1,13 @@
 <p class="promo"><a href="{{to.storefront}}"><b>{{promo.new}}</b> <span class="promo-text">{{promo.text}}</span><span class="promo-short">{{promo.short}}</span> <span class="promo-go">{{promo.link}} <span aria-hidden="true">→</span></span></a></p>
 <header class="nav" data-nav>
   <div class="wrap nav-in">
-    <a class="logo" href="{{to.index}}" aria-label="{{nav.home_aria}}"><img src="{{base}}img/logo.svg" alt="" width="32" height="32">Rotaserie</a>
+    <a class="logo" href="{{to.index}}" aria-label="{{nav.home_aria}}"><img src="{{base}}img/logo.svg" alt="" width="32" height="32">Rotaserie{{#if sf_nav}} <span class="logo-sf">Storefront</span>{{/if}}</a>
     <nav class="nav-links" id="nav-links" aria-label="{{nav.aria}}">
       {{#if sf_nav}}<a href="{{to.storefront}}#samples">{{nav.sf_samples}}</a>
       <a href="{{to.storefront}}#how">{{nav.sf_how}}</a>
       <a href="{{to.storefront}}#yours">{{nav.sf_price}}</a>
       <a href="{{to.storefront}}#questions">{{nav.sf_questions}}</a>
-      <a href="{{to.about}}">{{nav.about}}</a>
+      <a href="{{to.storefront}}#who">{{nav.about}}</a>
       {{else}}<a href="{{to.storefront}}">{{nav.websites}}</a>
       <a href="{{home_href}}#type">{{nav.type}}</a>
       <a href="{{home_href}}#owners">{{nav.owners}}</a>

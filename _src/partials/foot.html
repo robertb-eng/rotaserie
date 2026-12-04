@@ -1,7 +1,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand">
-      <a class="logo" href="{{to.index}}"><img src="{{base}}img/logo.svg" alt="" width="28" height="28">Rotaserie</a>
+      <a class="logo" href="{{to.index}}"><img src="{{base}}img/logo.svg" alt="" width="28" height="28">Rotaserie{{#if sf_nav}} <span class="logo-sf">Storefront</span>{{/if}}</a>
       <p>{{#if foot_line}}{{foot_line}}{{else}}{{foot.line}}{{/if}}</p>
       {{#if has_es}}<div class="lang" role="group" aria-label="{{nav.lang_aria}}"><a href="{{href_en}}" lang="en" hreflang="en"{{#if is_en}} aria-current="true"{{/if}} data-lang="en">English</a><a href="{{href_es}}" lang="es" hreflang="es"{{#if is_es}} aria-current="true"{{/if}} data-lang="es">Español</a></div>{{/if}}
     </div>
@@ -23,7 +23,7 @@
     {{/if}}
     <nav class="foot-col" aria-label="{{foot.company}}">
       <p class="label">{{foot.company}}</p>
-      <a href="{{to.about}}">{{foot.about}}</a>
+      {{#if sf_nav}}<a href="{{to.storefront}}#who">{{foot.sf_about}}</a>{{else}}<a href="{{to.about}}">{{foot.about}}</a>{{/if}}
       <a href="https://ilovespiros.com/" target="_blank" rel="noopener">{{foot.spiros}}</a>
       {{#if sf_nav}}<a href="{{to.index}}">{{foot.sf_app}}</a>{{else}}<a href="{{to.storefront}}">{{foot.storefront}}</a>{{/if}}
       <a href="mailto:{{email}}?subject=Rotaserie">{{foot.contact}}</a>
