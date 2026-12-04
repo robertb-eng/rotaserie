@@ -70,8 +70,6 @@ body.sfp main .sr-hero h1{grid-area:h;align-self:end;font-size:clamp(40px,3.4vw 
 .sr-hero-words{grid-area:w;display:grid;gap:22px;align-content:start}
 .sr-hero .sr-btn-fill{background:var(--ha);border-color:var(--ha);color:var(--hk)}
 .sr-hero .sr-btn-fill:hover{background:var(--ha);filter:brightness(1.07)}
-.sr-price-line{font-size:var(--t-18);line-height:1.5;color:var(--d-ink);max-width:30em;font-variant-numeric:tabular-nums}
-.sr-price-line b{font:600 1.3em/1 var(--display);letter-spacing:-.01em}
 
 /* the row to swipe: it runs out to the right edge of the window, so the next sample shows at the edge */
 .sr-stage{grid-area:st;align-self:center;min-width:0;margin-right:calc(-1 * max(var(--gutter),(100vw - var(--wrap)) / 2))}
