@@ -786,8 +786,8 @@
         ],
         "order_q": "Seen your preview and like it?",
         "order": "Order your site",
-        "order_note": "$399 plus tax to build your site. Your first month is free, then $49 a month plus tax. Checkout is by Stripe.",
-        "order_url": "https://buy.stripe.com/fZu7sLb0M31Obq1elA2Fa03",
+        "order_note": "$399 plus tax to build your site. Your first month is free: on the payment page, tap Apply next to the code FIRSTMONTH and the total shows $399. Then it's $49 a month plus tax. Checkout is by Stripe.",
+        "order_url": "https://buy.stripe.com/fZu7sLb0M31Obq1elA2Fa03?prefilled_promo_code=FIRSTMONTH",
         "terms_link": "Read the terms",
         "faq_title": "What owners ask us",
         "faq": [

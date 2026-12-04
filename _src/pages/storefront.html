@@ -114,7 +114,7 @@
         {{/each}}
       </ul>
     </div>
-    <div class="sr-order">
+    <div class="sr-order" id="order">
       <p class="sr-order-q">{{s.order_q}}</p>
       <a class="sr-btn sr-btn-fill" href="{{s.order_url}}">{{s.order}}</a>
       <p>{{s.order_note}}</p>
@@ -142,6 +142,6 @@
       <a class="sr-btn sr-btn-fill" href="sms:+14254140518">{{s.text}}</a>
       <a class="sr-btn sr-btn-line" href="mailto:{{email}}?subject=Rotaserie%20Storefront">{{s.mail}}</a>
     </div>
-    <p class="sr-end-order">{{s.order_q}} <a href="{{s.order_url}}">{{s.order_end}}</a></p>
+    <p class="sr-end-order">{{s.order_q}} <a href="#order">{{s.order_end}}</a></p>
   </div>
 </section>
