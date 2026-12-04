@@ -6,6 +6,7 @@
   "nav_cta": "Text Robert",
   "nav_cta_short": "Text Robert",
   "foot_line": "Websites for small businesses in Spokane and Shoreline.",
+  "foot_terms_href": "storefront-terms.html",
   "page_css": "storefront.css",
   "page_font": "fraunces.woff2"
 }
@@ -37,13 +38,6 @@
         </a>
       </li>{{/if}}{{/each}}
     </ul>
-  </div>
-</section>
-
-<section class="sr-why" id="preview" aria-labelledby="why-h">
-  <div class="wrap sr-why-in">
-    <h2 id="why-h">{{s.why_title}}</h2>
-    <p>{{s.why_body}}</p>
   </div>
 </section>
 
@@ -120,7 +114,7 @@
         {{/each}}
       </ul>
     </div>
-    <div class="sr-order">
+    <div class="sr-order" id="order">
       <p class="sr-order-q">{{s.order_q}}</p>
       <a class="sr-btn sr-btn-fill" href="{{s.order_url}}">{{s.order}}</a>
       <p>{{s.order_note}}</p>
@@ -148,6 +142,6 @@
       <a class="sr-btn sr-btn-fill" href="sms:+14254140518">{{s.text}}</a>
       <a class="sr-btn sr-btn-line" href="mailto:{{email}}?subject=Rotaserie%20Storefront">{{s.mail}}</a>
     </div>
-    <p class="sr-end-order">{{s.order_q}} <a href="{{s.order_url}}">{{s.order_end}}</a></p>
+    <p class="sr-end-order">{{s.order_q}} <a href="#order">{{s.order_end}}</a></p>
   </div>
 </section>

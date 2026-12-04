@@ -70,11 +70,6 @@ body.sfp main h2{font-size:clamp(30px,2.4vw + 18px,52px);line-height:1.06}
 }
 
 /* ---------- got an email from Robert? ---------- */
-.sr-why{border-top:1px solid var(--d-line)}
-.sr-why-in{display:grid;gap:12px 64px;padding-block:var(--sp-6)}
-body.sfp main .sr-why h2{font-size:clamp(26px,1.2vw + 18px,34px)}
-.sr-why p{font-size:var(--t-18);color:var(--d-ink);max-width:40em;text-wrap:pretty}
-@media (min-width:900px){.sr-why-in{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
 
 /* ---------- the showroom: each sample's kind of place, full width, with its phone in front ---------- */
 .sr-show{padding-block:clamp(72px,8vw,128px) clamp(96px,10vw,160px);border-top:1px solid var(--d-line)}
