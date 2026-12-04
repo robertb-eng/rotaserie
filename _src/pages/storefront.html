@@ -12,17 +12,23 @@
 }
 -->
 <!-- ROTASERIE STOREFRONT, the page for owners. Words: _src/strings.en.json, pages.storefront. Styles: storefront.css
-     (loaded by this page only). The showroom is built from the "samples" list there, 3 to 6 of them. Each sample needs:
-       img/storefront/<img>.webp              its phone screenshot, 780 x 1688 (390 x 844 at 2x)
-       img/storefront/place-<img>.webp        a photo of its kind of place, 2000 x 1250
-       img/storefront/place-<img>-1000.webp   the same photo, 1000 x 625
-     "fan": true puts it on the shelf beside the headline (three of them). Images marked STAND-IN are temporary. -->
+     (loaded by this page only). The first screen and the showroom are built from the "samples" list there. The first
+     screen is timed for FIVE samples (storefront.css, "the first screen"): change --sr-n and the keyframes there to show
+     a different number. Each sample needs, in img/storefront/:
+       <img>-laptop.webp   the sample at 1440 wide, top 1980px, shrunk to 1200 wide (what the laptop shows)
+       <img>-scroll.webp   the sample at 390 wide, top 3.3 screens, 540 wide (what the phone shows as it scrolls)
+       <img>-glow.webp     place-<img>, shrunk to 48 wide (the coloured light behind the first screen)
+       place-<img>.webp and place-<img>-1000.webp   a photo of its kind of place, 2000 x 1250 and 1000 x 625
+     and its own colours in the list: ground (dark, behind white text), accent (its button colour), accent_ink.
+     No script: picking a sample is a radio button and :has(); with reduced motion nothing turns or scrolls. -->
 
 <div class="sr-dark">
-<section class="sr-hero" aria-labelledby="sr-h1">
+<section class="sr-hero" aria-labelledby="sr-h1" style="{{#each s.samples}}--g{{@n}}:{{ground}};--a{{@n}}:{{accent}};--k{{@n}}:{{accent_ink}};{{/each}}">
+  <input class="sr-radio sr-vh" type="radio" name="sr-pick" id="sr-p0" checked aria-label="{{s.play_all}}">{{#each s.samples}}<input class="sr-radio sr-vh" type="radio" name="sr-pick" id="sr-p{{@n}}" aria-label="{{name}}">{{/each}}
+  <div class="sr-glow" aria-hidden="true">{{#each s.samples}}<img src="{{base}}img/storefront/{{img}}-glow.webp" width="48" height="30" alt="" style="--i:{{@n}}">{{/each}}</div>
   <div class="wrap sr-hero-in">
+    <h1 id="sr-h1">{{s.h1}}</h1>
     <div class="sr-hero-words">
-      <h1 id="sr-h1">{{s.h1}}</h1>
       <p class="sr-lead">{{s.lead}}</p>
       <div class="sr-acts">
         <a class="sr-btn sr-btn-fill" href="sms:+14254140518">{{s.text}}</a>
@@ -30,14 +36,21 @@
       </div>
       <p class="sr-price-line">{{s.price_line}}</p>
     </div>
-    <ul class="sr-shelf" aria-label="{{s.shelf_aria}}">
-      {{#each s.samples}}{{#if fan}}<li>
-        <a href="{{href}}" target="_blank" rel="noopener">
-          <span class="sr-phone"><img src="{{base}}img/storefront/{{img}}.webp" width="780" height="1688" fetchpriority="high" decoding="async" alt=""></span>
-          <span class="sr-tag"><b>{{name}}</b> <span>{{kind}}</span></span>
-        </a>
-      </li>{{/if}}{{/each}}
-    </ul>
+    <div class="sr-stage" aria-hidden="true">
+      <div class="sr-pair">
+        <div class="sr-lap"><div class="sr-lid"><div class="sr-scr">{{#each s.samples}}<img class="sr-lay" src="{{base}}img/storefront/{{img}}-laptop.webp" width="1200" height="1650" alt="" style="--i:{{@n}}"{{#if @first}} fetchpriority="high"{{/if}}>{{/each}}</div></div><div class="sr-base"></div></div>
+        <div class="sr-pho"><div class="sr-scr">{{#each s.samples}}<img class="sr-lay" src="{{base}}img/storefront/{{img}}-scroll.webp" width="540" height="3856" alt="" style="--i:{{@n}}">{{/each}}</div></div>
+      </div>
+    </div>
+    <div class="sr-picker">
+      <p class="sr-pick-note">{{s.pick_note}} <label class="sr-play" for="sr-p0">{{s.play_all}}</label></p>
+      <ol class="sr-pick" aria-label="{{s.pick_aria}}">
+        {{#each s.samples}}<li style="--i:{{@n}};--g:{{ground}};--a:{{accent}}">
+          <label for="sr-p{{@n}}"><i aria-hidden="true"></i><b>{{name}}</b><span>{{kind}}</span></label>
+          <a href="{{href}}" target="_blank" rel="noopener">{{s.open_short}}<span class="sr-vh">: {{name}}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </li>{{/each}}
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -47,8 +60,7 @@
     <p class="sr-lead">{{s.samples_lead}}</p>
   </header>
   <ul class="sr-rooms">
-    {{#each s.samples}}<li class="sr-room">
-      <img class="sr-place" src="{{base}}img/storefront/place-{{img}}-1000.webp" srcset="{{base}}img/storefront/place-{{img}}-1000.webp 1000w, {{base}}img/storefront/place-{{img}}.webp 2000w" sizes="100vw" width="2000" height="1250" loading="lazy" decoding="async" alt="">
+    {{#each s.samples}}<li class="sr-room" style="--g:{{ground}};--a:{{accent}};--k:{{accent_ink}}">
       <div class="wrap sr-room-in">
         <div class="sr-room-words">
           <p class="sr-kind">{{kind}}</p>
@@ -56,7 +68,13 @@
           <p class="sr-what">{{what}}</p>
           <a class="sr-open" href="{{href}}" target="_blank" rel="noopener">{{s.open}}<span class="sr-vh">: {{name}}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
-        <span class="sr-phone sr-room-phone"><img src="{{base}}img/storefront/{{img}}.webp" width="780" height="1688" loading="lazy" decoding="async" alt="{{alt}}"></span>
+        <div class="sr-room-pic">
+          <img class="sr-place" src="{{base}}img/storefront/place-{{img}}-1000.webp" srcset="{{base}}img/storefront/place-{{img}}-1000.webp 1000w, {{base}}img/storefront/place-{{img}}.webp 2000w" sizes="(min-width: 960px) 56vw, 100vw" width="2000" height="1250" loading="lazy" decoding="async" alt="">
+          <div class="sr-pair">
+            <div class="sr-lap"><div class="sr-lid"><div class="sr-scr"><img src="{{base}}img/storefront/{{img}}-laptop.webp" width="1200" height="1650" loading="lazy" decoding="async" alt=""></div></div><div class="sr-base"></div></div>
+            <div class="sr-pho"><div class="sr-scr"><img src="{{base}}img/storefront/{{img}}-scroll.webp" width="540" height="3856" loading="lazy" decoding="async" alt="{{alt}}"></div></div>
+          </div>
+        </div>
       </div>
     </li>
     {{/each}}
@@ -133,8 +151,7 @@
   </div>
 </section>
 
-<section class="sr-end" id="start" aria-labelledby="end-h">
-  <img class="sr-end-photo" src="{{base}}img/storefront/spokane-1000.webp" srcset="{{base}}img/storefront/spokane-1000.webp 1000w, {{base}}img/storefront/spokane.webp 2000w" sizes="100vw" width="2000" height="1333" loading="lazy" decoding="async" alt="">
+<section class="sr-end" id="start" aria-labelledby="end-h" style="{{#each s.samples}}--a{{@n}}:{{accent}};--g{{@n}}:{{ground}};{{/each}}">
   <div class="wrap sr-end-in">
     <h2 id="end-h">{{s.end_title}}</h2>
     <p class="sr-lead">{{s.end_lead}}</p>

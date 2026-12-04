@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-v="13902592c0">
+<html lang="en" data-v="3073828380">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -24,11 +24,11 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("sb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="tokens.css?v=13902592c0">
-<link rel="stylesheet" href="styles.css?v=13902592c0">
+<link rel="stylesheet" href="tokens.css?v=3073828380">
+<link rel="stylesheet" href="styles.css?v=3073828380">
 <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="storefront.css?v=13902592c0">
-<script src="site.js?v=13902592c0" defer></script>
+<link rel="stylesheet" href="storefront.css?v=3073828380">
+<script src="site.js?v=3073828380" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/img/*"}},{"not":{"href_matches":"/demo/*"}},{"not":{"href_matches":"/fonts/*"}},{"not":{"href_matches":"/vendor/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="sf sfp">
@@ -61,109 +61,149 @@
 
 <main id="main">
 <!-- ROTASERIE STOREFRONT, the page for owners. Words: _src/strings.en.json, pages.storefront. Styles: storefront.css
-     (loaded by this page only). The showroom is built from the "samples" list there, 3 to 6 of them. Each sample needs:
-       img/storefront/<img>.webp              its phone screenshot, 780 x 1688 (390 x 844 at 2x)
-       img/storefront/place-<img>.webp        a photo of its kind of place, 2000 x 1250
-       img/storefront/place-<img>-1000.webp   the same photo, 1000 x 625
-     "fan": true puts it on the shelf beside the headline (three of them). Images marked STAND-IN are temporary. -->
+     (loaded by this page only). The first screen and the showroom are built from the "samples" list there. The first
+     screen is timed for FIVE samples (storefront.css, "the first screen"): change --sr-n and the keyframes there to show
+     a different number. Each sample needs, in img/storefront/:
+       <img>-laptop.webp   the sample at 1440 wide, top 1980px, shrunk to 1200 wide (what the laptop shows)
+       <img>-scroll.webp   the sample at 390 wide, top 3.3 screens, 540 wide (what the phone shows as it scrolls)
+       <img>-glow.webp     place-<img>, shrunk to 48 wide (the coloured light behind the first screen)
+       place-<img>.webp and place-<img>-1000.webp   a photo of its kind of place, 2000 x 1250 and 1000 x 625
+     and its own colours in the list: ground (dark, behind white text), accent (its button colour), accent_ink.
+     No script: picking a sample is a radio button and :has(); with reduced motion nothing turns or scrolls. -->
 
 <div class="sr-dark">
-<section class="sr-hero" aria-labelledby="sr-h1">
+<section class="sr-hero" aria-labelledby="sr-h1" style="--g1:#16130f;--a1:#ffc21a;--k1:#1a1405;--g2:#1d1a16;--a2:#e6a54c;--k2:#16120c;--g3:#1d3a30;--a3:#f0c043;--k3:#24160f;--g4:#1c2a44;--a4:#d8b27a;--k4:#171a20;--g5:#2a2326;--a5:#e46f8c;--k5:#22191c;">
+  <input class="sr-radio sr-vh" type="radio" name="sr-pick" id="sr-p0" checked aria-label="Show all five in turn"><input class="sr-radio sr-vh" type="radio" name="sr-pick" id="sr-p1" aria-label="Haven Street Diner"><input class="sr-radio sr-vh" type="radio" name="sr-pick" id="sr-p2" aria-label="Basalt Garage"><input class="sr-radio sr-vh" type="radio" name="sr-pick" id="sr-p3" aria-label="Panadería La Charola"><input class="sr-radio sr-vh" type="radio" name="sr-pick" id="sr-p4" aria-label="Nettleton Barber Co."><input class="sr-radio sr-vh" type="radio" name="sr-pick" id="sr-p5" aria-label="Wren Nail Studio">
+  <div class="sr-glow" aria-hidden="true"><img src="img/storefront/diner-glow.webp" width="48" height="30" alt="" style="--i:1"><img src="img/storefront/basalt-glow.webp" width="48" height="30" alt="" style="--i:2"><img src="img/storefront/charola-glow.webp" width="48" height="30" alt="" style="--i:3"><img src="img/storefront/nettleton-glow.webp" width="48" height="30" alt="" style="--i:4"><img src="img/storefront/wren-glow.webp" width="48" height="30" alt="" style="--i:5"></div>
   <div class="wrap sr-hero-in">
+    <h1 id="sr-h1"><span>We build your website first.</span> <span>Nothing to pay until you like it.</span></h1>
     <div class="sr-hero-words">
-      <h1 id="sr-h1">We build your website first. Nothing to pay until you like it.</h1>
       <p class="sr-lead">Rotaserie Storefront makes websites for small businesses in Spokane and Shoreline, each one designed around its own place. You see yours finished before you decide anything.</p>
       <div class="sr-acts">
         <a class="sr-btn sr-btn-fill" href="sms:+14254140518">Text Robert</a>
         <a class="sr-btn sr-btn-line" href="tel:+14254140518">Call 425-414-0518</a>
       </div>
-      <p class="sr-price-line">$399 plus tax to build it. Your first month is free, then $49 a month plus tax. No contract.</p>
+      <p class="sr-price-line"><b>$399</b> plus tax to build it. Your first month is free, then <b>$49</b> a month plus tax. No contract.</p>
     </div>
-    <ul class="sr-shelf" aria-label="Three of the sample sites">
-      <li>
-        <a href="https://sites.rotaserie.com/haven-street-diner/" target="_blank" rel="noopener">
-          <span class="sr-phone"><img src="img/storefront/diner.webp" width="780" height="1688" fetchpriority="high" decoding="async" alt=""></span>
-          <span class="sr-tag"><b>Haven Street Diner</b> <span>A diner in Hillyard</span></span>
-        </a>
-      </li><li>
-        <a href="https://sites.rotaserie.com/basalt-garage/" target="_blank" rel="noopener">
-          <span class="sr-phone"><img src="img/storefront/basalt.webp" width="780" height="1688" fetchpriority="high" decoding="async" alt=""></span>
-          <span class="sr-tag"><b>Basalt Garage</b> <span>An auto repair shop in Spokane Valley</span></span>
-        </a>
-      </li><li>
-        <a href="https://sites.rotaserie.com/panaderia-la-charola/" target="_blank" rel="noopener">
-          <span class="sr-phone"><img src="img/storefront/charola.webp" width="780" height="1688" fetchpriority="high" decoding="async" alt=""></span>
-          <span class="sr-tag"><b>Panadería La Charola</b> <span>A Mexican bakery on East Sprague</span></span>
-        </a>
-      </li>
-    </ul>
+    <div class="sr-stage" aria-hidden="true">
+      <div class="sr-pair">
+        <div class="sr-lap"><div class="sr-lid"><div class="sr-scr"><img class="sr-lay" src="img/storefront/diner-laptop.webp" width="1200" height="1650" alt="" style="--i:1" fetchpriority="high"><img class="sr-lay" src="img/storefront/basalt-laptop.webp" width="1200" height="1650" alt="" style="--i:2"><img class="sr-lay" src="img/storefront/charola-laptop.webp" width="1200" height="1650" alt="" style="--i:3"><img class="sr-lay" src="img/storefront/nettleton-laptop.webp" width="1200" height="1650" alt="" style="--i:4"><img class="sr-lay" src="img/storefront/wren-laptop.webp" width="1200" height="1650" alt="" style="--i:5"></div></div><div class="sr-base"></div></div>
+        <div class="sr-pho"><div class="sr-scr"><img class="sr-lay" src="img/storefront/diner-scroll.webp" width="540" height="3856" alt="" style="--i:1"><img class="sr-lay" src="img/storefront/basalt-scroll.webp" width="540" height="3856" alt="" style="--i:2"><img class="sr-lay" src="img/storefront/charola-scroll.webp" width="540" height="3856" alt="" style="--i:3"><img class="sr-lay" src="img/storefront/nettleton-scroll.webp" width="540" height="3856" alt="" style="--i:4"><img class="sr-lay" src="img/storefront/wren-scroll.webp" width="540" height="3856" alt="" style="--i:5"></div></div>
+      </div>
+    </div>
+    <div class="sr-picker">
+      <p class="sr-pick-note">All five businesses are made up. Tap one to see it in its colors. <label class="sr-play" for="sr-p0">Show all five in turn</label></p>
+      <ol class="sr-pick" aria-label="The sample sites">
+        <li style="--i:1;--g:#16130f;--a:#ffc21a">
+          <label for="sr-p1"><i aria-hidden="true"></i><b>Haven Street Diner</b><span>A diner</span></label>
+          <a href="https://sites.rotaserie.com/haven-street-diner/" target="_blank" rel="noopener">Open<span class="sr-vh">: Haven Street Diner</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </li><li style="--i:2;--g:#1d1a16;--a:#e6a54c">
+          <label for="sr-p2"><i aria-hidden="true"></i><b>Basalt Garage</b><span>An auto repair shop</span></label>
+          <a href="https://sites.rotaserie.com/basalt-garage/" target="_blank" rel="noopener">Open<span class="sr-vh">: Basalt Garage</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </li><li style="--i:3;--g:#1d3a30;--a:#f0c043">
+          <label for="sr-p3"><i aria-hidden="true"></i><b>Panadería La Charola</b><span>A Mexican bakery</span></label>
+          <a href="https://sites.rotaserie.com/panaderia-la-charola/" target="_blank" rel="noopener">Open<span class="sr-vh">: Panadería La Charola</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </li><li style="--i:4;--g:#1c2a44;--a:#d8b27a">
+          <label for="sr-p4"><i aria-hidden="true"></i><b>Nettleton Barber Co.</b><span>A barbershop</span></label>
+          <a href="https://sites.rotaserie.com/nettleton-barber-co/" target="_blank" rel="noopener">Open<span class="sr-vh">: Nettleton Barber Co.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </li><li style="--i:5;--g:#2a2326;--a:#e46f8c">
+          <label for="sr-p5"><i aria-hidden="true"></i><b>Wren Nail Studio</b><span>A nail studio</span></label>
+          <a href="https://sites.rotaserie.com/wren-nail-studio/" target="_blank" rel="noopener">Open<span class="sr-vh">: Wren Nail Studio</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </li>
+      </ol>
+    </div>
   </div>
 </section>
 
 <section class="sr-show" id="samples" aria-labelledby="samples-h">
   <header class="wrap sr-show-head">
     <h2 id="samples-h">Open a sample on your phone and try it.</h2>
-    <p class="sr-lead">These businesses are made up. Each site is designed around its own kind of place, the way yours would be.</p>
+    <p class="sr-lead">Each site is designed around its own kind of place, the way yours would be.</p>
   </header>
   <ul class="sr-rooms">
-    <li class="sr-room">
-      <img class="sr-place" src="img/storefront/place-diner-1000.webp" srcset="img/storefront/place-diner-1000.webp 1000w, img/storefront/place-diner.webp 2000w" sizes="100vw" width="2000" height="1250" loading="lazy" decoding="async" alt="">
+    <li class="sr-room" style="--g:#16130f;--a:#ffc21a;--k:#1a1405">
       <div class="wrap sr-room-in">
         <div class="sr-room-words">
-          <p class="sr-kind">A diner in Hillyard</p>
+          <p class="sr-kind">A diner</p>
           <h3>Haven Street Diner</h3>
           <p class="sr-what">Today's special sits right under the hours, and all 57 items on the menu are easy to find on a phone.</p>
           <a class="sr-open" href="https://sites.rotaserie.com/haven-street-diner/" target="_blank" rel="noopener">Open the sample<span class="sr-vh">: Haven Street Diner</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
-        <span class="sr-phone sr-room-phone"><img src="img/storefront/diner.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The Haven Street Diner sample on a phone: the name in huge yellow letters over eggs and bacon on the griddle, the hours and a Call button"></span>
+        <div class="sr-room-pic">
+          <img class="sr-place" src="img/storefront/place-diner-1000.webp" srcset="img/storefront/place-diner-1000.webp 1000w, img/storefront/place-diner.webp 2000w" sizes="(min-width: 960px) 56vw, 100vw" width="2000" height="1250" loading="lazy" decoding="async" alt="">
+          <div class="sr-pair">
+            <div class="sr-lap"><div class="sr-lid"><div class="sr-scr"><img src="img/storefront/diner-laptop.webp" width="1200" height="1650" loading="lazy" decoding="async" alt=""></div></div><div class="sr-base"></div></div>
+            <div class="sr-pho"><div class="sr-scr"><img src="img/storefront/diner-scroll.webp" width="540" height="3856" loading="lazy" decoding="async" alt="The Haven Street Diner sample on a phone: the name in huge yellow letters over eggs and bacon on the griddle, the hours and a Call button"></div></div>
+          </div>
+        </div>
       </div>
     </li>
-    <li class="sr-room">
-      <img class="sr-place" src="img/storefront/place-basalt-1000.webp" srcset="img/storefront/place-basalt-1000.webp 1000w, img/storefront/place-basalt.webp 2000w" sizes="100vw" width="2000" height="1250" loading="lazy" decoding="async" alt="">
+    <li class="sr-room" style="--g:#1d1a16;--a:#e6a54c;--k:#16120c">
       <div class="wrap sr-room-in">
         <div class="sr-room-words">
-          <p class="sr-kind">An auto repair shop in Spokane Valley</p>
+          <p class="sr-kind">An auto repair shop</p>
           <h3>Basalt Garage</h3>
           <p class="sr-what">Book with one text, and see how an estimate arrives: a photo of the worn part and the price, before any work starts.</p>
           <a class="sr-open" href="https://sites.rotaserie.com/basalt-garage/" target="_blank" rel="noopener">Open the sample<span class="sr-vh">: Basalt Garage</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
-        <span class="sr-phone sr-room-phone"><img src="img/storefront/basalt.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The Basalt Garage sample on a phone: the name over a photo of a mechanic's hand at a brake lathe, and a Book a service button"></span>
+        <div class="sr-room-pic">
+          <img class="sr-place" src="img/storefront/place-basalt-1000.webp" srcset="img/storefront/place-basalt-1000.webp 1000w, img/storefront/place-basalt.webp 2000w" sizes="(min-width: 960px) 56vw, 100vw" width="2000" height="1250" loading="lazy" decoding="async" alt="">
+          <div class="sr-pair">
+            <div class="sr-lap"><div class="sr-lid"><div class="sr-scr"><img src="img/storefront/basalt-laptop.webp" width="1200" height="1650" loading="lazy" decoding="async" alt=""></div></div><div class="sr-base"></div></div>
+            <div class="sr-pho"><div class="sr-scr"><img src="img/storefront/basalt-scroll.webp" width="540" height="3856" loading="lazy" decoding="async" alt="The Basalt Garage sample on a phone: the name over a photo of a mechanic's hand at a brake lathe, and a Book a service button"></div></div>
+          </div>
+        </div>
       </div>
     </li>
-    <li class="sr-room">
-      <img class="sr-place" src="img/storefront/place-charola-1000.webp" srcset="img/storefront/place-charola-1000.webp 1000w, img/storefront/place-charola.webp 2000w" sizes="100vw" width="2000" height="1250" loading="lazy" decoding="async" alt="">
+    <li class="sr-room" style="--g:#1d3a30;--a:#f0c043;--k:#24160f">
       <div class="wrap sr-room-in">
         <div class="sr-room-words">
-          <p class="sr-kind">A Mexican bakery on East Sprague</p>
+          <p class="sr-kind">A Mexican bakery</p>
           <h3>Panadería La Charola</h3>
           <p class="sr-what">Spanish and English on one page: how the bakery's day goes, what's in the case, cake orders and weekend tamales.</p>
           <a class="sr-open" href="https://sites.rotaserie.com/panaderia-la-charola/" target="_blank" rel="noopener">Open the sample<span class="sr-vh">: Panadería La Charola</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
-        <span class="sr-phone sr-room-phone"><img src="img/storefront/charola.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The Panadería La Charola sample on a phone: baskets of pan dulce above the name in cream on cactus green, the hours and the Llamar button"></span>
+        <div class="sr-room-pic">
+          <img class="sr-place" src="img/storefront/place-charola-1000.webp" srcset="img/storefront/place-charola-1000.webp 1000w, img/storefront/place-charola.webp 2000w" sizes="(min-width: 960px) 56vw, 100vw" width="2000" height="1250" loading="lazy" decoding="async" alt="">
+          <div class="sr-pair">
+            <div class="sr-lap"><div class="sr-lid"><div class="sr-scr"><img src="img/storefront/charola-laptop.webp" width="1200" height="1650" loading="lazy" decoding="async" alt=""></div></div><div class="sr-base"></div></div>
+            <div class="sr-pho"><div class="sr-scr"><img src="img/storefront/charola-scroll.webp" width="540" height="3856" loading="lazy" decoding="async" alt="The Panadería La Charola sample on a phone: baskets of pan dulce above the name in cream on cactus green, the hours and the Llamar button"></div></div>
+          </div>
+        </div>
       </div>
     </li>
-    <li class="sr-room">
-      <img class="sr-place" src="img/storefront/place-nettleton-1000.webp" srcset="img/storefront/place-nettleton-1000.webp 1000w, img/storefront/place-nettleton.webp 2000w" sizes="100vw" width="2000" height="1250" loading="lazy" decoding="async" alt="">
+    <li class="sr-room" style="--g:#1c2a44;--a:#d8b27a;--k:#171a20">
       <div class="wrap sr-room-in">
         <div class="sr-room-words">
-          <p class="sr-kind">A barbershop in West Central</p>
+          <p class="sr-kind">A barbershop</p>
           <h3>Nettleton Barber Co.</h3>
           <p class="sr-what">Open now, Call and Directions come first, and the prices sit on a painted board like the one on the shop wall.</p>
           <a class="sr-open" href="https://sites.rotaserie.com/nettleton-barber-co/" target="_blank" rel="noopener">Open the sample<span class="sr-vh">: Nettleton Barber Co.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
-        <span class="sr-phone sr-room-phone"><img src="img/storefront/nettleton.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The Nettleton Barber Co. sample on a phone: the name in white and red on navy beside a barber pole, Open now and a Call button"></span>
+        <div class="sr-room-pic">
+          <img class="sr-place" src="img/storefront/place-nettleton-1000.webp" srcset="img/storefront/place-nettleton-1000.webp 1000w, img/storefront/place-nettleton.webp 2000w" sizes="(min-width: 960px) 56vw, 100vw" width="2000" height="1250" loading="lazy" decoding="async" alt="">
+          <div class="sr-pair">
+            <div class="sr-lap"><div class="sr-lid"><div class="sr-scr"><img src="img/storefront/nettleton-laptop.webp" width="1200" height="1650" loading="lazy" decoding="async" alt=""></div></div><div class="sr-base"></div></div>
+            <div class="sr-pho"><div class="sr-scr"><img src="img/storefront/nettleton-scroll.webp" width="540" height="3856" loading="lazy" decoding="async" alt="The Nettleton Barber Co. sample on a phone: the name in white and red on navy beside a barber pole, Open now and a Call button"></div></div>
+          </div>
+        </div>
       </div>
     </li>
-    <li class="sr-room">
-      <img class="sr-place" src="img/storefront/place-wren-1000.webp" srcset="img/storefront/place-wren-1000.webp 1000w, img/storefront/place-wren.webp 2000w" sizes="100vw" width="2000" height="1250" loading="lazy" decoding="async" alt="">
+    <li class="sr-room" style="--g:#2a2326;--a:#e46f8c;--k:#22191c">
       <div class="wrap sr-room-in">
         <div class="sr-room-words">
-          <p class="sr-kind">A nail studio on the South Hill</p>
+          <p class="sr-kind">A nail studio</p>
           <h3>Wren Nail Studio</h3>
           <p class="sr-what">Tap a bottle of polish and the whole page wears its color, with Call and Text right under it.</p>
           <a class="sr-open" href="https://sites.rotaserie.com/wren-nail-studio/" target="_blank" rel="noopener">Open the sample<span class="sr-vh">: Wren Nail Studio</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
-        <span class="sr-phone sr-room-phone"><img src="img/storefront/wren.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The Wren Nail Studio sample on a phone: shelves of polish bottles with Spokane names under the words Pick a color, and a Call button"></span>
+        <div class="sr-room-pic">
+          <img class="sr-place" src="img/storefront/place-wren-1000.webp" srcset="img/storefront/place-wren-1000.webp 1000w, img/storefront/place-wren.webp 2000w" sizes="(min-width: 960px) 56vw, 100vw" width="2000" height="1250" loading="lazy" decoding="async" alt="">
+          <div class="sr-pair">
+            <div class="sr-lap"><div class="sr-lid"><div class="sr-scr"><img src="img/storefront/wren-laptop.webp" width="1200" height="1650" loading="lazy" decoding="async" alt=""></div></div><div class="sr-base"></div></div>
+            <div class="sr-pho"><div class="sr-scr"><img src="img/storefront/wren-scroll.webp" width="540" height="3856" loading="lazy" decoding="async" alt="The Wren Nail Studio sample on a phone: shelves of polish bottles with Spokane names under the words Pick a color, and a Call button"></div></div>
+          </div>
+        </div>
       </div>
     </li>
     
@@ -212,9 +252,9 @@
       <figcaption>Robert, second from left, with the kitchen team at Spiros in Shoreline</figcaption>
     </figure>
     <div class="sr-who-words">
-      <h2 id="who-h">Robert Banchero, a Gonzaga student in Spokane</h2>
+      <h2 id="who-h">Robert Banchero, a Gonzaga student from Shoreline</h2>
       <p>I grew up in Shoreline working at Spiros, my family's pizza restaurant. I've done its IT work, and I built Rotaserie, the scheduling app the rest of this website is about, to run its schedule.</p>
-      <p>Now I'm at Gonzaga, and I make websites for businesses here in Spokane. If you'd rather talk it over in person, I can come by. Our emails carry a Shoreline address because that's home, and it's where the company is registered.</p>
+      <p>Now I'm at Gonzaga in Spokane, and I make websites for businesses in Spokane and Shoreline. If you'd rather talk it over in person, say so and we'll find a time. Our emails carry a Shoreline address because that's home, and it's where the company is registered.</p>
       <p>Text or call 425-414-0518 and you reach me.</p>
       <div class="sr-acts">
         <a class="sr-btn sr-btn-fill" href="sms:+14254140518">Text Robert</a>
@@ -269,8 +309,7 @@
   </div>
 </section>
 
-<section class="sr-end" id="start" aria-labelledby="end-h">
-  <img class="sr-end-photo" src="img/storefront/spokane-1000.webp" srcset="img/storefront/spokane-1000.webp 1000w, img/storefront/spokane.webp 2000w" sizes="100vw" width="2000" height="1333" loading="lazy" decoding="async" alt="">
+<section class="sr-end" id="start" aria-labelledby="end-h" style="--a1:#ffc21a;--g1:#16130f;--a2:#e6a54c;--g2:#1d1a16;--a3:#f0c043;--g3:#1d3a30;--a4:#d8b27a;--g4:#1c2a44;--a5:#e46f8c;--g5:#2a2326;">
   <div class="wrap sr-end-in">
     <h2 id="end-h">Want to see yours?</h2>
     <p class="sr-lead">Text or call Robert, and we'll show you a site made for your business.</p>
