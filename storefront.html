@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-v="3073828380">
+<html lang="en" data-v="fee5bcfe95">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -24,11 +24,11 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("sb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="tokens.css?v=3073828380">
-<link rel="stylesheet" href="styles.css?v=3073828380">
+<link rel="stylesheet" href="tokens.css?v=fee5bcfe95">
+<link rel="stylesheet" href="styles.css?v=fee5bcfe95">
 <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="storefront.css?v=3073828380">
-<script src="site.js?v=3073828380" defer></script>
+<link rel="stylesheet" href="storefront.css?v=fee5bcfe95">
+<script src="site.js?v=fee5bcfe95" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/img/*"}},{"not":{"href_matches":"/demo/*"}},{"not":{"href_matches":"/fonts/*"}},{"not":{"href_matches":"/vendor/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="sf sfp">
@@ -61,20 +61,20 @@
 
 <main id="main">
 <!-- ROTASERIE STOREFRONT, the page for owners. Words: _src/strings.en.json, pages.storefront. Styles: storefront.css
-     (loaded by this page only). The first screen and the showroom are built from the "samples" list there. The first
-     screen is timed for FIVE samples (storefront.css, "the first screen"): change --sr-n and the keyframes there to show
-     a different number. Each sample needs, in img/storefront/:
+     (loaded by this page only). The first screen and the showroom are built from the "samples" list there. The page's
+     colours are set for up to SIX samples (storefront.css, "the first screen"). Each sample needs, in img/storefront/:
        <img>-laptop.webp   the sample at 1440 wide, top 1980px, shrunk to 1200 wide (what the laptop shows)
        <img>-scroll.webp   the sample at 390 wide, top 3.3 screens, 540 wide (what the phone shows as it scrolls)
        <img>-glow.webp     place-<img>, shrunk to 48 wide (the coloured light behind the first screen)
        place-<img>.webp and place-<img>-1000.webp   a photo of its kind of place, 2000 x 1250 and 1000 x 625
      and its own colours in the list: ground (dark, behind white text), accent (its button colour), accent_ink.
-     No script: picking a sample is a radio button and :has(); with reduced motion nothing turns or scrolls. -->
+     The first screen is a row to swipe (scroll snapping); the names under it are links to each one. site.js adds the
+     rest: the page's colours follow the sample in view (data-on on the section), the arrows, and a slide every few
+     seconds until the visitor touches it. Without the script it still swipes, in the first sample's colours. -->
 
 <div class="sr-dark">
-<section class="sr-hero" aria-labelledby="sr-h1" style="--g1:#16130f;--a1:#ffc21a;--k1:#1a1405;--g2:#1d1a16;--a2:#e6a54c;--k2:#16120c;--g3:#1d3a30;--a3:#f0c043;--k3:#24160f;--g4:#1c2a44;--a4:#d8b27a;--k4:#171a20;--g5:#2a2326;--a5:#e46f8c;--k5:#22191c;">
-  <input class="sr-radio sr-vh" type="radio" name="sr-pick" id="sr-p0" checked aria-label="Show all five in turn"><input class="sr-radio sr-vh" type="radio" name="sr-pick" id="sr-p1" aria-label="Haven Street Diner"><input class="sr-radio sr-vh" type="radio" name="sr-pick" id="sr-p2" aria-label="Basalt Garage"><input class="sr-radio sr-vh" type="radio" name="sr-pick" id="sr-p3" aria-label="Panadería La Charola"><input class="sr-radio sr-vh" type="radio" name="sr-pick" id="sr-p4" aria-label="Nettleton Barber Co."><input class="sr-radio sr-vh" type="radio" name="sr-pick" id="sr-p5" aria-label="Wren Nail Studio">
-  <div class="sr-glow" aria-hidden="true"><img src="img/storefront/diner-glow.webp" width="48" height="30" alt="" style="--i:1"><img src="img/storefront/basalt-glow.webp" width="48" height="30" alt="" style="--i:2"><img src="img/storefront/charola-glow.webp" width="48" height="30" alt="" style="--i:3"><img src="img/storefront/nettleton-glow.webp" width="48" height="30" alt="" style="--i:4"><img src="img/storefront/wren-glow.webp" width="48" height="30" alt="" style="--i:5"></div>
+<section class="sr-hero" data-swipe-hero aria-labelledby="sr-h1" style="--g1:#16130f;--a1:#ffc21a;--k1:#1a1405;--g2:#1d1a16;--a2:#e6a54c;--k2:#16120c;--g3:#1d3a30;--a3:#f0c043;--k3:#24160f;--g4:#1c2a44;--a4:#d8b27a;--k4:#171a20;--g5:#2a2326;--a5:#e46f8c;--k5:#22191c;">
+  <div class="sr-glow" aria-hidden="true"><img src="img/storefront/diner-glow.webp" width="48" height="30" alt=""><img src="img/storefront/basalt-glow.webp" width="48" height="30" alt=""><img src="img/storefront/charola-glow.webp" width="48" height="30" alt=""><img src="img/storefront/nettleton-glow.webp" width="48" height="30" alt=""><img src="img/storefront/wren-glow.webp" width="48" height="30" alt=""></div>
   <div class="wrap sr-hero-in">
     <h1 id="sr-h1"><span>We build your website first.</span> <span>Nothing to pay until you like it.</span></h1>
     <div class="sr-hero-words">
@@ -85,31 +85,57 @@
       </div>
       <p class="sr-price-line"><b>$399</b> plus tax to build it. Your first month is free, then <b>$49</b> a month plus tax. No contract.</p>
     </div>
-    <div class="sr-stage" aria-hidden="true">
-      <div class="sr-pair">
-        <div class="sr-lap"><div class="sr-lid"><div class="sr-scr"><img class="sr-lay" src="img/storefront/diner-laptop.webp" width="1200" height="1650" alt="" style="--i:1" fetchpriority="high"><img class="sr-lay" src="img/storefront/basalt-laptop.webp" width="1200" height="1650" alt="" style="--i:2"><img class="sr-lay" src="img/storefront/charola-laptop.webp" width="1200" height="1650" alt="" style="--i:3"><img class="sr-lay" src="img/storefront/nettleton-laptop.webp" width="1200" height="1650" alt="" style="--i:4"><img class="sr-lay" src="img/storefront/wren-laptop.webp" width="1200" height="1650" alt="" style="--i:5"></div></div><div class="sr-base"></div></div>
-        <div class="sr-pho"><div class="sr-scr"><img class="sr-lay" src="img/storefront/diner-scroll.webp" width="540" height="3856" alt="" style="--i:1"><img class="sr-lay" src="img/storefront/basalt-scroll.webp" width="540" height="3856" alt="" style="--i:2"><img class="sr-lay" src="img/storefront/charola-scroll.webp" width="540" height="3856" alt="" style="--i:3"><img class="sr-lay" src="img/storefront/nettleton-scroll.webp" width="540" height="3856" alt="" style="--i:4"><img class="sr-lay" src="img/storefront/wren-scroll.webp" width="540" height="3856" alt="" style="--i:5"></div></div>
+    <div class="sr-stage">
+      <ol class="sr-swipe" data-swipe tabindex="0" aria-label="The five sample sites, side by side">
+        <li class="sr-slide" id="sr-s1" style="--g:#16130f;--a:#ffc21a;--k:#1a1405">
+          <div class="sr-pair" aria-hidden="true">
+            <div class="sr-lap"><div class="sr-lid"><div class="sr-scr"><img src="img/storefront/diner-laptop.webp" width="1200" height="1650" alt="" fetchpriority="high"></div></div><div class="sr-base"></div></div>
+            <div class="sr-pho"><div class="sr-scr"><img src="img/storefront/diner-scroll.webp" width="540" height="3856" alt=""></div></div>
+          </div>
+          <p class="sr-cap"><i aria-hidden="true"></i><b>Haven Street Diner</b> <span>A diner</span> <a href="https://sites.rotaserie.com/haven-street-diner/" target="_blank" rel="noopener">Open<span class="sr-vh">: Haven Street Diner</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
+        </li><li class="sr-slide" id="sr-s2" style="--g:#1d1a16;--a:#e6a54c;--k:#16120c">
+          <div class="sr-pair" aria-hidden="true">
+            <div class="sr-lap"><div class="sr-lid"><div class="sr-scr"><img src="img/storefront/basalt-laptop.webp" width="1200" height="1650" alt="" loading="lazy" decoding="async"></div></div><div class="sr-base"></div></div>
+            <div class="sr-pho"><div class="sr-scr"><img src="img/storefront/basalt-scroll.webp" width="540" height="3856" alt="" loading="lazy" decoding="async"></div></div>
+          </div>
+          <p class="sr-cap"><i aria-hidden="true"></i><b>Basalt Garage</b> <span>An auto repair shop</span> <a href="https://sites.rotaserie.com/basalt-garage/" target="_blank" rel="noopener">Open<span class="sr-vh">: Basalt Garage</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
+        </li><li class="sr-slide" id="sr-s3" style="--g:#1d3a30;--a:#f0c043;--k:#24160f">
+          <div class="sr-pair" aria-hidden="true">
+            <div class="sr-lap"><div class="sr-lid"><div class="sr-scr"><img src="img/storefront/charola-laptop.webp" width="1200" height="1650" alt="" loading="lazy" decoding="async"></div></div><div class="sr-base"></div></div>
+            <div class="sr-pho"><div class="sr-scr"><img src="img/storefront/charola-scroll.webp" width="540" height="3856" alt="" loading="lazy" decoding="async"></div></div>
+          </div>
+          <p class="sr-cap"><i aria-hidden="true"></i><b>Panadería La Charola</b> <span>A Mexican bakery</span> <a href="https://sites.rotaserie.com/panaderia-la-charola/" target="_blank" rel="noopener">Open<span class="sr-vh">: Panadería La Charola</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
+        </li><li class="sr-slide" id="sr-s4" style="--g:#1c2a44;--a:#d8b27a;--k:#171a20">
+          <div class="sr-pair" aria-hidden="true">
+            <div class="sr-lap"><div class="sr-lid"><div class="sr-scr"><img src="img/storefront/nettleton-laptop.webp" width="1200" height="1650" alt="" loading="lazy" decoding="async"></div></div><div class="sr-base"></div></div>
+            <div class="sr-pho"><div class="sr-scr"><img src="img/storefront/nettleton-scroll.webp" width="540" height="3856" alt="" loading="lazy" decoding="async"></div></div>
+          </div>
+          <p class="sr-cap"><i aria-hidden="true"></i><b>Nettleton Barber Co.</b> <span>A barbershop</span> <a href="https://sites.rotaserie.com/nettleton-barber-co/" target="_blank" rel="noopener">Open<span class="sr-vh">: Nettleton Barber Co.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
+        </li><li class="sr-slide" id="sr-s5" style="--g:#2a2326;--a:#e46f8c;--k:#22191c">
+          <div class="sr-pair" aria-hidden="true">
+            <div class="sr-lap"><div class="sr-lid"><div class="sr-scr"><img src="img/storefront/wren-laptop.webp" width="1200" height="1650" alt="" loading="lazy" decoding="async"></div></div><div class="sr-base"></div></div>
+            <div class="sr-pho"><div class="sr-scr"><img src="img/storefront/wren-scroll.webp" width="540" height="3856" alt="" loading="lazy" decoding="async"></div></div>
+          </div>
+          <p class="sr-cap"><i aria-hidden="true"></i><b>Wren Nail Studio</b> <span>A nail studio</span> <a href="https://sites.rotaserie.com/wren-nail-studio/" target="_blank" rel="noopener">Open<span class="sr-vh">: Wren Nail Studio</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
+        </li>
+      </ol>
+      <div class="sr-swipe-bar">
+        <p class="sr-hint" aria-hidden="true">Swipe to see all five<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+        <div class="sr-arrows" hidden>
+          <button type="button" data-step="-1" aria-label="Previous sample"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" data-step="1" aria-label="Next sample"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
       </div>
     </div>
     <div class="sr-picker">
-      <p class="sr-pick-note">All five businesses are made up. Tap one to see it in its colors. <label class="sr-play" for="sr-p0">Show all five in turn</label></p>
-      <ol class="sr-pick" aria-label="The sample sites">
-        <li style="--i:1;--g:#16130f;--a:#ffc21a">
-          <label for="sr-p1"><i aria-hidden="true"></i><b>Haven Street Diner</b><span>A diner</span></label>
-          <a href="https://sites.rotaserie.com/haven-street-diner/" target="_blank" rel="noopener">Open<span class="sr-vh">: Haven Street Diner</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        </li><li style="--i:2;--g:#1d1a16;--a:#e6a54c">
-          <label for="sr-p2"><i aria-hidden="true"></i><b>Basalt Garage</b><span>An auto repair shop</span></label>
-          <a href="https://sites.rotaserie.com/basalt-garage/" target="_blank" rel="noopener">Open<span class="sr-vh">: Basalt Garage</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        </li><li style="--i:3;--g:#1d3a30;--a:#f0c043">
-          <label for="sr-p3"><i aria-hidden="true"></i><b>Panadería La Charola</b><span>A Mexican bakery</span></label>
-          <a href="https://sites.rotaserie.com/panaderia-la-charola/" target="_blank" rel="noopener">Open<span class="sr-vh">: Panadería La Charola</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        </li><li style="--i:4;--g:#1c2a44;--a:#d8b27a">
-          <label for="sr-p4"><i aria-hidden="true"></i><b>Nettleton Barber Co.</b><span>A barbershop</span></label>
-          <a href="https://sites.rotaserie.com/nettleton-barber-co/" target="_blank" rel="noopener">Open<span class="sr-vh">: Nettleton Barber Co.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        </li><li style="--i:5;--g:#2a2326;--a:#e46f8c">
-          <label for="sr-p5"><i aria-hidden="true"></i><b>Wren Nail Studio</b><span>A nail studio</span></label>
-          <a href="https://sites.rotaserie.com/wren-nail-studio/" target="_blank" rel="noopener">Open<span class="sr-vh">: Wren Nail Studio</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-        </li>
+      <p class="sr-pick-note">All five businesses are made up.</p>
+      <ol class="sr-pick" aria-label="Go to a sample">
+        <li style="--g:#16130f;--a:#ffc21a"><a href="#sr-s1" data-jump aria-current="true"><i aria-hidden="true"></i><b>Haven Street Diner</b><span>A diner</span></a></li>
+        <li style="--g:#1d1a16;--a:#e6a54c"><a href="#sr-s2" data-jump><i aria-hidden="true"></i><b>Basalt Garage</b><span>An auto repair shop</span></a></li>
+        <li style="--g:#1d3a30;--a:#f0c043"><a href="#sr-s3" data-jump><i aria-hidden="true"></i><b>Panadería La Charola</b><span>A Mexican bakery</span></a></li>
+        <li style="--g:#1c2a44;--a:#d8b27a"><a href="#sr-s4" data-jump><i aria-hidden="true"></i><b>Nettleton Barber Co.</b><span>A barbershop</span></a></li>
+        <li style="--g:#2a2326;--a:#e46f8c"><a href="#sr-s5" data-jump><i aria-hidden="true"></i><b>Wren Nail Studio</b><span>A nail studio</span></a></li>
+        
       </ol>
     </div>
   </div>

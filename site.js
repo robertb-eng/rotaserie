@@ -1,4 +1,5 @@
-/* Rotaserie product site: light/dark switch, the phone menu, the film, early access, screenshot zoom, fade-in on scroll.
+/* Rotaserie product site: light/dark switch, the phone menu, the film, early access, screenshot zoom, fade-in on scroll,
+   the Storefront page's row of samples.
    The Type to Build demo is its own script (demo/ttb.js), loaded only when the pane is near the screen. */
 (function () {
   'use strict';
@@ -233,6 +234,73 @@
       po.observe(el);
     } else idle(load);
   });
+
+  // Storefront page: the samples side by side. The page wears the colours of the one in view (data-on), the arrows move
+  // one at a time, the names go to one, and the row moves on by itself every few seconds until the visitor touches it.
+  // Without this the row still swipes and the names are plain links to each sample.
+  var hero = $('[data-swipe-hero]');
+  if (hero) (function () {
+    var track = $('[data-swipe]', hero), slides = $$('.sr-slide', hero), jumps = $$('[data-jump]', hero);
+    var arrows = $('.sr-arrows', hero), on = -1, timer = null, done = calm, visible = false, tick = false, aim = -1, aimTimer = null;
+    var EVERY = 7000;
+    function show(i) {
+      if (i === on) return;
+      on = i;
+      hero.dataset.on = i + 1;
+      slides.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+      jumps.forEach(function (a, k) { if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+    function inView() {
+      var max = track.scrollWidth - track.clientWidth;
+      if (track.scrollLeft >= max - 2) return slides.length - 1;
+      var step = slides[1].offsetLeft - slides[0].offsetLeft;
+      return Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / step)));
+    }
+    function go(i) {
+      i = (i + slides.length) % slides.length;
+      // while the row slides to it, the colours go straight to the one asked for, not through the ones passed on the way
+      aim = i;
+      clearTimeout(aimTimer);
+      aimTimer = setTimeout(function () { aim = -1; }, 900);
+      track.scrollTo({left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: calm ? 'auto' : 'smooth'});
+      show(i);
+    }
+    function stop() {
+      hero.classList.add('touched');
+      if (done) return;
+      done = true;
+      clearInterval(timer);
+      hero.classList.remove('auto');
+    }
+    function play() {
+      if (done || timer) return;
+      hero.classList.add('auto');
+      timer = setInterval(function () { go(on + 1); }, EVERY);
+    }
+    function pause() { clearInterval(timer); timer = null; hero.classList.remove('auto'); }
+    track.addEventListener('scroll', function () {
+      if (tick) return;
+      tick = true;
+      requestAnimationFrame(function () { tick = false; if (aim < 0) show(inView()); });
+    }, {passive: true});
+    track.addEventListener('scrollend', function () { aim = -1; show(inView()); });
+    ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (e) { track.addEventListener(e, function () { aim = -1; stop(); }, {passive: true}); });
+    jumps.forEach(function (a, k) { a.addEventListener('click', function (e) { e.preventDefault(); stop(); go(k); }); });
+    if (arrows) {
+      arrows.hidden = false;
+      $$('[data-step]', arrows).forEach(function (b) {
+        b.addEventListener('click', function () { stop(); go(on + Number(b.getAttribute('data-step'))); });
+      });
+    }
+    show(0);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        visible = en[0].isIntersecting;
+        if (visible) play(); else pause();
+      }, {threshold: 0.35}).observe(track);
+    }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); else if (visible) play(); });
+  })();
 
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();

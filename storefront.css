@@ -49,21 +49,21 @@ body.sfp main h2{font-size:clamp(30px,2.4vw + 18px,52px);line-height:1.06}
 .sr-lap .sr-scr::after{content:"";position:absolute;inset:0;z-index:9;background:linear-gradient(120deg,rgba(255,255,255,.06),transparent 35%);pointer-events:none}
 @keyframes sr-glide{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + var(--sh)))}}
 
-/* ---------- the first screen: five samples take turns on the laptop and phone, and the page wears each one's colours.
-   One turn is --sr-slot; the cycle is five turns. Tapping a sample in the list (a radio button) stops on it. ---------- */
+/* ---------- the first screen: the five samples side by side, to swipe through. site.js sets data-on="n" on the section
+   for the one in view, and the page takes on that sample's colours (--g ground, --a accent, --k text on the accent).
+   Without the script it stays in the first sample's colours and still swipes. Colours are set for up to six. ---------- */
 @property --hg{syntax:"<color>";inherits:true;initial-value:#16130f}
 @property --ha{syntax:"<color>";inherits:true;initial-value:#f2a33a}
 @property --hk{syntax:"<color>";inherits:true;initial-value:#2b1404}
-.sr-hero{--sr-slot:9s;--sr-T:45s;--hg:var(--g1);--ha:var(--a1);--hk:var(--k1);position:relative;isolation:isolate;overflow:hidden;background:var(--hg);
-  padding-block:clamp(28px,4vw,56px) 0;animation:sr-wear var(--sr-T) linear -.9s infinite both}
-@keyframes sr-wear{0%{--hg:var(--g5);--ha:var(--a5);--hk:var(--k5)}2%,20%{--hg:var(--g1);--ha:var(--a1);--hk:var(--k1)}22%,40%{--hg:var(--g2);--ha:var(--a2);--hk:var(--k2)}
-  42%,60%{--hg:var(--g3);--ha:var(--a3);--hk:var(--k3)}62%,80%{--hg:var(--g4);--ha:var(--a4);--hk:var(--k4)}82%,100%{--hg:var(--g5);--ha:var(--a5);--hk:var(--k5)}}
+.sr-hero{--hg:var(--g1);--ha:var(--a1);--hk:var(--k1);--sr-auto:7s;position:relative;isolation:isolate;overflow:hidden;background:var(--hg);
+  padding-block:clamp(28px,4vw,56px) 0;transition:--hg .7s var(--ease-out),--ha .7s var(--ease-out),--hk .7s var(--ease-out)}
 .sr-glow{position:absolute;inset:-60px;z-index:-2}
-.sr-glow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(36px) saturate(1.4) brightness(.55);transform:scale(1.1)}
+.sr-glow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(36px) saturate(1.4) brightness(.55);transform:scale(1.1);opacity:0;transition:opacity .9s var(--ease-out)}
+.sr-hero:not([data-on]) .sr-glow img:first-child{opacity:1}
 .sr-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(90deg,var(--hg) 0,color-mix(in srgb,var(--hg) 82%,transparent) 34%,transparent 72%),linear-gradient(0deg,var(--d-bg),transparent 26%)}
-.sr-hero-in{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-areas:"h st" "w st" "p p";align-content:center;column-gap:clamp(24px,3vw,48px);row-gap:24px;
-  min-height:min(880px,calc(100svh - 64px))}
+.sr-hero-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:"h st" "w st" "p p";align-content:center;column-gap:clamp(24px,3vw,48px);row-gap:24px;
+  min-height:min(900px,calc(100svh - 64px))}
 body.sfp main .sr-hero h1{grid-area:h;align-self:end;font-size:clamp(40px,3.4vw + 16px,68px);line-height:1.02;letter-spacing:-.016em;max-width:10.5em;text-wrap:balance}
 .sr-hero h1 span{display:block}
 .sr-hero h1 span+span{font-weight:340;letter-spacing:-.01em}
@@ -72,88 +72,89 @@ body.sfp main .sr-hero h1{grid-area:h;align-self:end;font-size:clamp(40px,3.4vw 
 .sr-hero .sr-btn-fill:hover{background:var(--ha);filter:brightness(1.07)}
 .sr-price-line{font-size:var(--t-18);line-height:1.5;color:var(--d-ink);max-width:30em;font-variant-numeric:tabular-nums}
 .sr-price-line b{font:600 1.3em/1 var(--display);letter-spacing:-.01em}
-.sr-stage{grid-area:st;align-self:center;display:grid;place-items:center}
-.sr-hero .sr-pair{--lw:clamp(480px,41vw,620px)}
-.sr-hero .sr-lay{opacity:0;animation:sr-turn var(--sr-T) linear infinite both;animation-delay:calc((var(--i) - 1) * var(--sr-slot) - .9s)}
-.sr-hero .sr-scr .sr-lay{animation-name:sr-turn,sr-roll}
-.sr-glow img{opacity:0;animation:sr-turn var(--sr-T) linear infinite both;animation-delay:calc((var(--i) - 1) * var(--sr-slot) - .9s)}
-.sr-lap .sr-lay{--deep:.9}.sr-pho .sr-lay{--deep:1.6}
-@keyframes sr-turn{0%{opacity:0}2%,22%{opacity:1}22.1%,100%{opacity:0}}
-@keyframes sr-roll{0%,6.6%{transform:translateY(0);animation-timing-function:cubic-bezier(.65,0,.35,1)}17%,100%{transform:translateY(calc(var(--sh) * var(--deep) * -1))}}
 
-/* the list of samples: a progress line over the one showing; tap one to stop on it */
+/* the row to swipe: it runs out to the right edge of the window, so the next sample shows at the edge */
+.sr-stage{grid-area:st;align-self:center;min-width:0;margin-right:calc(-1 * max(var(--gutter),(100vw - var(--wrap)) / 2))}
+.sr-swipe{--lw:clamp(420px,34vw,540px);position:relative;list-style:none;margin:0;padding:8px 0 4px;display:flex;gap:clamp(20px,3vw,48px);overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:6px;border-radius:4px}
+.sr-swipe::-webkit-scrollbar{display:none}
+.sr-swipe::after{content:"";flex:0 0 max(1px,calc(100% - var(--lw) * 1.145 - 40px))}
+.sr-slide{flex:none;scroll-snap-align:start;scroll-snap-stop:always;display:grid;gap:22px;justify-items:start}
+.sr-slide .sr-pair{--lw:inherit}
+.sr-slide{--lw:inherit}
+.sr-swipe .sr-pair{width:calc(var(--lw) + var(--pw) * .5)}
+.sr-slide:not(.on) .sr-pair{opacity:.55;transition:opacity .5s var(--ease-out)}
+.sr-hero:not([data-on]) .sr-slide .sr-pair,.sr-slide.on .sr-pair{opacity:1}
+.sr-cap{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:var(--t-16);color:var(--d-muted)}
+.sr-cap i{width:14px;height:14px;border-radius:50%;background:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 60%,transparent)}
+.sr-cap b{color:var(--d-ink);font-weight:700}
+.sr-cap a{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding-inline:6px;color:var(--d-ink);font-weight:700;text-underline-offset:3px}
+.sr-cap a svg,.sr-hint svg,.sr-arrows svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* the screens scroll slowly through the sample that's in view */
+.sr-slide .sr-scr img{will-change:transform}
+.sr-hero:not([data-on]) .sr-slide:first-child .sr-scr img,.sr-slide.on .sr-scr img{animation:sr-glide 34s cubic-bezier(.45,0,.55,1) 1.2s infinite alternate both}
+@keyframes sr-glide{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + var(--sh)))}}
+
+/* under the row: the nudge, and arrows for a mouse (site.js shows them) */
+.sr-swipe-bar{display:flex;align-items:center;gap:16px;margin-top:14px;margin-right:max(var(--gutter),(100vw - var(--wrap)) / 2)}
+.sr-hint{display:inline-flex;align-items:center;gap:8px;font-size:var(--t-16);font-weight:700;color:var(--d-ink)}
+.sr-hint svg{width:20px;height:20px;animation:sr-nudge 1.6s var(--ease-out) infinite}
+@keyframes sr-nudge{0%,40%,100%{transform:translateX(0)}20%{transform:translateX(6px)}}
+.sr-hero.touched .sr-hint svg{animation:none}
+.sr-arrows{display:flex;gap:8px;margin-left:auto}
+.sr-arrows[hidden]{display:none}
+.sr-arrows button{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(244,236,224,.3);background:rgba(0,0,0,.18);color:var(--d-ink);cursor:pointer;
+  transition:background-color var(--dur-state) var(--ease-out),border-color var(--dur-state) var(--ease-out)}
+.sr-arrows button:hover{background:var(--ha);border-color:var(--ha);color:var(--hk)}
+.sr-arrows svg{width:20px;height:20px}
+
+/* the names: tap one to go to it; a line fills over the one in view while the row moves on its own */
 .sr-picker{grid-area:p;padding-bottom:clamp(24px,3vw,36px)}
 .sr-pick-note{font-size:var(--t-14);color:var(--d-muted);margin-bottom:10px}
-.sr-play{display:none;margin-left:6px;color:var(--d-ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .sr-pick{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.sr-pick li{display:grid;align-content:start;gap:4px}
-.sr-pick label{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;min-height:64px;padding:14px 0 4px;cursor:pointer;
-  opacity:.72;animation:sr-act var(--sr-T) linear infinite both;animation-delay:calc((var(--i) - 1) * var(--sr-slot) - .9s)}
-.sr-pick label::before,.sr-pick label::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:rgba(244,236,224,.22)}
-.sr-pick label::after{background:var(--a);transform-origin:left;transform:scaleX(0);animation:sr-prog var(--sr-T) linear infinite both;animation-delay:calc((var(--i) - 1) * var(--sr-slot) - .9s)}
+.sr-pick a{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;min-height:64px;padding:14px 0 4px;color:inherit;text-decoration:none;opacity:.7;
+  transition:opacity var(--dur-state) var(--ease-out)}
+.sr-pick a::before,.sr-pick a::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:rgba(244,236,224,.22)}
+.sr-pick a::after{background:var(--a);transform-origin:left;transform:scaleX(0)}
+.sr-pick a[aria-current]{opacity:1}
+.sr-pick a[aria-current]::after{transform:none}
+.sr-hero.auto .sr-pick a[aria-current]::after{animation:sr-prog var(--sr-auto) linear both}
+@keyframes sr-prog{from{transform:scaleX(0)}to{transform:none}}
 .sr-pick i{grid-row:span 2;width:22px;height:22px;border-radius:50%;background:var(--a);box-shadow:0 0 0 3px var(--g),0 0 0 4px rgba(244,236,224,.28)}
 .sr-pick b{font-size:var(--t-16);font-weight:700;color:var(--d-ink);line-height:1.25}
-.sr-pick label span{font-size:var(--t-14);color:var(--d-muted)}
-.sr-pick label:hover b{text-decoration:underline;text-underline-offset:3px}
-.sr-pick a{display:inline-flex;align-items:center;gap:4px;justify-self:start;min-height:32px;margin-left:32px;font-size:var(--t-14);font-weight:700;color:var(--d-ink);text-underline-offset:3px}
-.sr-pick a svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-@keyframes sr-act{0%{opacity:.72}2%,20%{opacity:1}22%,100%{opacity:.72}}
-@keyframes sr-prog{0%{transform:scaleX(0)}20%{transform:scaleX(1)}20.01%,100%{transform:scaleX(0)}}
-
-/* a sample picked: everything stops on it, in its colours, and its site scrolls slowly */
-.sr-hero:has(.sr-radio:not(#sr-p0):checked){animation:none}
-.sr-hero:has(.sr-radio:not(#sr-p0):checked) :is(.sr-lay,.sr-glow img){animation:none;opacity:0}
-.sr-hero:has(.sr-radio:not(#sr-p0):checked) .sr-pick label{animation:none;opacity:.72}
-.sr-hero:has(.sr-radio:not(#sr-p0):checked) .sr-pick label::after{animation:none;transform:scaleX(0)}
-.sr-hero:has(.sr-radio:not(#sr-p0):checked) .sr-play{display:inline}
-.sr-hero:has(#sr-p0:focus-visible) .sr-pick,.sr-hero:has(.sr-radio:focus-visible) .sr-play{outline:2px solid var(--d-ink);outline-offset:6px;border-radius:2px}
-@keyframes sr-show-glide{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + var(--sh)))}}
-.sr-hero:has(#sr-p1:checked){--hg:var(--g1);--ha:var(--a1);--hk:var(--k1)}
-.sr-hero:has(#sr-p1:checked) :is(.sr-scr .sr-lay:nth-child(1),.sr-glow img:nth-child(1)){opacity:1}
-.sr-hero:has(#sr-p1:checked) .sr-scr .sr-lay:nth-child(1){animation:sr-show-glide 30s cubic-bezier(.45,0,.55,1) infinite alternate}
-.sr-hero:has(#sr-p1:checked) .sr-pick li:nth-child(1) label{opacity:1}.sr-hero:has(#sr-p1:checked) .sr-pick li:nth-child(1) label::after{transform:none}
-.sr-hero:has(#sr-p1:focus-visible) .sr-pick li:nth-child(1) label{outline:2px solid var(--d-ink);outline-offset:4px;border-radius:2px}
-.sr-hero:has(#sr-p2:checked){--hg:var(--g2);--ha:var(--a2);--hk:var(--k2)}
-.sr-hero:has(#sr-p2:checked) :is(.sr-scr .sr-lay:nth-child(2),.sr-glow img:nth-child(2)){opacity:1}
-.sr-hero:has(#sr-p2:checked) .sr-scr .sr-lay:nth-child(2){animation:sr-show-glide 30s cubic-bezier(.45,0,.55,1) infinite alternate}
-.sr-hero:has(#sr-p2:checked) .sr-pick li:nth-child(2) label{opacity:1}.sr-hero:has(#sr-p2:checked) .sr-pick li:nth-child(2) label::after{transform:none}
-.sr-hero:has(#sr-p2:focus-visible) .sr-pick li:nth-child(2) label{outline:2px solid var(--d-ink);outline-offset:4px;border-radius:2px}
-.sr-hero:has(#sr-p3:checked){--hg:var(--g3);--ha:var(--a3);--hk:var(--k3)}
-.sr-hero:has(#sr-p3:checked) :is(.sr-scr .sr-lay:nth-child(3),.sr-glow img:nth-child(3)){opacity:1}
-.sr-hero:has(#sr-p3:checked) .sr-scr .sr-lay:nth-child(3){animation:sr-show-glide 30s cubic-bezier(.45,0,.55,1) infinite alternate}
-.sr-hero:has(#sr-p3:checked) .sr-pick li:nth-child(3) label{opacity:1}.sr-hero:has(#sr-p3:checked) .sr-pick li:nth-child(3) label::after{transform:none}
-.sr-hero:has(#sr-p3:focus-visible) .sr-pick li:nth-child(3) label{outline:2px solid var(--d-ink);outline-offset:4px;border-radius:2px}
-.sr-hero:has(#sr-p4:checked){--hg:var(--g4);--ha:var(--a4);--hk:var(--k4)}
-.sr-hero:has(#sr-p4:checked) :is(.sr-scr .sr-lay:nth-child(4),.sr-glow img:nth-child(4)){opacity:1}
-.sr-hero:has(#sr-p4:checked) .sr-scr .sr-lay:nth-child(4){animation:sr-show-glide 30s cubic-bezier(.45,0,.55,1) infinite alternate}
-.sr-hero:has(#sr-p4:checked) .sr-pick li:nth-child(4) label{opacity:1}.sr-hero:has(#sr-p4:checked) .sr-pick li:nth-child(4) label::after{transform:none}
-.sr-hero:has(#sr-p4:focus-visible) .sr-pick li:nth-child(4) label{outline:2px solid var(--d-ink);outline-offset:4px;border-radius:2px}
-.sr-hero:has(#sr-p5:checked){--hg:var(--g5);--ha:var(--a5);--hk:var(--k5)}
-.sr-hero:has(#sr-p5:checked) :is(.sr-scr .sr-lay:nth-child(5),.sr-glow img:nth-child(5)){opacity:1}
-.sr-hero:has(#sr-p5:checked) .sr-scr .sr-lay:nth-child(5){animation:sr-show-glide 30s cubic-bezier(.45,0,.55,1) infinite alternate}
-.sr-hero:has(#sr-p5:checked) .sr-pick li:nth-child(5) label{opacity:1}.sr-hero:has(#sr-p5:checked) .sr-pick li:nth-child(5) label::after{transform:none}
-.sr-hero:has(#sr-p5:focus-visible) .sr-pick li:nth-child(5) label{outline:2px solid var(--d-ink);outline-offset:4px;border-radius:2px}
-.sr-hero:has(#sr-p6:checked){--hg:var(--g6);--ha:var(--a6);--hk:var(--k6)}
-.sr-hero:has(#sr-p6:checked) :is(.sr-scr .sr-lay:nth-child(6),.sr-glow img:nth-child(6)){opacity:1}
-.sr-hero:has(#sr-p6:checked) .sr-scr .sr-lay:nth-child(6){animation:sr-show-glide 30s cubic-bezier(.45,0,.55,1) infinite alternate}
-.sr-hero:has(#sr-p6:checked) .sr-pick li:nth-child(6) label{opacity:1}.sr-hero:has(#sr-p6:checked) .sr-pick li:nth-child(6) label::after{transform:none}
-.sr-hero:has(#sr-p6:focus-visible) .sr-pick li:nth-child(6) label{outline:2px solid var(--d-ink);outline-offset:4px;border-radius:2px}
+.sr-pick span{font-size:var(--t-14);color:var(--d-muted)}
+.sr-pick a:hover{opacity:1}.sr-pick a:hover b{text-decoration:underline;text-underline-offset:3px}
+.sr-hero[data-on="1"]{--hg:var(--g1);--ha:var(--a1);--hk:var(--k1)}.sr-hero[data-on="1"] .sr-glow img:nth-child(1){opacity:1}
+.sr-hero[data-on="2"]{--hg:var(--g2);--ha:var(--a2);--hk:var(--k2)}.sr-hero[data-on="2"] .sr-glow img:nth-child(2){opacity:1}
+.sr-hero[data-on="3"]{--hg:var(--g3);--ha:var(--a3);--hk:var(--k3)}.sr-hero[data-on="3"] .sr-glow img:nth-child(3){opacity:1}
+.sr-hero[data-on="4"]{--hg:var(--g4);--ha:var(--a4);--hk:var(--k4)}.sr-hero[data-on="4"] .sr-glow img:nth-child(4){opacity:1}
+.sr-hero[data-on="5"]{--hg:var(--g5);--ha:var(--a5);--hk:var(--k5)}.sr-hero[data-on="5"] .sr-glow img:nth-child(5){opacity:1}
+.sr-hero[data-on="6"]{--hg:var(--g6);--ha:var(--a6);--hk:var(--k6)}.sr-hero[data-on="6"] .sr-glow img:nth-child(6){opacity:1}
 @media (max-width:959px){
   .sr-hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "w" "st" "p";min-height:0;row-gap:18px}
   body.sfp main .sr-hero h1{font-size:clamp(34px,9.6vw,46px)}
   .sr-hero .sr-lead{font-size:var(--t-16)}
   .sr-hero-words{gap:16px}
   .sr-hero .sr-btn{flex:1 1 auto}
-  .sr-stage{margin-top:12px}
-  .sr-hero .sr-pair{--lw:min(340px,80vw)}
-  .sr-glow{bottom:auto;height:1200px}
-  .sr-hero::before{background:linear-gradient(180deg,var(--hg) 0,color-mix(in srgb,var(--hg) 80%,transparent) 40%,color-mix(in srgb,var(--hg) 30%,transparent) 70%,var(--d-bg) 100%)}
-  /* the list becomes a row of cards to swipe through */
-  .sr-pick{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);gap:12px;margin-inline:calc(var(--gutter) * -1);padding:0 var(--gutter) 8px;scrollbar-width:none;
-    -webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}
-  .sr-pick::-webkit-scrollbar{display:none}
-  .sr-pick li{flex:0 0 68%;scroll-snap-align:start;padding:0 12px 6px;border-radius:12px;background:color-mix(in srgb,var(--g) 70%,rgba(0,0,0,.25));box-shadow:0 0 0 1px rgba(244,236,224,.12) inset}
-  .sr-pick label::before,.sr-pick label::after{left:-12px;right:-12px;border-radius:12px 12px 0 0;height:3px}
+  .sr-stage{margin:14px calc(var(--gutter) * -1) 0}
+  .sr-swipe{--lw:min(300px,calc(78vw - 40px));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);gap:18px}
+  .sr-swipe::after{flex-basis:max(1px,calc(100vw - var(--lw) * 1.145 - var(--gutter) * 2 - 18px))}
+  .sr-swipe-bar{margin:6px var(--gutter) 0}
+  .sr-arrows{display:none}
+  .sr-glow{bottom:-60px;height:auto}
+  .sr-hero::before{background:linear-gradient(180deg,var(--hg) 0,color-mix(in srgb,var(--hg) 80%,transparent) 40%,color-mix(in srgb,var(--hg) 45%,transparent) 88%,var(--d-bg) 100%)}
+  /* on a phone the names become five dots: the name is on each sample already */
+  .sr-pick-note{margin-bottom:4px}
+  .sr-pick{display:flex;gap:4px}
+  .sr-pick li{flex:none}
+  .sr-pick a{display:grid;place-items:center;width:44px;height:44px;min-height:0;padding:0;opacity:.55}
+  .sr-pick a::before,.sr-pick a::after{display:none}
+  .sr-pick b,.sr-pick span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .sr-pick i{grid-row:auto;width:16px;height:16px}
+  .sr-pick a[aria-current] i{box-shadow:0 0 0 3px var(--g),0 0 0 5px var(--d-ink)}
+  .sr-picker{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:6px;margin-top:-4px}
+  .sr-pick{margin-left:-14px;padding-left:2px}
+  .sr-pick-note{margin:0}
 }
 
 /* ---------- the showroom: scroll down through each sample, in its own colours ---------- */
@@ -207,9 +208,8 @@ body.sfp main .sr-room h3{font-size:clamp(32px,2.8vw + 16px,64px);line-height:1.
 @keyframes sr-up{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
 
 @media (prefers-reduced-motion:reduce){
-  .sr-hero,.sr-hero *,.sr-hero *::after,.sr-room *{animation:none!important}
-  .sr-hero:not(:has(.sr-radio:not(#sr-p0):checked)) :is(.sr-scr .sr-lay:first-child,.sr-glow img:first-child){opacity:1}
-  .sr-pick label{opacity:1}
+  .sr-hero *,.sr-hero *::after,.sr-room *{animation:none!important}
+  .sr-hero,.sr-glow img,.sr-slide .sr-pair{transition:none}
 }
 
 /* ---------- paper: how it works, who, the price, questions (follows light or dark) ---------- */
