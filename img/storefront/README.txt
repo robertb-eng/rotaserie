@@ -35,4 +35,4 @@ Dec 4 2026, after an outside designer's review:
 the bakery's day, the barber's price board, the nail studio's bottles with one picked), cut from a 390 px wide picture
 of the built sample at 2x, 780 wide. The bands under the first screen show these instead of the laptop and phone.
 share.png: the picture a shared link to storefront.html shows (1200 x 630), drawn from the -scroll pictures.
-The -glow and place-* pictures are no longer used by the page (the blurred light and the band photos are gone).
+The -glow and place-* pictures were deleted on Dec 4 2026 (Robert): the page no longer used them.
