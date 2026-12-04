@@ -23,7 +23,7 @@
     <nav class="foot-col" aria-label="{{foot.legal}}">
       <p class="label">{{foot.legal}}</p>
       <a href="{{to.facts}}">{{foot.facts}}</a>
-      <a href="{{to.terms}}">{{foot.terms}}</a>
+      <a href="{{#if foot_terms_href}}{{foot_terms_href}}{{else}}{{to.terms}}{{/if}}">{{foot.terms}}</a>
       <a href="{{to.privacy}}">{{foot.privacy}}</a>
     </nav>
   </div>
