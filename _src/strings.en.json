@@ -39,7 +39,8 @@
     "zoom_close": "Close",
     "storefront": "Websites for local businesses",
     "sf_col": "Rotaserie Storefront",
-    "sf_app": "Rotaserie, the scheduling app"
+    "sf_app": "Rotaserie, the scheduling app",
+    "sf_about": "About Robert"
   },
   "promo": {
     "new": "New",
@@ -612,12 +613,12 @@
     },
     "storefront": {
       "title": "Rotaserie Storefront · Websites for local businesses",
-      "description": "Websites for small businesses in Spokane and Shoreline, each designed around its own place. $399 plus tax to build, the first month free, then $49 a month plus tax, and nothing to pay until you like it.",
+      "description": "Websites for small businesses in Washington, each designed around its own place. $399 plus tax to build, the first month free, then $49 a month plus tax, and nothing to pay until you like it.",
       "og_title": "Rotaserie Storefront · Websites for local businesses",
       "og_description": "We build your website first. Nothing to pay until you like it.",
       "s": {
         "h1": "<span>We build your website first.</span> <span>Nothing to pay until you like it.</span>",
-        "lead": "Rotaserie Storefront makes websites for small businesses in Spokane and Shoreline, each one designed around its own place. You see yours finished before you decide anything.",
+        "lead": "Rotaserie Storefront makes websites for small businesses in Washington, each one designed around its own place. You see yours finished before you decide anything.",
         "text": "Text Robert",
         "call": "Call 425-414-0518",
         "swipe_aria": "The five sample sites, side by side",
@@ -729,7 +730,7 @@
           },
           {
             "k": "You say yes",
-            "body": "You pay by card. Then we ask to be added as a manager on your Google listing, so we can fix your hours and Website button and post the review replies you OK. You stay the owner and can remove us any time. If you'd rather not, we text you the taps to do it yourself. Your site goes live on your own web address, usually within two days."
+            "body": "You pay by card, and your site goes live on your own web address, usually within two days. Add us as a manager on your Google listing and we'll keep your hours and Website button right there. You stay the owner. If you'd rather not, we text you the taps to do it yourself."
           },
           {
             "k": "You text changes",
@@ -808,10 +809,9 @@
         "who_title": "Robert Banchero, a Gonzaga student from Shoreline",
         "who_story": [
           "I grew up in Shoreline working at Spiros, my family's pizza restaurant. I've done its IT work, and I built Rotaserie, a scheduling app, to run its schedule.",
-          "Now I'm at Gonzaga in Spokane, and I make websites for businesses in Spokane and Shoreline. If you'd rather talk it over in person, say so and we'll find a time. Our emails carry a Shoreline address because that's home, and it's where the company is registered.",
+          "Now I'm at Gonzaga in Spokane, and I make websites for businesses across Washington. If you're near Spokane or Shoreline and would rather talk it over in person, say so and we'll find a time. Our emails carry a Shoreline address because that's home, and it's where the company is registered.",
           "Text or call 425-414-0518 and you reach me."
         ],
-        "who_more": "More about me",
         "who_alt": "Robert with three members of the Spiros kitchen team",
         "who_cap": "Robert, second from left, with the kitchen team at Spiros in Shoreline",
         "price_title": "The price, all of it",
@@ -844,7 +844,7 @@
         "order_note": "$399 plus tax to build your site. Your first month is free: on the payment page, tap Apply next to the code FIRSTMONTH and the total shows $399. Then it's $49 a month plus tax. Checkout is by Stripe.",
         "order_url": "https://buy.stripe.com/fZu7sLb0M31Obq1elA2Fa03?prefilled_promo_code=FIRSTMONTH",
         "terms_link": "Read the terms",
-        "faq_title": "What owners ask us",
+        "faq_title": "Questions owners ask",
         "faq": [
           {
             "q": "Can it link to my online booking?",
