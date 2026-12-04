@@ -25,8 +25,4 @@ samples as built. The place photos (Unsplash License, checked: no faces, no logo
 
 Kept:
   lilac.webp, nettleton.webp, wren.webp   phone screenshots the home page shows
-  diner.webp, basalt.webp, charola.webp   the earlier phone screenshots; no page uses them since Dec 4 2026
   robert-face.webp                        Robert's face, cut from img/founder.webp, for the text conversation
-  spokane.webp, spokane-1000.webp         no page uses them since Dec 4 2026 (they were behind "Want to see yours?"). Unsplash License, by Kokia & Sawyer, located on
-      Unsplash at Riverfront Park, Spokane, WA: https://unsplash.com/photos/a-view-of-a-bridge-with-a-building-in-the-background-yW33kaRW11k
-      No faces, no readable logos.
