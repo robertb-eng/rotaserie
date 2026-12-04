@@ -661,13 +661,13 @@
           {
             "name": "Nettleton Barber Co.",
             "kind": "A barbershop",
-            "ground": "#1c2a44",
-            "accent": "#d8b27a",
-            "accent_ink": "#171a20",
+            "ground": "#18223a",
+            "accent": "#c9a55a",
+            "accent_ink": "#121614",
             "img": "nettleton",
-            "what": "Open now, Call and Directions come first, and the prices sit on a painted board like the one on the shop wall.",
+            "what": "The prices come first, on a board like the one on the shop wall, with Call and the hours right under them.",
             "href": "https://sites.rotaserie.com/nettleton-barber-co/",
-            "alt": "The Nettleton Barber Co. sample on a phone: the name in white and red on navy beside a barber pole, Open now and a Call button"
+            "alt": "The Nettleton Barber Co. sample on a phone: the name in gold on a black price board, dotted lines to each price, beside a barber pole"
           },
           {
             "name": "Wren Nail Studio",
@@ -676,9 +676,9 @@
             "accent": "#e46f8c",
             "accent_ink": "#22191c",
             "img": "wren",
-            "what": "Tap a bottle of polish and the whole page wears its color, with Call and Text right under it.",
+            "what": "Tap a bottle of polish and the Text button books that color. Each price shows how long the visit takes.",
             "href": "https://sites.rotaserie.com/wren-nail-studio/",
-            "alt": "The Wren Nail Studio sample on a phone: shelves of polish bottles with Spokane names under the words Pick a color, and a Call button"
+            "alt": "The Wren Nail Studio sample on a phone: the name beside a photo of pink nails, the hours, a row of polish bottles and a Text us button"
           }
         ],
         "how_title": "Your part takes about ten minutes, all by text.",
