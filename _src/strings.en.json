@@ -606,7 +606,7 @@
     },
     "storefront": {
       "title": "Rotaserie Storefront · Websites for local businesses",
-      "description": "Websites for small businesses in Spokane and Shoreline, each designed around its own place. $399 plus tax to build, $49 a month plus tax, and nothing to pay until you like it.",
+      "description": "Websites for small businesses in Spokane and Shoreline, each designed around its own place. $399 plus tax to build, the first month free, then $49 a month plus tax, and nothing to pay until you like it.",
       "og_title": "Rotaserie Storefront · Websites for local businesses",
       "og_description": "We build your website first. Nothing to pay until you like it.",
       "s": {
@@ -614,7 +614,7 @@
         "lead": "Rotaserie Storefront makes websites for small businesses in Spokane and Shoreline, each one designed around its own place. You see yours finished before you decide anything.",
         "text": "Text Robert",
         "call": "Call 425-414-0518",
-        "price_line": "$399 plus tax to build it, then $49 a month plus tax. No contract.",
+        "price_line": "$399 plus tax to build it. Your first month is free, then $49 a month plus tax. No contract.",
         "shelf_aria": "Three of the sample sites",
         "why_title": "Got an email from Robert?",
         "why_body": "Then you already have a preview of your site. We made it from what's public about your business, like your Google listing and your own pages, so you can see what your site could be before deciding anything. It isn't listed on Google or anywhere else. If something on it is wrong, tell us and we'll fix it. If you'd rather it came down, it comes down the same day.",
@@ -709,7 +709,7 @@
           {
             "k": "in",
             "who": "Robert:",
-            "t": "Fixed. To put it live it's $448 plus tax today: $399 to build and your first month. Here's the link to pay by card."
+            "t": "Fixed. To put it live it's $399 plus tax. Your first month is free. Here's the link to pay by card."
           },
           {
             "k": "out",
@@ -776,7 +776,7 @@
           {
             "k": "Each month",
             "v": "$49",
-            "note": "plus tax. Keeps it running, with your web address and up to 4 changes a month. We also check your Google listing every month and write replies to new reviews for you to OK."
+            "note": "plus tax, from a month after you pay for the build. Keeps it running, with your web address and up to 4 changes a month. We also check your Google listing every month and write replies to new reviews for you to OK."
           }
         ],
         "checks": [
@@ -788,7 +788,7 @@
         ],
         "order_q": "Seen your preview and like it?",
         "order": "Order your site",
-        "order_note": "$448 plus tax today: $399 to build and your first month. Then $49 a month plus tax. Checkout is by Stripe.",
+        "order_note": "$399 plus tax to build your site. Your first month is free, then $49 a month plus tax. Checkout is by Stripe.",
         "order_url": "https://buy.stripe.com/fZu7sLb0M31Obq1elA2Fa03",
         "terms_link": "Read the terms",
         "faq_title": "What owners ask us",
@@ -831,7 +831,7 @@
           },
           {
             "q": "What if I want to stop?",
-            "a": "There's no contract: text us and no more months are charged. Your site stays up for 30 days after the last month you paid for, and we hand your web address over to you for free, with your site's files.",
+            "a": "There's no contract: text us and no more months are charged. Your site stays up for 30 days after your free month or the last month you paid for, whichever is later, and we hand your web address over to you for free, with your site's files.",
             "link_href": "",
             "link_text": ""
           }
