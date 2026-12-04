@@ -1,4 +1,5 @@
-/* Rotaserie product site: light/dark switch, the phone menu, the film, early access, screenshot zoom, fade-in on scroll.
+/* Rotaserie product site: light/dark switch, the phone menu, the film, early access, screenshot zoom, fade-in on scroll,
+   the Storefront page's row of samples.
    The Type to Build demo is its own script (demo/ttb.js), loaded only when the pane is near the screen. */
 (function () {
   'use strict';
@@ -233,6 +234,87 @@
       po.observe(el);
     } else idle(load);
   });
+
+  // Storefront page: the samples side by side. The page wears the colours of the one in view (data-on), the arrows move
+  // one at a time, the names go to one, and the row moves on by itself every few seconds until the visitor touches it.
+  // Without this the row still swipes and the names are plain links to each sample.
+  var hero = $('[data-swipe-hero]');
+  if (hero) (function () {
+    var track = $('[data-swipe]', hero), slides = $$('.sr-slide', hero), jumps = $$('[data-jump]', hero);
+    var arrows = $('.sr-arrows', hero), on = -1, timer = null, wait = null, done = calm, visible = false, tick = false, aim = -1, aimTimer = null;
+    var EVERY = 7000, FIRST = 4000;
+    function show(i) {
+      if (i === on) return;
+      on = i;
+      hero.dataset.on = i + 1;
+      slides.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+      jumps.forEach(function (a, k) { if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+    function inView() {
+      var max = track.scrollWidth - track.clientWidth;
+      if (track.scrollLeft >= max - 2) return slides.length - 1;
+      var x = track.scrollLeft + slides[0].offsetLeft, best = 0;
+      slides.forEach(function (s, k) { if (Math.abs(s.offsetLeft - x) < Math.abs(slides[best].offsetLeft - x)) best = k; });
+      return best;
+    }
+    function go(i) {
+      var wrap = i >= slides.length || i < 0;
+      i = (i + slides.length) % slides.length;
+      // while the row slides to it, the colours go straight to the one asked for, not through the ones passed on the way
+      aim = i;
+      clearTimeout(aimTimer);
+      aimTimer = setTimeout(function () { aim = -1; }, 900);
+      var left = slides[i].offsetLeft - slides[0].offsetLeft;
+      if (wrap && !calm) {
+        // from the last back to the first (or the other way): fade and jump, rather than racing back past them all
+        track.classList.add('fade');
+        setTimeout(function () { track.scrollTo({left: left, behavior: 'auto'}); show(i); track.classList.remove('fade'); }, 230);
+        return;
+      }
+      track.scrollTo({left: left, behavior: calm ? 'auto' : 'smooth'});
+      show(i);
+    }
+    function stop() {
+      hero.classList.add('touched');
+      if (done) return;
+      done = true;
+      clearInterval(timer);
+      clearTimeout(wait);
+      hero.classList.remove('auto');
+    }
+    // it waits a few seconds before the first move, so the headline gets read first
+    function play() {
+      if (done || timer || wait) return;
+      wait = setTimeout(function () {
+        wait = null;
+        if (done || !visible) return;
+        hero.classList.add('auto');
+        timer = setInterval(function () { go(on + 1); }, EVERY);
+      }, FIRST);
+    }
+    function pause() { clearInterval(timer); clearTimeout(wait); timer = null; wait = null; hero.classList.remove('auto'); }
+    track.addEventListener('scroll', function () {
+      if (tick) return;
+      tick = true;
+      requestAnimationFrame(function () { tick = false; if (aim < 0) show(inView()); });
+    }, {passive: true});
+    track.addEventListener('scrollend', function () { aim = -1; show(inView()); });
+    ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (e) { track.addEventListener(e, function () { aim = -1; stop(); }, {passive: true}); });
+    jumps.forEach(function (a, k) { a.addEventListener('click', function (e) { e.preventDefault(); stop(); go(k); }); });
+    if (arrows) {
+      $$('[data-step]', arrows).forEach(function (b) {
+        b.addEventListener('click', function () { stop(); go(on + Number(b.getAttribute('data-step'))); });
+      });
+    }
+    show(0);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        visible = en[0].isIntersecting;
+        if (visible) play(); else pause();
+      }, {threshold: 0.6}).observe(track);
+    }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); else if (visible) play(); });
+  })();
 
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();

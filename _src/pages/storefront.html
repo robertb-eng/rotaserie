@@ -2,6 +2,8 @@
 {
   "body_class": "sf sfp",
   "sitemap_order": 30,
+  "sf_nav": true,
+  "share_img": "storefront/share.png",
   "nav_cta_href": "sms:+14254140518",
   "nav_cta": "Text Robert",
   "nav_cta_short": "Text Robert",
@@ -12,51 +14,75 @@
 }
 -->
 <!-- ROTASERIE STOREFRONT, the page for owners. Words: _src/strings.en.json, pages.storefront. Styles: storefront.css
-     (loaded by this page only). The showroom is built from the "samples" list there, 3 to 6 of them. Each sample needs:
-       img/storefront/<img>.webp              its phone screenshot, 780 x 1688 (390 x 844 at 2x)
-       img/storefront/place-<img>.webp        a photo of its kind of place, 2000 x 1250
-       img/storefront/place-<img>-1000.webp   the same photo, 1000 x 625
-     "fan": true puts it on the shelf beside the headline (three of them). Images marked STAND-IN are temporary. -->
+     (loaded by this page only). The first screen and the showroom are built from the "samples" list there. The page's
+     colours are set for up to SIX samples (storefront.css, "the first screen"). Each sample needs, in img/storefront/:
+       <img>-laptop.webp   the sample at 1440 wide, top 1980px, shrunk to 1200 wide (what the laptop shows)
+       <img>-scroll.webp   the sample at 390 wide, top 3.3 screens, 540 wide (what the phone shows as it scrolls)
+       <img>-piece.webp    one part of the sample that shows what it does, cut from a 390 px wide picture at 2x (780 wide);
+                           its height goes in the list as piece_h
+     and its colours in the list: ground (dark, behind white text on the first screen), accent (its button colour),
+     accent_ink; and for its band below: band (the business's own colour), band_ink, band_btn, band_btn_ink.
+     The first screen is a row to swipe (scroll snapping); the names under it are links to each one. site.js adds the
+     rest: the page's colours follow the sample in view (data-on on the section), the arrows, and a slide every few
+     seconds until the visitor touches it. Without the script it still swipes, in the first sample's colours. -->
 
 <div class="sr-dark">
-<section class="sr-hero" aria-labelledby="sr-h1">
+<section class="sr-hero" data-swipe-hero aria-labelledby="sr-h1" style="{{#each s.samples}}--g{{@n}}:{{ground}};--a{{@n}}:{{accent}};--k{{@n}}:{{accent_ink}};{{/each}}">
   <div class="wrap sr-hero-in">
+    <h1 id="sr-h1">{{s.h1}}</h1>
     <div class="sr-hero-words">
-      <h1 id="sr-h1">{{s.h1}}</h1>
       <p class="sr-lead">{{s.lead}}</p>
       <div class="sr-acts">
         <a class="sr-btn sr-btn-fill" href="sms:+14254140518">{{s.text}}</a>
         <a class="sr-btn sr-btn-line" href="tel:+14254140518">{{s.call}}</a>
       </div>
-      <p class="sr-price-line">{{s.price_line}}</p>
+      <p class="sr-by"><img src="{{base}}img/storefront/robert-face.webp" width="96" height="96" alt="">{{s.who_title}}</p>
     </div>
-    <ul class="sr-shelf" aria-label="{{s.shelf_aria}}">
-      {{#each s.samples}}{{#if fan}}<li>
-        <a href="{{href}}" target="_blank" rel="noopener">
-          <span class="sr-phone"><img src="{{base}}img/storefront/{{img}}.webp" width="780" height="1688" fetchpriority="high" decoding="async" alt=""></span>
-          <span class="sr-tag"><b>{{name}}</b> <span>{{kind}}</span></span>
-        </a>
-      </li>{{/if}}{{/each}}
-    </ul>
+    <div class="sr-stage">
+      <ol class="sr-swipe" data-swipe tabindex="0" aria-label="{{s.swipe_aria}}">
+        {{#each s.samples}}<li class="sr-slide" id="sr-s{{@n}}" style="--g:{{ground}};--a:{{accent}};--k:{{accent_ink}}">
+          <a class="sr-pair" href="{{href}}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <div class="sr-lap"><div class="sr-lid"><div class="sr-scr"><img src="{{base}}img/storefront/{{img}}-laptop.webp" width="1200" height="1650" alt=""{{#if @first}} fetchpriority="high"{{else}} loading="lazy" decoding="async"{{/if}}></div></div><div class="sr-base"></div></div>
+            <div class="sr-pho"><div class="sr-scr"><img src="{{base}}img/storefront/{{img}}-scroll.webp" width="540" height="3856" alt=""{{#unless @first}} loading="lazy" decoding="async"{{/unless}}></div></div>
+          </a>
+          <p class="sr-cap"><i aria-hidden="true"></i><b>{{name}}</b> <span>{{kind}}</span> <a href="{{href}}" target="_blank" rel="noopener">{{s.open_short}}<span class="sr-vh">: {{name}}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
+        </li>{{/each}}
+      </ol>
+      <div class="sr-swipe-bar">
+        <p class="sr-hint" aria-hidden="true"><span class="sr-hint-touch">{{s.swipe_hint}}</span><span class="sr-hint-mouse">{{s.swipe_hint_mouse}}</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+        <div class="sr-arrows">
+          <button type="button" data-step="-1" aria-label="{{s.prev}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" data-step="1" aria-label="{{s.next}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="sr-picker">
+      <p class="sr-pick-note">{{s.pick_note}}</p>
+      <ol class="sr-pick" aria-label="{{s.pick_aria}}">
+        {{#each s.samples}}<li style="--g:{{ground}};--a:{{accent}}"><a href="#sr-s{{@n}}" data-jump{{#if @first}} aria-current="true"{{/if}}><i aria-hidden="true"></i><b>{{name}}</b><span>{{kind}}</span></a></li>
+        {{/each}}
+      </ol>
+    </div>
   </div>
 </section>
 
 <section class="sr-show" id="samples" aria-labelledby="samples-h">
   <header class="wrap sr-show-head">
     <h2 id="samples-h">{{s.samples_title}}</h2>
-    <p class="sr-lead">{{s.samples_lead}}</p>
   </header>
   <ul class="sr-rooms">
-    {{#each s.samples}}<li class="sr-room">
-      <img class="sr-place" src="{{base}}img/storefront/place-{{img}}-1000.webp" srcset="{{base}}img/storefront/place-{{img}}-1000.webp 1000w, {{base}}img/storefront/place-{{img}}.webp 2000w" sizes="100vw" width="2000" height="1250" loading="lazy" decoding="async" alt="">
+    {{#each s.samples}}<li class="sr-room sr-room-{{img}}" style="--g:{{band}};--i:{{band_ink}};--a:{{band_btn}};--k:{{band_btn_ink}}">
       <div class="wrap sr-room-in">
         <div class="sr-room-words">
-          <p class="sr-kind">{{kind}}</p>
+          <p class="sr-kind"><i aria-hidden="true"></i>{{kind}}</p>
           <h3>{{name}}</h3>
           <p class="sr-what">{{what}}</p>
           <a class="sr-open" href="{{href}}" target="_blank" rel="noopener">{{s.open}}<span class="sr-vh">: {{name}}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
-        <span class="sr-phone sr-room-phone"><img src="{{base}}img/storefront/{{img}}.webp" width="780" height="1688" loading="lazy" decoding="async" alt="{{alt}}"></span>
+        <figure class="sr-piece">
+          <a href="{{href}}" target="_blank" rel="noopener" tabindex="-1"><img src="{{base}}img/storefront/{{img}}-piece.webp" width="{{piece_w}}" height="{{piece_h}}" loading="lazy" decoding="async" alt="{{alt}}"></a>
+          <figcaption>{{s.piece_note}}</figcaption>
+        </figure>
       </div>
     </li>
     {{/each}}
@@ -134,7 +160,7 @@
 </section>
 
 <section class="sr-end" id="start" aria-labelledby="end-h">
-  <img class="sr-end-photo" src="{{base}}img/storefront/spokane-1000.webp" srcset="{{base}}img/storefront/spokane-1000.webp 1000w, {{base}}img/storefront/spokane.webp 2000w" sizes="100vw" width="2000" height="1333" loading="lazy" decoding="async" alt="">
+  <p class="sr-chips" aria-hidden="true">{{#each s.samples}}<i style="background:{{chip}}"></i>{{/each}}</p>
   <div class="wrap sr-end-in">
     <h2 id="end-h">{{s.end_title}}</h2>
     <p class="sr-lead">{{s.end_lead}}</p>
@@ -142,6 +168,7 @@
       <a class="sr-btn sr-btn-fill" href="sms:+14254140518">{{s.text}}</a>
       <a class="sr-btn sr-btn-line" href="mailto:{{email}}?subject=Rotaserie%20Storefront">{{s.mail}}</a>
     </div>
+    <p class="sr-end-me"><img src="{{base}}img/storefront/robert-face.webp" width="96" height="96" loading="lazy" decoding="async" alt=""><span>{{s.thread_name}}<a href="tel:+14254140518">425-414-0518</a></span></p>
     <p class="sr-end-order">{{s.order_q}} <a href="#order">{{s.order_end}}</a></p>
   </div>
 </section>

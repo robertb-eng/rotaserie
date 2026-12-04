@@ -5,7 +5,14 @@
       <p>{{#if foot_line}}{{foot_line}}{{else}}{{foot.line}}{{/if}}</p>
       {{#if has_es}}<div class="lang" role="group" aria-label="{{nav.lang_aria}}"><a href="{{href_en}}" lang="en" hreflang="en"{{#if is_en}} aria-current="true"{{/if}} data-lang="en">English</a><a href="{{href_es}}" lang="es" hreflang="es"{{#if is_es}} aria-current="true"{{/if}} data-lang="es">Español</a></div>{{/if}}
     </div>
-    <nav class="foot-col" aria-label="{{foot.product}}">
+    {{#if sf_nav}}<nav class="foot-col" aria-label="{{foot.sf_col}}">
+      <p class="label">{{foot.sf_col}}</p>
+      <a href="{{to.storefront}}#samples">{{nav.sf_samples}}</a>
+      <a href="{{to.storefront}}#how">{{nav.sf_how}}</a>
+      <a href="{{to.storefront}}#yours">{{nav.sf_price}}</a>
+      <a href="{{to.storefront}}#questions">{{nav.sf_questions}}</a>
+    </nav>
+    {{else}}<nav class="foot-col" aria-label="{{foot.product}}">
       <p class="label">{{foot.product}}</p>
       <a href="{{home_href}}#type">{{nav.type}}</a>
       <a href="{{home_href}}#owners">{{nav.owners}}</a>
@@ -13,11 +20,12 @@
       <a href="{{home_href}}#film" data-film-go>{{foot.film}}</a>
       <a href="{{home_href}}#faq">{{nav.faq}}</a>
     </nav>
+    {{/if}}
     <nav class="foot-col" aria-label="{{foot.company}}">
       <p class="label">{{foot.company}}</p>
       <a href="{{to.about}}">{{foot.about}}</a>
       <a href="https://ilovespiros.com/" target="_blank" rel="noopener">{{foot.spiros}}</a>
-      <a href="{{to.storefront}}">{{foot.storefront}}</a>
+      {{#if sf_nav}}<a href="{{to.index}}">{{foot.sf_app}}</a>{{else}}<a href="{{to.storefront}}">{{foot.storefront}}</a>{{/if}}
       <a href="mailto:{{email}}?subject=Rotaserie">{{foot.contact}}</a>
     </nav>
     <nav class="foot-col" aria-label="{{foot.legal}}">

@@ -3,13 +3,19 @@
   <div class="wrap nav-in">
     <a class="logo" href="{{to.index}}" aria-label="{{nav.home_aria}}"><img src="{{base}}img/logo.svg" alt="" width="32" height="32">Rotaserie</a>
     <nav class="nav-links" id="nav-links" aria-label="{{nav.aria}}">
-      <a href="{{to.storefront}}">{{nav.websites}}</a>
+      {{#if sf_nav}}<a href="{{to.storefront}}#samples">{{nav.sf_samples}}</a>
+      <a href="{{to.storefront}}#how">{{nav.sf_how}}</a>
+      <a href="{{to.storefront}}#yours">{{nav.sf_price}}</a>
+      <a href="{{to.storefront}}#questions">{{nav.sf_questions}}</a>
+      <a href="{{to.about}}">{{nav.about}}</a>
+      {{else}}<a href="{{to.storefront}}">{{nav.websites}}</a>
       <a href="{{home_href}}#type">{{nav.type}}</a>
       <a href="{{home_href}}#owners">{{nav.owners}}</a>
       <a href="{{home_href}}#staff">{{nav.staff}}</a>
       {{#if pricing}}<a href="{{home_href}}#pricing">{{nav.pricing}}</a>
       {{/if}}<a href="{{home_href}}#faq">{{nav.faq}}</a>
       <a href="{{to.about}}">{{nav.about}}</a>
+      {{/if}}
     </nav>
     <div class="nav-cta">
       {{#if has_es}}<div class="lang" role="group" aria-label="{{nav.lang_aria}}"><a href="{{href_en}}" lang="en" hreflang="en"{{#if is_en}} aria-current="true"{{/if}} data-lang="en">EN</a><a href="{{href_es}}" lang="es" hreflang="es"{{#if is_es}} aria-current="true"{{/if}} data-lang="es">ES</a></div>

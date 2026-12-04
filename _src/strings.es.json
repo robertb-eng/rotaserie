@@ -16,7 +16,11 @@
     "about": "Quiénes somos",
     "menu": "Menú",
     "theme": "Cambiar entre claro y oscuro",
-    "lang_aria": "Idioma"
+    "lang_aria": "Idioma",
+    "sf_samples": "Ejemplos",
+    "sf_how": "Cómo funciona",
+    "sf_price": "Precio",
+    "sf_questions": "Preguntas"
   },
   "foot": {
     "line": "Horarios para pequeños negocios, hechos en el estado de Washington.",
@@ -33,7 +37,9 @@
     "copy": "TICO VENTURES LLC · Shoreline, Washington",
     "zoom_aria": "Captura de pantalla",
     "zoom_close": "Cerrar",
-    "storefront": "Sitios web para negocios locales"
+    "storefront": "Sitios web para negocios locales",
+    "sf_col": "Rotaserie Storefront",
+    "sf_app": "Rotaserie, la app de horarios"
   },
   "promo": {
     "new": "Nuevo",

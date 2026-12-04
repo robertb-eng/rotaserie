@@ -16,7 +16,11 @@
     "about": "About",
     "menu": "Menu",
     "theme": "Switch between light and dark",
-    "lang_aria": "Language"
+    "lang_aria": "Language",
+    "sf_samples": "Samples",
+    "sf_how": "How it works",
+    "sf_price": "Price",
+    "sf_questions": "Questions"
   },
   "foot": {
     "line": "Small business scheduling, built in Washington State.",
@@ -33,7 +37,9 @@
     "copy": "TICO VENTURES LLC · Shoreline, Washington",
     "zoom_aria": "Screenshot",
     "zoom_close": "Close",
-    "storefront": "Websites for local businesses"
+    "storefront": "Websites for local businesses",
+    "sf_col": "Rotaserie Storefront",
+    "sf_app": "Rotaserie, the scheduling app"
   },
   "promo": {
     "new": "New",
@@ -610,60 +616,109 @@
       "og_title": "Rotaserie Storefront · Websites for local businesses",
       "og_description": "We build your website first. Nothing to pay until you like it.",
       "s": {
-        "h1": "We build your website first. Nothing to pay until you like it.",
+        "h1": "<span>We build your website first.</span> <span>Nothing to pay until you like it.</span>",
         "lead": "Rotaserie Storefront makes websites for small businesses in Spokane and Shoreline, each one designed around its own place. You see yours finished before you decide anything.",
         "text": "Text Robert",
         "call": "Call 425-414-0518",
-        "price_line": "$399 plus tax to build it. Your first month is free, then $49 a month plus tax. No contract.",
-        "shelf_aria": "Three of the sample sites",
+        "swipe_aria": "The five sample sites, side by side",
+        "swipe_hint": "Swipe to see all five",
+        "prev": "Previous sample",
+        "next": "Next sample",
+        "pick_aria": "Go to a sample",
+        "pick_note": "All five businesses are made up.",
+        "open_short": "Open",
         "samples_title": "Open a sample on your phone and try it.",
-        "samples_lead": "These businesses are made up. Each site is designed around its own kind of place, the way yours would be.",
         "open": "Open the sample",
         "samples": [
           {
             "name": "Haven Street Diner",
-            "kind": "A diner in Hillyard",
-            "fan": true,
+            "kind": "A diner",
+            "ground": "#2c1c0c",
+            "accent": "#ffc21a",
+            "accent_ink": "#1a1405",
             "img": "diner",
             "what": "Today's special sits right under the hours, and all 57 items on the menu are easy to find on a phone.",
             "href": "https://sites.rotaserie.com/haven-street-diner/",
-            "alt": "The Haven Street Diner sample on a phone: the name in huge yellow letters over eggs and bacon on the griddle, the hours and a Call button"
+            "alt": "Part of the Haven Street Diner sample: a special for each weekday, from Monday's meatloaf to Friday's fish and chips, with today's lit up in yellow",
+            "band": "#ffc21a",
+            "band_ink": "#1a1405",
+            "band_btn": "#1a1405",
+            "band_btn_ink": "#ffc21a",
+            "piece_w": 780,
+            "piece_h": 1890,
+            "chip": "#ffc21a"
           },
           {
             "name": "Basalt Garage",
-            "kind": "An auto repair shop in Spokane Valley",
-            "fan": true,
+            "kind": "An auto repair shop",
+            "ground": "#1c1f22",
+            "accent": "#e6a54c",
+            "accent_ink": "#16120c",
             "img": "basalt",
             "what": "Book with one text, and see how an estimate arrives: a photo of the worn part and the price, before any work starts.",
             "href": "https://sites.rotaserie.com/basalt-garage/",
-            "alt": "The Basalt Garage sample on a phone: the name over a photo of a mechanic's hand at a brake lathe, and a Book a service button"
+            "alt": "Part of the Basalt Garage sample: a text with a photo of a worn brake rotor and the price for new pads and rotors, answered Yes, go ahead",
+            "band": "#12110f",
+            "band_ink": "#f1e9dc",
+            "band_btn": "#e6a54c",
+            "band_btn_ink": "#16120c",
+            "piece_w": 780,
+            "piece_h": 1620,
+            "chip": "#e6a54c"
           },
           {
             "name": "Panadería La Charola",
-            "kind": "A Mexican bakery on East Sprague",
-            "fan": true,
+            "kind": "A Mexican bakery",
+            "ground": "#1d3a30",
+            "accent": "#f0c043",
+            "accent_ink": "#24160f",
             "img": "charola",
             "what": "Spanish and English on one page: how the bakery's day goes, what's in the case, cake orders and weekend tamales.",
             "href": "https://sites.rotaserie.com/panaderia-la-charola/",
-            "alt": "The Panadería La Charola sample on a phone: baskets of pan dulce above the name in cream on cactus green, the hours and the Llamar button"
+            "alt": "Part of the Panadería La Charola sample: the bakery's day in Spanish and English, from the oven at 4 am to the full case at 6 am",
+            "band": "#1f5a3a",
+            "band_ink": "#fbf1dc",
+            "band_btn": "#f0c043",
+            "band_btn_ink": "#24160f",
+            "piece_w": 780,
+            "piece_h": 1670,
+            "chip": "#1f5a3a"
           },
           {
             "name": "Nettleton Barber Co.",
-            "kind": "A barbershop in West Central",
-            "fan": false,
+            "kind": "A barbershop",
+            "ground": "#18223a",
+            "accent": "#c9a55a",
+            "accent_ink": "#121614",
             "img": "nettleton",
-            "what": "Open now, Call and Directions come first, and the prices sit on a painted board like the one on the shop wall.",
+            "what": "The prices come first, on a board like the one on the shop wall, with Call and the hours right under them.",
             "href": "https://sites.rotaserie.com/nettleton-barber-co/",
-            "alt": "The Nettleton Barber Co. sample on a phone: the name in white and red on navy beside a barber pole, Open now and a Call button"
+            "alt": "Part of the Nettleton Barber Co. sample: the price board, from a $32 haircut to $26 for seniors, with Call, Directions and the hours",
+            "band": "#f3f1ec",
+            "band_ink": "#1b1c1a",
+            "band_btn": "#121614",
+            "band_btn_ink": "#dcc08a",
+            "piece_w": 780,
+            "piece_h": 1778,
+            "chip": "#2a3c69"
           },
           {
             "name": "Wren Nail Studio",
-            "kind": "A nail studio on the South Hill",
-            "fan": false,
+            "kind": "A nail studio",
+            "ground": "#3a2530",
+            "accent": "#e46f8c",
+            "accent_ink": "#22191c",
             "img": "wren",
-            "what": "Tap a bottle of polish and the whole page wears its color, with Call and Text right under it.",
+            "what": "Tap a bottle of polish and the Text button books that color. Each price shows how long the visit takes.",
             "href": "https://sites.rotaserie.com/wren-nail-studio/",
-            "alt": "The Wren Nail Studio sample on a phone: shelves of polish bottles with Spokane names under the words Pick a color, and a Call button"
+            "alt": "Part of the Wren Nail Studio sample: a row of polish bottles with Garland Red picked, and the button now reads Text to book Garland Red",
+            "band": "#f6d4dc",
+            "band_ink": "#2a2326",
+            "band_btn": "#2a2326",
+            "band_btn_ink": "#fbf7f4",
+            "piece_w": 780,
+            "piece_h": 800,
+            "chip": "#e46f8c"
           }
         ],
         "how_title": "Your part takes about ten minutes, all by text.",
@@ -750,10 +805,10 @@
             "t": "Got it. It'll be on the site by tomorrow."
           }
         ],
-        "who_title": "Robert Banchero, a Gonzaga student in Spokane",
+        "who_title": "Robert Banchero, a Gonzaga student from Shoreline",
         "who_story": [
-          "I grew up in Shoreline working at Spiros, my family's pizza restaurant. I've done its IT work, and I built Rotaserie, the scheduling app the rest of this website is about, to run its schedule.",
-          "Now I'm at Gonzaga, and I make websites for businesses here in Spokane. If you'd rather talk it over in person, I can come by. Our emails carry a Shoreline address because that's home, and it's where the company is registered.",
+          "I grew up in Shoreline working at Spiros, my family's pizza restaurant. I've done its IT work, and I built Rotaserie, a scheduling app, to run its schedule.",
+          "Now I'm at Gonzaga in Spokane, and I make websites for businesses in Spokane and Shoreline. If you'd rather talk it over in person, say so and we'll find a time. Our emails carry a Shoreline address because that's home, and it's where the company is registered.",
           "Text or call 425-414-0518 and you reach me."
         ],
         "who_more": "More about me",
@@ -829,9 +884,9 @@
           },
           {
             "q": "Do you work for Google?",
-            "a": "No. We look after your listing when you add us as a manager, and you stay its owner. Google has tips for owners who work with someone like us:",
+            "a": "No. We look after your listing when you add us as a manager, and you stay its owner.",
             "link_href": "https://support.google.com/business/answer/7163406",
-            "link_text": "Google's tips"
+            "link_text": "Google's advice for owners who work with someone like us"
           },
           {
             "q": "What if I want to stop?",
@@ -844,7 +899,9 @@
         "end_lead": "Text or call Robert, and we'll show you a site made for your business.",
         "mail": "Email Robert",
         "order_end": "Order it here.",
-        "thread_name": "Robert"
+        "thread_name": "Robert",
+        "swipe_hint_mouse": "Use the arrows, or pick a name",
+        "piece_note": "A piece of the sample, as it looks on a phone."
       }
     },
     "storefront-terms": {
