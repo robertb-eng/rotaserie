@@ -776,7 +776,7 @@
           {
             "k": "Each month",
             "v": "$49",
-            "note": "plus tax. Keeps it running, with your web address and up to 4 changes a month."
+            "note": "plus tax. Keeps it running, with your web address and up to 4 changes a month. We also check your Google listing every month and write replies to new reviews for you to OK."
           }
         ],
         "checks": [
@@ -795,23 +795,45 @@
         "faq": [
           {
             "q": "Can it link to my online booking?",
-            "a": "Yes. A Book button can open your booking page on Square, Booksy, Vagaro or whatever you use. If you don't use one, it can start a text to you with the details filled in."
+            "a": "Yes. A Book button can open your booking page on Square, Booksy, Vagaro or whatever you use. If you don't use one, it can start a text to you with the details filled in.",
+            "link_href": "",
+            "link_text": ""
           },
           {
             "q": "Will it show my Instagram and Facebook?",
-            "a": "It links to them. It doesn't load anything from them, so the page stays fast and nobody has to log in to see your hours or menu."
+            "a": "It links to them. It doesn't load anything from them, so the page stays fast and nobody has to log in to see your hours or menu.",
+            "link_href": "",
+            "link_text": ""
           },
           {
             "q": "I already have a web address. Do I lose it?",
-            "a": "No. You keep it, and your new site goes on it."
+            "a": "No. You keep it, and your new site goes on it.",
+            "link_href": "",
+            "link_text": ""
           },
           {
             "q": "What counts as one of the 4 changes a month?",
-            "a": "New words, hours, prices, menu items or photos on the pages you have. One text is one change, even if it covers several things, like new prices across the whole menu. Fixing our own mistakes never counts."
+            "a": "New words, hours, prices, menu items or photos on the pages you have. One text is one change, even if it covers several things, like new prices across the whole menu. Fixing our own mistakes never counts.",
+            "link_href": "",
+            "link_text": ""
+          },
+          {
+            "q": "What do you check each month?",
+            "a": "That your hours, holiday hours and Website button on Google are right, and what AI assistants like ChatGPT tell people about your hours and what you sell. We fix what we can and text you what we found. When a new Google review comes in, we write a reply and text it to you. It's posted only if you say OK. None of this counts toward your 4 changes.",
+            "link_href": "",
+            "link_text": ""
+          },
+          {
+            "q": "Do you work for Google?",
+            "a": "No. We look after your listing because you add us as a manager, and you stay its owner. Google has tips for owners who work with someone like us:",
+            "link_href": "https://support.google.com/business/answer/7163406",
+            "link_text": "Google's tips"
           },
           {
             "q": "What if I want to stop?",
-            "a": "There's no contract: text us and no more months are charged. Your site stays up for 30 days after the last month you paid for, and we hand your web address over to you for free, with your site's files."
+            "a": "There's no contract: text us and no more months are charged. Your site stays up for 30 days after the last month you paid for, and we hand your web address over to you for free, with your site's files.",
+            "link_href": "",
+            "link_text": ""
           }
         ],
         "end_title": "Want to see yours?",

@@ -133,7 +133,7 @@
   <div class="wrap sr-faq-in">
     <h2 id="faq-h">{{s.faq_title}}</h2>
     <div class="faq">
-      {{#each s.faq}}<details><summary><span>{{q}}</span><i aria-hidden="true"></i></summary><p>{{a}}</p></details>
+      {{#each s.faq}}<details><summary><span>{{q}}</span><i aria-hidden="true"></i></summary><p>{{a}}{{#if link_href}} <a href="{{link_href}}" rel="noopener">{{link_text}}</a>{{/if}}</p></details>
       {{/each}}
     </div>
   </div>
