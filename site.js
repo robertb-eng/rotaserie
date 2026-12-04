@@ -241,8 +241,8 @@
   var hero = $('[data-swipe-hero]');
   if (hero) (function () {
     var track = $('[data-swipe]', hero), slides = $$('.sr-slide', hero), jumps = $$('[data-jump]', hero);
-    var arrows = $('.sr-arrows', hero), on = -1, timer = null, done = calm, visible = false, tick = false, aim = -1, aimTimer = null;
-    var EVERY = 7000;
+    var arrows = $('.sr-arrows', hero), on = -1, timer = null, wait = null, done = calm, visible = false, tick = false, aim = -1, aimTimer = null;
+    var EVERY = 7000, FIRST = 4000;
     function show(i) {
       if (i === on) return;
       on = i;
@@ -253,16 +253,25 @@
     function inView() {
       var max = track.scrollWidth - track.clientWidth;
       if (track.scrollLeft >= max - 2) return slides.length - 1;
-      var step = slides[1].offsetLeft - slides[0].offsetLeft;
-      return Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / step)));
+      var x = track.scrollLeft + slides[0].offsetLeft, best = 0;
+      slides.forEach(function (s, k) { if (Math.abs(s.offsetLeft - x) < Math.abs(slides[best].offsetLeft - x)) best = k; });
+      return best;
     }
     function go(i) {
+      var wrap = i >= slides.length || i < 0;
       i = (i + slides.length) % slides.length;
       // while the row slides to it, the colours go straight to the one asked for, not through the ones passed on the way
       aim = i;
       clearTimeout(aimTimer);
       aimTimer = setTimeout(function () { aim = -1; }, 900);
-      track.scrollTo({left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: calm ? 'auto' : 'smooth'});
+      var left = slides[i].offsetLeft - slides[0].offsetLeft;
+      if (wrap && !calm) {
+        // from the last back to the first (or the other way): fade and jump, rather than racing back past them all
+        track.classList.add('fade');
+        setTimeout(function () { track.scrollTo({left: left, behavior: 'auto'}); show(i); track.classList.remove('fade'); }, 230);
+        return;
+      }
+      track.scrollTo({left: left, behavior: calm ? 'auto' : 'smooth'});
       show(i);
     }
     function stop() {
@@ -270,14 +279,20 @@
       if (done) return;
       done = true;
       clearInterval(timer);
+      clearTimeout(wait);
       hero.classList.remove('auto');
     }
+    // it waits a few seconds before the first move, so the headline gets read first
     function play() {
-      if (done || timer) return;
-      hero.classList.add('auto');
-      timer = setInterval(function () { go(on + 1); }, EVERY);
+      if (done || timer || wait) return;
+      wait = setTimeout(function () {
+        wait = null;
+        if (done || !visible) return;
+        hero.classList.add('auto');
+        timer = setInterval(function () { go(on + 1); }, EVERY);
+      }, FIRST);
     }
-    function pause() { clearInterval(timer); timer = null; hero.classList.remove('auto'); }
+    function pause() { clearInterval(timer); clearTimeout(wait); timer = null; wait = null; hero.classList.remove('auto'); }
     track.addEventListener('scroll', function () {
       if (tick) return;
       tick = true;
@@ -287,7 +302,6 @@
     ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (e) { track.addEventListener(e, function () { aim = -1; stop(); }, {passive: true}); });
     jumps.forEach(function (a, k) { a.addEventListener('click', function (e) { e.preventDefault(); stop(); go(k); }); });
     if (arrows) {
-      arrows.hidden = false;
       $$('[data-step]', arrows).forEach(function (b) {
         b.addEventListener('click', function () { stop(); go(on + Number(b.getAttribute('data-step'))); });
       });
@@ -297,7 +311,7 @@
       new IntersectionObserver(function (en) {
         visible = en[0].isIntersecting;
         if (visible) play(); else pause();
-      }, {threshold: 0.35}).observe(track);
+      }, {threshold: 0.6}).observe(track);
     }
     document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); else if (visible) play(); });
   })();

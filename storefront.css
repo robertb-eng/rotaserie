@@ -57,33 +57,33 @@ body.sfp main h2{font-size:clamp(30px,2.4vw + 18px,52px);line-height:1.06}
 @property --hk{syntax:"<color>";inherits:true;initial-value:#2b1404}
 .sr-hero{--hg:var(--g1);--ha:var(--a1);--hk:var(--k1);--sr-auto:7s;position:relative;isolation:isolate;overflow:hidden;background:var(--hg);
   padding-block:clamp(28px,4vw,56px) 0;transition:--hg .7s var(--ease-out),--ha .7s var(--ease-out),--hk .7s var(--ease-out)}
-.sr-glow{position:absolute;inset:-60px;z-index:-2}
-.sr-glow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(36px) saturate(1.4) brightness(.55);transform:scale(1.1);opacity:0;transition:opacity .9s var(--ease-out)}
-.sr-hero:not([data-on]) .sr-glow img:first-child{opacity:1}
 .sr-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(90deg,var(--hg) 0,color-mix(in srgb,var(--hg) 82%,transparent) 34%,transparent 72%),linear-gradient(0deg,var(--d-bg),transparent 26%)}
+  background:radial-gradient(120% 100% at 32% 38%,transparent 55%,rgba(0,0,0,.22)),linear-gradient(0deg,var(--d-bg),transparent 18%)}
 .sr-hero-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:"h st" "w st" "p p";align-content:center;column-gap:clamp(24px,3vw,48px);row-gap:24px;
   min-height:min(900px,calc(100svh - 64px))}
 body.sfp main .sr-hero h1{grid-area:h;align-self:end;font-size:clamp(40px,3.4vw + 16px,68px);line-height:1.02;letter-spacing:-.016em;max-width:10.5em;text-wrap:balance}
 .sr-hero h1 span{display:block}
 .sr-hero h1 span+span{font-weight:340;letter-spacing:-.01em}
 .sr-hero-words{grid-area:w;display:grid;gap:22px;align-content:start}
+.sr-by{display:flex;align-items:center;gap:12px;font-size:var(--t-14);color:var(--d-muted)}
+.sr-by img{width:44px;height:44px;border-radius:50%;flex:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--d-ink) 30%,transparent)}
 .sr-hero .sr-btn-fill{background:var(--ha);border-color:var(--ha);color:var(--hk)}
 .sr-hero .sr-btn-fill:hover{background:var(--ha);filter:brightness(1.07)}
 
 /* the row to swipe: it runs out to the right edge of the window, so the next sample shows at the edge */
 .sr-stage{grid-area:st;align-self:center;min-width:0;margin-right:calc(-1 * max(var(--gutter),(100vw - var(--wrap)) / 2))}
-.sr-swipe{--lw:clamp(420px,34vw,540px);position:relative;list-style:none;margin:0;padding:8px 0 4px;display:flex;gap:clamp(20px,3vw,48px);overflow-x:auto;overscroll-behavior-x:contain;
+.sr-swipe{--lw:clamp(420px,34vw,540px);--pr:.29;position:relative;list-style:none;margin:0;padding:8px 0 4px;display:flex;gap:clamp(20px,3vw,48px);overflow-x:auto;overscroll-behavior-x:contain;
   scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:6px;border-radius:4px}
 .sr-swipe::-webkit-scrollbar{display:none}
-.sr-swipe::after{content:"";flex:0 0 max(1px,calc(100% - var(--lw) * 1.145 - 40px))}
-.sr-slide{flex:none;scroll-snap-align:start;scroll-snap-stop:always;display:grid;gap:22px;justify-items:start}
+.sr-swipe::after{content:"";flex:0 0 max(1px,calc(100% - var(--lw) * (1 + var(--pr) / 2) - 40px))}
+.sr-swipe.fade{opacity:0;transition:opacity .22s var(--ease-out)}
+.sr-slide{flex:none;width:calc(var(--lw) * (1 + var(--pr) / 2));scroll-snap-align:start;scroll-snap-stop:always;display:grid;gap:22px;justify-items:start}
 .sr-slide .sr-pair{--lw:inherit}
 .sr-slide{--lw:inherit}
-.sr-swipe .sr-pair{width:calc(var(--lw) + var(--pw) * .5)}
+.sr-swipe .sr-pair{--pw:calc(var(--lw) * var(--pr));display:block;width:calc(var(--lw) + var(--pw) * .5);color:inherit}
 .sr-slide:not(.on) .sr-pair{opacity:.55;transition:opacity .5s var(--ease-out)}
 .sr-hero:not([data-on]) .sr-slide .sr-pair,.sr-slide.on .sr-pair{opacity:1}
-.sr-cap{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:var(--t-16);color:var(--d-muted)}
+.sr-cap{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;max-width:100%;font-size:var(--t-16);color:var(--d-muted)}
 .sr-cap i{width:14px;height:14px;border-radius:50%;background:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 60%,transparent)}
 .sr-cap b{color:var(--d-ink);font-weight:700}
 .sr-cap a{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding-inline:6px;color:var(--d-ink);font-weight:700;text-underline-offset:3px}
@@ -91,16 +91,17 @@ body.sfp main .sr-hero h1{grid-area:h;align-self:end;font-size:clamp(40px,3.4vw 
 /* the screens scroll slowly through the sample that's in view */
 .sr-slide .sr-scr img{will-change:transform}
 .sr-hero:not([data-on]) .sr-slide:first-child .sr-scr img,.sr-slide.on .sr-scr img{animation:sr-glide 34s cubic-bezier(.45,0,.55,1) 1.2s infinite alternate both}
-@keyframes sr-glide{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + var(--sh)))}}
 
 /* under the row: the nudge, and arrows for a mouse (site.js shows them) */
 .sr-swipe-bar{display:flex;align-items:center;gap:16px;margin-top:14px;margin-right:max(var(--gutter),(100vw - var(--wrap)) / 2)}
 .sr-hint{display:inline-flex;align-items:center;gap:8px;font-size:var(--t-16);font-weight:700;color:var(--d-ink)}
-.sr-hint svg{width:20px;height:20px;animation:sr-nudge 1.6s var(--ease-out) infinite}
+.sr-hint svg{width:20px;height:20px;animation:sr-nudge 1.6s var(--ease-out) 1s 3}
+.sr-hint-mouse{display:none}
+@media (hover:hover) and (pointer:fine){.sr-hint-touch{display:none}.sr-hint-mouse{display:inline}}
 @keyframes sr-nudge{0%,40%,100%{transform:translateX(0)}20%{transform:translateX(6px)}}
 .sr-hero.touched .sr-hint svg{animation:none}
 .sr-arrows{display:flex;gap:8px;margin-left:auto}
-.sr-arrows[hidden]{display:none}
+html:not(.js) .sr-arrows{visibility:hidden}
 .sr-arrows button{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(244,236,224,.3);background:rgba(0,0,0,.18);color:var(--d-ink);cursor:pointer;
   transition:background-color var(--dur-state) var(--ease-out),border-color var(--dur-state) var(--ease-out)}
 .sr-arrows button:hover{background:var(--ha);border-color:var(--ha);color:var(--hk)}
@@ -122,12 +123,12 @@ body.sfp main .sr-hero h1{grid-area:h;align-self:end;font-size:clamp(40px,3.4vw 
 .sr-pick b{font-size:var(--t-16);font-weight:700;color:var(--d-ink);line-height:1.25}
 .sr-pick span{font-size:var(--t-14);color:var(--d-muted)}
 .sr-pick a:hover{opacity:1}.sr-pick a:hover b{text-decoration:underline;text-underline-offset:3px}
-.sr-hero[data-on="1"]{--hg:var(--g1);--ha:var(--a1);--hk:var(--k1)}.sr-hero[data-on="1"] .sr-glow img:nth-child(1){opacity:1}
-.sr-hero[data-on="2"]{--hg:var(--g2);--ha:var(--a2);--hk:var(--k2)}.sr-hero[data-on="2"] .sr-glow img:nth-child(2){opacity:1}
-.sr-hero[data-on="3"]{--hg:var(--g3);--ha:var(--a3);--hk:var(--k3)}.sr-hero[data-on="3"] .sr-glow img:nth-child(3){opacity:1}
-.sr-hero[data-on="4"]{--hg:var(--g4);--ha:var(--a4);--hk:var(--k4)}.sr-hero[data-on="4"] .sr-glow img:nth-child(4){opacity:1}
-.sr-hero[data-on="5"]{--hg:var(--g5);--ha:var(--a5);--hk:var(--k5)}.sr-hero[data-on="5"] .sr-glow img:nth-child(5){opacity:1}
-.sr-hero[data-on="6"]{--hg:var(--g6);--ha:var(--a6);--hk:var(--k6)}.sr-hero[data-on="6"] .sr-glow img:nth-child(6){opacity:1}
+.sr-hero[data-on="1"]{--hg:var(--g1);--ha:var(--a1);--hk:var(--k1)}
+.sr-hero[data-on="2"]{--hg:var(--g2);--ha:var(--a2);--hk:var(--k2)}
+.sr-hero[data-on="3"]{--hg:var(--g3);--ha:var(--a3);--hk:var(--k3)}
+.sr-hero[data-on="4"]{--hg:var(--g4);--ha:var(--a4);--hk:var(--k4)}
+.sr-hero[data-on="5"]{--hg:var(--g5);--ha:var(--a5);--hk:var(--k5)}
+.sr-hero[data-on="6"]{--hg:var(--g6);--ha:var(--a6);--hk:var(--k6)}
 @media (max-width:959px){
   .sr-hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "w" "st" "p";min-height:0;row-gap:18px}
   body.sfp main .sr-hero h1{font-size:clamp(34px,9.6vw,46px)}
@@ -135,12 +136,11 @@ body.sfp main .sr-hero h1{grid-area:h;align-self:end;font-size:clamp(40px,3.4vw 
   .sr-hero-words{gap:16px}
   .sr-hero .sr-btn{flex:1 1 auto}
   .sr-stage{margin:14px calc(var(--gutter) * -1) 0}
-  .sr-swipe{--lw:min(300px,calc(78vw - 40px));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);gap:18px}
-  .sr-swipe::after{flex-basis:max(1px,calc(100vw - var(--lw) * 1.145 - var(--gutter) * 2 - 18px))}
+  .sr-swipe{--lw:min(270px,calc(70vw - 30px));--pr:.4;padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);gap:18px}
+  .sr-swipe::after{flex-basis:max(1px,calc(100vw - var(--lw) * 1.2 - var(--gutter) * 2 - 18px))}
   .sr-swipe-bar{margin:6px var(--gutter) 0}
   .sr-arrows{display:none}
-  .sr-glow{bottom:-60px;height:auto}
-  .sr-hero::before{background:linear-gradient(180deg,var(--hg) 0,color-mix(in srgb,var(--hg) 80%,transparent) 40%,color-mix(in srgb,var(--hg) 45%,transparent) 88%,var(--d-bg) 100%)}
+  .sr-hero::before{background:linear-gradient(0deg,var(--d-bg),transparent 10%)}
   /* on a phone the names become five dots: the name is on each sample already */
   .sr-pick-note{margin-bottom:4px}
   .sr-pick{display:flex;gap:4px}
@@ -151,63 +151,76 @@ body.sfp main .sr-hero h1{grid-area:h;align-self:end;font-size:clamp(40px,3.4vw 
   .sr-pick i{grid-row:auto;width:16px;height:16px}
   .sr-pick a[aria-current] i{box-shadow:0 0 0 3px var(--g),0 0 0 5px var(--d-ink)}
   .sr-picker{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:6px;margin-top:-4px}
-  .sr-pick{margin-left:-14px;padding-left:2px}
+  .sr-pick{margin-left:-9px}
   .sr-pick-note{margin:0}
 }
 
-/* ---------- the showroom: scroll down through each sample, in its own colours ---------- */
-.sr-show{padding-block:clamp(72px,8vw,120px) clamp(40px,5vw,72px)}
-.sr-show-head{display:grid;gap:var(--sp-2)}
+/* ---------- the showroom: one band per sample in that business's own colours, each with a real piece of its site ---------- */
+.sr-show{padding-block:clamp(72px,8vw,120px) 0}
+.sr-show-head{display:grid;gap:var(--sp-2);padding-bottom:clamp(40px,5vw,72px)}
 .sr-show-head h2{max-width:15em}
-.sr-rooms{list-style:none;margin:clamp(8px,2vw,24px) 0 0;padding:0}
-.sr-room{position:relative;padding-block:clamp(56px,7vw,112px);color:var(--d-ink);
-  background:radial-gradient(46% 62% at 72% 50%,color-mix(in srgb,var(--a) 16%,transparent),transparent 72%),linear-gradient(180deg,var(--d-bg) 0,var(--g) 14%,var(--g) 86%,var(--d-bg) 100%)}
-.sr-room:nth-child(even){background-position:0 0;background:radial-gradient(46% 62% at 28% 50%,color-mix(in srgb,var(--a) 16%,transparent),transparent 72%),linear-gradient(180deg,var(--d-bg) 0,var(--g) 14%,var(--g) 86%,var(--d-bg) 100%)}
-.sr-room-in{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(32px,5vw,80px);align-items:center}
-.sr-room:nth-child(even) .sr-room-in{grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr)}
-.sr-room:nth-child(even) .sr-room-words{order:2}
-.sr-room-words{display:grid;align-content:start;gap:12px;max-width:30em}
-.sr-kind{font-size:var(--t-16);font-weight:700;color:var(--a)}
-body.sfp main .sr-room h3{font-size:clamp(32px,2.8vw + 16px,64px);line-height:1.02;margin-bottom:4px}
-.sr-what{font-size:var(--t-18);color:color-mix(in srgb,var(--d-ink) 82%,var(--g));text-wrap:pretty}
+.sr-rooms{list-style:none;margin:0;padding:0}
+.sr-room{position:relative;padding-block:clamp(56px,7vw,104px);background:var(--g);color:var(--i)}
+.sr-room-in{--pw:360px;display:grid;grid-template-columns:minmax(0,1fr) var(--pw);gap:clamp(32px,6vw,104px);align-items:center}
+.sr-room-words{display:grid;align-content:center;gap:12px;max-width:30em}
+.sr-kind{display:flex;align-items:center;gap:10px;font-size:var(--t-16);font-weight:700}
+.sr-kind i{width:12px;height:12px;border-radius:50%;background:var(--a)}
+body.sfp main .sr-room h3{font-size:clamp(36px,3.4vw + 16px,76px);line-height:1;margin-bottom:6px;color:var(--i)}
+.sr-what{font-size:var(--t-18);color:color-mix(in srgb,var(--i) 82%,var(--g));text-wrap:pretty;max-width:27em}
 .sr-open{display:inline-flex;align-items:center;justify-content:center;gap:8px;justify-self:start;min-height:52px;margin-top:10px;padding:0 22px;border-radius:var(--r-2);
   background:var(--a);color:var(--k);font-weight:700;font-size:var(--t-18);text-decoration:none}
-.sr-open:hover{filter:brightness(1.07)}
+.sr-open:hover{filter:brightness(1.12)}
 .sr-open svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.sr-room-pic{position:relative;container-type:inline-size;padding-bottom:9cqi}
-.sr-place{display:block;width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;border-radius:14px;background:color-mix(in srgb,var(--g) 70%,#000)}
-.sr-room-pic::before{content:"";position:absolute;inset:0 0 9cqi;z-index:1;border-radius:14px;background:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--g) 70%,transparent))}
-.sr-room-pic .sr-pair{--lw:60cqi;position:absolute;z-index:2;left:50%;bottom:0;translate:-50% 0}
-.sr-room .sr-scr img{animation:sr-glide 36s cubic-bezier(.45,0,.55,1) infinite alternate}
-.sr-room:nth-child(2) .sr-scr img{animation-delay:-7s}.sr-room:nth-child(3) .sr-scr img{animation-delay:-14s}.sr-room:nth-child(4) .sr-scr img{animation-delay:-21s}.sr-room:nth-child(5) .sr-scr img{animation-delay:-28s}
+.sr-piece{margin:0;width:100%;max-width:var(--pw)}
+.sr-piece a{display:block;overflow:hidden;border-radius:18px;box-shadow:0 0 0 1px color-mix(in srgb,var(--i) 18%,transparent),0 28px 56px -28px rgba(0,0,0,.6)}
+.sr-piece img{display:block;width:100%;height:auto}
+.sr-piece figcaption{margin-top:12px;font-size:var(--t-14);color:color-mix(in srgb,var(--i) 74%,var(--g))}
+.sr-room ::selection{background:var(--i);color:var(--g)}
+.sr-room a:focus-visible{outline-color:var(--i)}
+/* the barbershop's band carries its pole down the left edge */
+.sr-room-nettleton::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;
+  background:repeating-linear-gradient(-45deg,#b4282e 0 9px,#f8f5ee 9px 18px,#1f2f55 18px 27px,#f8f5ee 27px 36px)}
+@media (min-width:960px){
+  .sr-room-basalt .sr-room-in,.sr-room-wren .sr-room-in{grid-template-columns:var(--pw) minmax(0,1fr)}
+  .sr-room-basalt .sr-piece,.sr-room-wren .sr-piece{order:-1}
+  .sr-room-basalt .sr-room-words{align-self:end;padding-bottom:40px}
+  .sr-room-charola .sr-room-words{align-self:start;padding-top:24px}
+  .sr-room-wren .sr-room-in{--pw:420px}
+  /* the barbershop: the name, the board, then what it does */
+  .sr-room-nettleton .sr-room-in{grid-template-columns:minmax(0,1fr) var(--pw) minmax(0,1fr);grid-template-rows:auto auto 1fr;align-items:start;row-gap:12px}
+  .sr-room-nettleton .sr-room-words{display:contents}
+  .sr-room-nettleton .sr-kind{grid-area:1/1;justify-self:end;margin-top:40px}
+  .sr-room-nettleton h3{grid-area:2/1;text-align:right}
+  .sr-room-nettleton .sr-piece{grid-area:1/2/4/3}
+  .sr-room-nettleton .sr-what{grid-area:1/3/3/4;align-self:end}
+  .sr-room-nettleton .sr-open{grid-area:3/3}
+}
 @media (max-width:959px){
-  .sr-room-in{grid-template-columns:minmax(0,1fr);gap:28px}
-  .sr-room:nth-child(even) .sr-room-in{grid-template-columns:minmax(0,1fr)}
-  .sr-room:nth-child(even) .sr-room-words{order:0}
-  .sr-room,.sr-room:nth-child(even){background:radial-gradient(80% 40% at 50% 70%,color-mix(in srgb,var(--a) 14%,transparent),transparent 72%),linear-gradient(180deg,var(--d-bg) 0,var(--g) 8%,var(--g) 92%,var(--d-bg) 100%)}
-  .sr-room-pic{padding-bottom:14cqi}.sr-room-pic::before{inset:0 0 14cqi}
-  .sr-room-pic .sr-pair{--lw:78cqi}
+  .sr-room-in{--pw:340px;grid-template-columns:minmax(0,1fr);gap:28px}
   .sr-what{font-size:var(--t-16)}
-  .sr-open{align-self:stretch;justify-self:stretch}
+  .sr-open{justify-self:stretch}
+  /* a tall piece shows in a window, and scrolling the page moves it through (where the browser can) */
+  .sr-piece a{max-height:min(440px,58svh)}
+  .sr-room-nettleton{padding-left:6px}
 }
 
-/* scrolling the page scrolls the samples' screens and brings the pairs up (where the browser can tie motion to scrolling) */
+/* scrolling the page moves the tall pieces through their window on phones, and brings the steps up (where the
+   browser can tie motion to scrolling) */
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
-    .sr-room{view-timeline:--sr-room}
-    .sr-room .sr-scr img{animation:sr-glide linear both;animation-delay:0s!important;animation-timeline:--sr-room;animation-range:cover 18% cover 82%}
-    .sr-room-pic .sr-pair{animation:sr-rise linear both;animation-timeline:--sr-room;animation-range:entry 0% cover 38%}
-    .sr-place{animation:sr-drift linear both;animation-timeline:--sr-room;animation-range:cover 0% cover 100%}
+    @media (max-width:959px){
+      .sr-room{view-timeline:--sr-room}
+      .sr-piece img{animation:sr-peek linear both;animation-timeline:--sr-room;animation-range:cover 30% cover 75%}
+    }
     .sr-steps li,.sr-thread li,.sr-ledger li{animation:sr-up linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
   }
 }
-@keyframes sr-rise{from{translate:-50% 72px}to{translate:-50% 0}}
-@keyframes sr-drift{from{object-position:50% 30%}to{object-position:50% 70%}}
+@keyframes sr-peek{from{translate:0 0}to{translate:0 min(0px,calc(-100% + min(440px,58svh)))}}
 @keyframes sr-up{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
 
 @media (prefers-reduced-motion:reduce){
   .sr-hero *,.sr-hero *::after,.sr-room *{animation:none!important}
-  .sr-hero,.sr-glow img,.sr-slide .sr-pair{transition:none}
+  .sr-hero,.sr-slide .sr-pair,.sr-swipe{transition:none}
 }
 
 /* ---------- paper: how it works, who, the price, questions (follows light or dark) ---------- */
@@ -268,16 +281,24 @@ li.sr-day:first-child{margin-top:0}
 .sr-faq-in{display:grid;gap:var(--sp-4)}
 @media (min-width:960px){.sr-faq-in{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--sp-8)}}
 
-/* ---------- the end: back on the dark, lit by the five samples' colours ---------- */
-.sr-end{position:relative;overflow:hidden;padding-block:clamp(96px,11vw,170px);background:
-  radial-gradient(38% 60% at 8% 10%,color-mix(in srgb,var(--a1) 26%,transparent),transparent 70%),
-  radial-gradient(34% 55% at 34% 100%,color-mix(in srgb,var(--a3) 22%,transparent),transparent 70%),
-  radial-gradient(36% 60% at 62% 0%,color-mix(in srgb,var(--a5) 22%,transparent),transparent 70%),
-  radial-gradient(34% 58% at 88% 90%,color-mix(in srgb,var(--a2) 24%,transparent),transparent 70%),
-  radial-gradient(30% 50% at 100% 20%,color-mix(in srgb,var(--g4) 90%,transparent),transparent 70%),var(--d-bg)}
-.sr-end-in{position:relative;z-index:2;display:grid;gap:var(--sp-3);justify-items:start}
+/* ---------- the end: back on the dark, under a row of the five bands' colours; Robert and his number beside the words ---------- */
+.sr-end{position:relative;overflow:hidden;padding-block:clamp(96px,10vw,150px);background:var(--d-bg)}
+.sr-chips{position:absolute;inset:0 0 auto;display:flex;height:12px;margin:0}
+.sr-chips i{flex:1}
+.sr-end-in{position:relative;display:grid;gap:var(--sp-3);justify-items:start}
 .sr-end .sr-lead{color:var(--d-ink)}
-@media (max-width:699px){.sr-end .sr-acts{justify-self:stretch}.sr-end .sr-btn{flex:1 1 100%}}
 body.sfp main .sr-end h2{font-size:clamp(40px,3.4vw + 22px,80px);line-height:1}
+.sr-end-me{display:flex;align-items:center;gap:16px}
+.sr-end-me img{width:64px;height:64px;border-radius:50%;flex:none}
+.sr-end-me span{display:grid;gap:2px;font-weight:700;color:var(--d-muted)}
+.sr-end-me a{font:600 clamp(28px,1.6vw + 20px,44px)/1.1 var(--display);letter-spacing:-.01em;color:var(--d-ink);text-decoration:none}
+.sr-end-me a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
 .sr-end-order{color:var(--d-muted)}
 .sr-end-order a{color:var(--d-ink);font-weight:700}
+@media (max-width:699px){.sr-end .sr-acts{justify-self:stretch}.sr-end .sr-btn{flex:1 1 100%}}
+@media (min-width:960px){
+  .sr-end-in{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);column-gap:var(--sp-8)}
+  .sr-end-in>*{grid-column:1}
+  .sr-end-in>.sr-end-me{grid-column:2;grid-row:1/6;align-self:center;flex-direction:column;align-items:flex-start;gap:20px;padding-left:var(--sp-6);border-left:1px solid var(--d-line)}
+  .sr-end-me img{width:112px;height:112px}
+}
