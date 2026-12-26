@@ -67,7 +67,7 @@
 <section class="chapter">
   <div class="wrap legal">
 <h1>Privacy Policy</h1>
-<p class="legal-date">Last updated November 27, 2026</p>
+<p class="legal-date">Last updated December 25, 2026</p>
 <div class="legal-text">
 <p>This explains what Rotaserie collects, why, and who can see it. In short: we collect what's needed to run
 a business's schedule, we don't sell it, and we don't run ads or third-party trackers.</p>
@@ -101,7 +101,8 @@ are kept with the business's data; a person's nicknames are deleted with their a
 16-17), so the schedule follows minors' work-hour rules; a birth date in an imported staff list is used only to work
 that out and isn't kept.</li>
 <li><b>Business information:</b> business name, address, settings, and optionally daily sales figures
-imported from a point-of-sale export. If a business signed up with another's invite link, which business invited it and
+imported from a point-of-sale export, typed in, or read from a photo of the cash register's closing slip (sent once to
+Anthropic to be read, checked by a person before the day's sales are saved, and not kept). If a business signed up with another's invite link, which business invited it and
 whether the invite credit was given (kept with the business's billing record). The inviting business's Billing page shows
 the invited business's name and whether it pays yet, so the credit can be explained.</li>
 <li><b>Activity and security records:</b> a log of schedule changes (who changed each shift, and when), when each person first signed in and last opened the app (we
@@ -142,7 +143,30 @@ remove, which hides it until a manager keeps or removes it (who reported it isn'
 messages from their own view of the team room and role chats; who hid whom isn't in any data download.</li>
 <li><b>Credentials and skills:</b> if a business records them, the licenses, certificates or cards someone holds
 (for example a food handler card), their issue and expiry dates, an optional note such as a card number, and a skill
-level per job. We don't store copies of the documents themselves.</li>
+level per job. A manager can take a photo of the card instead of typing it in (only for staff who are 18 or older, which
+the manager confirms each time): the photo is sent once to Anthropic, with the names of the kinds of credentials the
+business uses, to read which one it is, the name on it and its dates. We don't keep the photo or store copies of the
+documents themselves, and we ask managers to cover anything not needed, such as a birth date, an address, a card number or a
+picture.</li>
+<li><b>Invoices, receipts and bills:</b> if a business uses these tools, what its people enter: vendors, dates, amounts,
+what was bought and at what price, what's due, what was marked as paid and what was missing from a delivery; and beside
+them vendors' monthly statements, stock counts, orders to vendors, what a recipe costs to make and prices a vendor promised.
+Only the business's managers and Admins see them, and its owner can leave the managers out; Rotaserie support doesn't. A manager can also
+let a staff member add invoices and receipts, count stock and write orders: that person sees a paper only while they are
+adding it, and never bills, statements or the prices on other papers. (The activity log, which
+every manager can read, says that someone added, changed or paid one and its date, never whose it is or how much; for a stock count somebody
+removed, it names the product.) A person can type them in, or take
+photos: photos of an invoice, a receipt, a bill, a vendor's statement or an official letter are sent once to Anthropic to be read
+(with an invoice, the names of the business's vendors and products, and the unit each product is bought in, go along, so they're
+written the same way; with a statement, the vendors' names), and nothing is saved until a person has checked it. A PDF can
+be chosen in place of photos: it goes to Anthropic whole, first to be measured and then to be read. Staff under 18 type papers in: they can't
+send photos or PDFs. We keep a smaller copy of those photos, and a PDF as it came, for 365
+days, so the paper can be looked at again; those nobody finishes checking are deleted after 14 days, and
+deleting an entry deletes its photos. A photo of a delivery slip is sent once to Anthropic the same way, with the names, codes and units on the
+invoice it belongs to (never its prices), and isn't kept. Papers
+like these can show other people's details, so we ask people to cover card and account numbers before taking the photo, and
+we don't ask for those numbers or write them down; one left uncovered stays on the photo we keep until that photo is
+deleted.</li>
 <li><b>Tips, commission and bonuses:</b> if an Admin records them, the amounts per day and person (seen only by
 Admins, for payroll). Rotaserie doesn't pay them out.</li>
 <li><b>Pay rules:</b> pay rates per job, and the night, weekend, split-shift and call-in pay rules a business sets
@@ -195,9 +219,14 @@ connection doesn't lose it; it is removed when they add the shifts, clear it or 
 day for two weeks and one a week for eight weeks, plus each business's two newest copies until the business is deleted;
 until that move is complete, <b>GitHub</b> does. They are scrambled before they leave our server and neither can read them.</li>
 <li><b>Brevo</b> delivers our emails, so it receives recipients' email addresses and message text.</li>
-<li><b>Anthropic</b> (Claude): only if a manager sets up from a photo of their schedule. It receives that photo once,
-with the names of the people already on the team and the business's role names, to read the names, days and times on it;
-we don't keep the photo.</li>
+<li><b>Anthropic</b> (Claude): only if someone at the business takes a photo or chooses a PDF for Rotaserie to read, after agreeing to
+it on that page, or asks it something (below). It receives the photo once (a PDF twice: to be measured, then read). With a photo of a schedule it also receives the names of the people already
+on the team and the business's role names; with an invoice, the names of the business's vendors and products; with a vendor's statement, the vendors' names; with a delivery
+slip, what that invoice lists (never its prices); with a staff member's card, the names of the kinds of credentials the business uses. It reads what's on the paper and sends that
+back to us. Everything can be typed in instead, and then nothing goes to Anthropic. The two other times it receives anything:
+when someone who sees the business's invoices types a question about them, after agreeing to it (the question, with the names of the
+business's vendors, products and recipes, never a price or an amount), or has it search the web for other suppliers of a product (that
+product's name and kind, and the area typed in).</li>
 <li><b>Stripe</b> processes subscription payments. An Admin enters card or bank details on Stripe's own
 pages, so they go to Stripe and never to Rotaserie. We keep the business's Stripe customer number, its plan
 and whether it's paid; Stripe receives the business's name and the Admin's email.</li>
