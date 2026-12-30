@@ -67,7 +67,7 @@
 <section class="chapter">
   <div class="wrap legal">
 <h1>Privacy Policy</h1>
-<p class="legal-date">Last updated December 25, 2026</p>
+<p class="legal-date">Last updated December 30, 2026</p>
 <div class="legal-text">
 <p>This explains what Rotaserie collects, why, and who can see it. In short: we collect what's needed to run
 a business's schedule, we don't sell it, and we don't run ads or third-party trackers.</p>
@@ -190,6 +190,8 @@ with the week they're for, the Admin they're for and the app that prepared them;
 removed in Settings &gt; AI apps, discarded by the app, or when the connection ends. Lines that look like they hold a
 phone number or pay are refused, not kept. Connecting, disconnecting, removing prepared lines and a connection ending
 by itself (with why) are also written in the business's activity log.</li>
+<li><b>Posts, signs and days off:</b> the business's logo, color and the last post, sign and message made; and for an Admin's planned
+day off, who is in charge, who to call and the note left for them.</li>
 <li><b>Notifications:</b> if you turn on push notifications, your browser's notification address (in the iPhone app,
 the phone's notification token from Apple).</li>
 </ul>
@@ -217,16 +219,20 @@ connection doesn't lose it; it is removed when they add the shifts, clear it or 
 <li><b>Render</b> hosts the app and its database.</li>
 <li><b>Cloudflare</b> (R2 storage) stores encrypted off-site backup copies: every copy from the last day, then one a
 day for two weeks and one a week for eight weeks, plus each business's two newest copies until the business is deleted;
+the photos and PDFs of papers we keep (above) are copied there too, and those copies go about five weeks after the photo itself is deleted;
 until that move is complete, <b>GitHub</b> does. They are scrambled before they leave our server and neither can read them.</li>
 <li><b>Brevo</b> delivers our emails, so it receives recipients' email addresses and message text.</li>
 <li><b>Anthropic</b> (Claude): only if someone at the business takes a photo or chooses a PDF for Rotaserie to read, after agreeing to
 it on that page, or asks it something (below). It receives the photo once (a PDF twice: to be measured, then read). With a photo of a schedule it also receives the names of the people already
 on the team and the business's role names; with an invoice, the names of the business's vendors and products; with a vendor's statement, the vendors' names; with a delivery
 slip, what that invoice lists (never its prices); with a staff member's card, the names of the kinds of credentials the business uses. It reads what's on the paper and sends that
-back to us. Everything can be typed in instead, and then nothing goes to Anthropic. The two other times it receives anything:
+back to us. Everything can be typed in instead, and then nothing goes to Anthropic. The other times it receives anything:
 when someone who sees the business's invoices types a question about them, after agreeing to it (the question, with the names of the
 business's vendors, products and recipes, never a price or an amount), or has it search the web for other suppliers of a product (that
-product's name and kind, and the area typed in).</li>
+product's name and kind, and the area typed in); when a manager types a question about the schedule, after agreeing to it (the question, with
+the names of people on the team replaced by numbers, and the names of the business's roles, never the schedule itself; a name that is misspelled,
+or is also an everyday word, could still be in the question); and when a manager asks for a post, a sign or a staff message to be written, after agreeing to it (what they
+typed and the business's name).</li>
 <li><b>Stripe</b> processes subscription payments. An Admin enters card or bank details on Stripe's own
 pages, so they go to Stripe and never to Rotaserie. We keep the business's Stripe customer number, its plan
 and whether it's paid; Stripe receives the business's name and the Admin's email.</li>
