@@ -41,8 +41,9 @@
     'she they hoy pasado proximo proxima prox siguiente viene todos todas nadie necesito falta cocineros meseros meseras otro otra nada broma').split(' ');
   // time-of-day and shift words a business may define (Shift times > Your shift words): undefined, they're asked about
   var TEACH = {};
-  ('open opens opening opn close closes closing clse mid mids double doubles dbl lunch dinner brunch graveyard grave swing ' +
+  ('open opens opening opn close closes closing clse mid mids double doubles dbl doble dobles lunch dinner brunch graveyard grave swing ' +
    'early late night nite morning evening afternoon overnight').split(' ').forEach(function (w) { TEACH[w] = 1; });
+  var DOUBLE_W = {double: 1, doubles: 1, dbl: 1, doble: 1, dobles: 1};
   // step 4's own words: off, remove, exceptions, take-backs
   var OFF_W = {off: 1, out: 1, pto: 1, vac: 1, vacay: 1, vacation: 1, sick: 1};
   var OFF_TYPO = {of: 1, ofd: 1, pff: 1, o: 1};  // (only right next to a day: "sam tue o", "sam of wed")
@@ -534,6 +535,8 @@
       (en.code ? [k] : [k, k + 's', k + 'es', k + 'ing', k.replace(/e$/, '') + 'ing']).forEach(function (v) { if (!(v in words)) words[v] = en; });
     });
     for (var es in ES_GLOSS) if (words[ES_GLOSS[es]] && !(es in words)) words[es] = words[ES_GLOSS[es]];
+    var ALIAS_GLOSS = {dbl: 'double', dobles: 'double'};
+    for (var ak in ALIAS_GLOSS) if (words[ALIAS_GLOSS[ak]] && !(ak in words)) words[ak] = words[ALIAS_GLOSS[ak]];
     var nameWords = {}, longest = 2;
     people.forEach(function (x) { [x.first, x.nick].concat(x.lastParts, x.aliases).forEach(function (w) { if (w) nameWords[w] = 1; }); longest = Math.max(longest, x.lastParts.length + 1); });
     return {people: people, removed: removed, roleWords: roleWords, words: words, nameWords: nameWords, longest: longest};
@@ -875,6 +878,9 @@
       if (x.ap === 'p') return [x.h % 12 + 12];
       return [x.h % 12, x.h % 12 + 12];
     }
+    var openLate = !!(ctx.hours && !ctx.allDay && (wds.length ? wds : [0, 1, 2, 3, 4, 5, 6]).some(function (wd) {
+      var h = ctx.hours[wd]; return h && h[1] <= h[0];
+    }));
     var out = [];
     opts(a).forEach(function (sh) {
       var s = sh * 60 + a.m;
@@ -882,11 +888,12 @@
       opts(b).forEach(function (eh) {
         var e = eh * 60 + b.m;
         if (e <= s) {
-          if (!(ctx.allDay || (b.ap || a.ap) || b.h24)) return;  // overnight only at a 24/7 business or when a/p says so
+          if (!(ctx.allDay || openLate || (b.ap || a.ap) || b.h24)) return;  // overnight only at a 24/7 or late-night business or when a/p says so
           e += 1440;
         }
-        if (e - s > 12 * 60 && !(b.ap && a.ap) && !(a.h24 && b.h24)) return;  // never a long shift from bare numbers
-        out.push({s: s, e: e});
+        var bareLong = e - s > 12 * 60 && !(b.ap && a.ap) && !(a.h24 && b.h24);
+        if (bareLong && (e - s > 15 * 60 || !ctx.hours || ctx.allDay)) return;  // bare numbers >12h only up to 15h when business hours fit (MS 85: "10-11")
+        out.push({s: s, e: e, bareLong: bareLong});
       });
     });
     var score = function (r) {
@@ -898,7 +905,14 @@
       return n ? sc / n : 0;
     };
     out.forEach(function (r) { r.score = score(r); });
-    out.sort(function (x, y) { return y.score - x.score; });
+    out = out.filter(function (r) { return !r.bareLong || r.score >= 0.75; });
+    out.sort(function (x, y) {
+      var bx = Math.round(x.score * 20), by = Math.round(y.score * 20);
+      if (by !== bx) return by - bx;
+      // when scores tie in the same 0.05 band, prefer a full shift over a <2h bare span (pickTimes still asks)
+      var xs = x.e != null && x.e - x.s < 120 ? 1 : 0, ys = y.e != null && y.e - y.s < 120 ? 1 : 0;
+      return xs - ys || y.score - x.score;
+    });
     return out;
   }
   function fmtM(m) { m = ((m % 1440) + 1440) % 1440; return hm(Math.floor(m / 60), m % 60); }
@@ -1102,6 +1116,22 @@
         }
         if (cur.toks.length) fresh();
         continue;
+      }
+      // (MS 219, 214, 242: comma-separated multi-person lines like "lupe mar a sab 10 a 6, chuy mie a dom 4 a 10" or "zoe off sun, ava covers":
+      // a comma after a clause with day/time starts a new instruction when the next token is a person or an unknown name starting a new clause)
+      if (t.k === 'punct' && t.v === ',' && (cur.people.length || (cur.toks.length && cur.anyDay && cur.anyTime)) && (cur.anyDay || cur.anyTime) && !cur.verb) {
+        var nxtC = toks[i + 1];
+        if (nxtC && nxtC.k === 'word' && !(nxtC.v in DAY_WORDS) && !(nxtC.v in ix.roleWords) && !(nxtC.v in ix.words)
+            && !(nxtC.v in EXCEPT_W) && !(nxtC.v in OFF_W) && !(nxtC.v in GLUE) && !(nxtC.v in RANGE_WORDS)
+            && !(nxtC.v in FIX_W) && nxtC.v !== 'not' && nxtC.v !== 'no' && nxtC.v !== 'wait') {
+          var isP = !!personAt(ix, toks, i + 1, true);
+          var hasMore = false;
+          for (var jC = i + 2; jC < toks.length && toks[jC].k !== 'nl' && !(toks[jC].k === 'punct' && toks[jC].v === ','); jC++) {
+            var tc = toks[jC];
+            if (tc.k === 'num' || (tc.k === 'word' && (tc.v in DAY_WORDS || tc.v in COVER_W || tc.v in OFF_W))) { hasMore = true; break; }
+          }
+          if (isP || hasMore) { fresh(); continue; }
+        }
       }
       // a change's verb ("move", "swap", "give", "clear") starts an instruction of its own after days or times
       var vb = t.k === 'swaparrow' || (t.k === 'word' && (t.v in MOVE_W || t.v in SWAP_W || t.v in COVER_W || t.v in GIVE_W || t.v === 'clear' || (esOn && (t.v in ES_ERASE || t.v === 'vacia'))));
@@ -1313,6 +1343,12 @@
       };
       // (never a day's letter, a packed day string or a range word: a role whose short code is "F" or "S" doesn't make
       // "m-f" or "s" a role)
+      // (a role whose name is two words, "front desk" (Mystery Shopper 45): the two words side by side are that role, when
+      // neither is a role's word alone: "line cook" with a Cook and a Line Cook reads as it always has, section 17)
+      tk.forEach(function (t, ti) {
+        var nx = tk[ti + 1], two = nx && t.k === 'word' && nx.k === 'word' && ix.roleWords[t.v + ' ' + nx.v];
+        if (two && [t, nx].every(function (x) { return !ix.roleWords[x.v] && !(x.v in DAY_WORDS) && !(x.v in LETTER_DAYS) && !(x.v in RANGE_WORDS) && !packedEn(x.v); })) t.role2 = nx.role2 = two;
+      });
       tk.forEach(function (t, ti) {
         // ("hoang, cook wed-sat" with a Deborah Cook here: her, or the role? One tap writes her whole name, the other takes
         // the "," or "and" out, "hoang cook wed-sat"; the line waits either way, as for a day's word that is a name)
@@ -1325,7 +1361,7 @@
         // (alone on its line with only days and times, "cook wed-sat 9-5" with a Deborah Cook: asked the same way (Robert,
         // Nov 5 2026), never read as her unasked; "the cook" is the role, which a line with no one is not yet: what the
         // role's tap writes. Not on lines about something else: "open shift cook fri", "clear cook wed")
-        var isRole = roleTok(t), pv = tk[ti - 1];
+        var isRole = roleTok(t) || !!t.role2, pv = tk[ti - 1];
         if (isRole && !t.roleName && !dayAmbig && !I.people.length && (I.anyDay || I.anyTime) && !(pv && pv.k === 'word' && pv.v in ARTICLE)) {
           var sur1 = ix.people.filter(function (x) { return x.lastParts.indexOf(t.v) >= 0; });
           if (sur1.length && tk.every(function (x, k) {  // (only days and times besides: "open shift" is an open shift)
@@ -1336,7 +1372,7 @@
             dayAmbig = roleAsk(t, sur1, put(t, art + ' ' + rw));
           }
         }
-        if (isRole) { I.role = ix.roleWords[t.v]; t.role = true; }
+        if (isRole) { I.role = t.role2 || ix.roleWords[t.v]; t.role = true; }
       });
       I.roleOf = null; var roleClash = false;  // (each person's role: settleRoles, below)
       var roleFor = function (pn) { return I.roleOf ? I.roleOf[pn] : I.role; };
@@ -1440,6 +1476,40 @@
       }
       if (chg === 'move' && cue.verb.v in {cambia: 1, cambiar: 1} && I.people.length === 2) chg = 'swap';  // ("cambia sam x will jue")
       if (chg === 'conflict' || (chg && (act || exceptAt >= 0))) { later = true; chg = null; }
+      // "derek is stock not sales", "derek mon wed stock, not sales" (Mystery Shopper 33, Robert Nov 20 2026): the person's
+      // shifts in the second role, those days, become the first role. Only this form: one person, two roles with "not" (or
+      // "no") between them, days, and nothing else on the line but "is", "a", "the" and the like; anything more reads as
+      // before (held). No days typed: asked (this week's shifts, or the person's job?), one tap writing the days.
+      if (!chg && !act && exceptAt < 0 && I.people.length === 1 && !dayAmbig) {
+        var rms = [], RC_ART = {a: 1, an: 1, the: 1, el: 1, la: 1, un: 1, una: 1}, RC_GLUE = {is: 1, es: 1, as: 1, on: 1, and: 1, y: 1, this: 1, week: 1, esta: 1, semana: 1};
+        // (a role whose name is two words or more, said by its first word, "sales" for Sales associate: only here, only
+        // when it is no one's name, no day and no other role's word, and one role's name starts with it; said as assumed)
+        var rcLoose = function (x, n) {
+          if (x.k !== 'word' || x.role || x.v in persons || x.v.length < 3 || dayAt(tk, n, true) || packedDays(x.v) || x.v in RC_GLUE || x.v in RC_ART || x.v in RANGE_WORDS) return null;
+          var hit = (ctx.roles || []).filter(function (r) { var w = fold(String(r.label || '')).split(/\s+/); return w.length > 1 && w[0] === x.v; });
+          return hit.length === 1 ? hit[0] : null;
+        };
+        for (j = 0; j < tk.length; j++) {
+          var rt = tk[j], rl0 = rcLoose(rt, j);
+          if (rl0) { rms.push({at: j, last: j, r: rl0, loose: rt}); continue; }
+          if (!rt.role) continue;
+          if (rt.role2 && tk[j + 1] && tk[j + 1].role2 === rt.role2) { rms.push({at: j, last: j + 1, r: rt.role2}); j++; } else rms.push({at: j, last: j, r: rt.role2 || ix.roleWords[rt.v]});
+        }
+        if (rms.length === 2 && rms[0].r && rms[1].r && rms[0].r.key !== rms[1].r.key && !(rms[0].loose && rms[1].loose)) {
+          var rGap = tk.slice(rms[0].last + 1, rms[1].at), rNot = rGap.filter(function (x) { return x.k === 'word' && (x.v === 'not' || x.v === 'no'); });
+          var rcOk = rNot.length === 1 && rGap.every(function (x) { return x === rNot[0] || (x.k === 'punct' && x.v === ',') || (x.k === 'word' && x.v in RC_ART); })
+            && tk.every(function (x, n) {
+              if (n >= rms[0].at && n <= rms[1].last) return true;  // (the two roles and what's between them: checked above)
+              // ("a"/"the" only right before the first role: "the" where a day goes may be autocorrect's "tue", asked as before)
+              return (x.k === 'punct' && x.v === ',') || x.k === 'sep' || (x.k === 'word' && (x.v in RC_GLUE || (x.v in RC_ART && n + 1 === rms[0].at) || x.v in {el: 1, los: 1} || x.v in RANGE_WORDS || !!dayAt(tk, n, true) || !!packedDays(x.v)));
+            });
+          if (rcOk) {
+            chg = 'role'; cue.rc = {to: rms[0].r, from: rms[1].r}; cue.verb = rNot[0];
+            rms.forEach(function (m) { if (m.loose) m.loose.rcLoose = m.r; });
+            tk.forEach(function (x) { if (x.k === 'word' && !x.role && (x === rNot[0] || x.v in RC_ART || x.v in {is: 1, es: 1, as: 1})) x.chg = true; });
+          }
+        }
+      }
       // "move jordan sat to sun", "jordan sat>sun", "move priya sat 11-3 to sun 5-10": the day it's on, the day it goes
       // to; times between them say which shift, times after them its new times
       var mv = null;
@@ -1545,8 +1615,11 @@
         else if (d.plural && tk[j - 1] && tk[j - 1].k === 'word' && (tk[j - 1].v === 'los' || tk[j - 1].v === 'las')) t.esLos = tk[j - 1];
         if (t.v === 'mar' && e1_ && e1_.k === 'num' && !e1_.mm && !e1_.ap && +e1_.v <= 31 && ((e2_ && e2_.k === 'num') || (!e2_ && tk.slice(0, j).some(function (x) { return x.k === 'num'; })))) later = true;
         if (t.v === 'mar') t.esMar = true;
-        if (t.v === 'mar' && !esOn && I.people.length) dayAmbig = dayAmbig || {t: t, q: '“mar”: Tuesday (martes), or March?', opts: [['Tuesday', put(t, 'martes')]]};
-        if (t.v === 'mar' && !I.people.length) dayAmbig = dayAmbig || {t: t, q: '“mar”: Tuesday (martes), or someone’s name?'};
+        var marNx = tk[j + 1], marNx2 = tk[j + 2], marPv0 = tk[j - 1], marPv1 = tk[j - 2];
+        var marRange = (marNx && (marNx.k === 'sep' || (marNx.k === 'word' && marNx.v in RANGE_WORDS) || (marNx.k === 'num' && marNx.v === '2' && !marNx.mm)) && marNx2 && !!dayAt(tk, j + 2, true))
+          || (marPv0 && (marPv0.k === 'sep' || (marPv0.k === 'word' && marPv0.v in RANGE_WORDS) || (marPv0.k === 'num' && marPv0.v === '2' && !marPv0.mm)) && marPv1 && marPv1.day);
+        if (t.v === 'mar' && !esOn && I.people.length && !marRange) dayAmbig = dayAmbig || {t: t, q: '“mar”: Tuesday (martes), or March?', opts: [['Tuesday', put(t, 'martes')]]};
+        if (t.v === 'mar' && !I.people.length && !marRange) dayAmbig = dayAmbig || {t: t, q: '“mar”: Tuesday (martes), or someone’s name?', opts: [['Tuesday', put(t, 'martes')]]};
         if (t.stuck) dayAmbig = dayAmbig || {t: t, q: '“' + tk[j - 1].v + t.v + '”: a day, or a typo?'};  // ("11-7m": Monday, or 7pm?)
         var pv0 = tk[j - 1], pv1 = tk[j - 2];
         if (pv0 && pv0.k === 'sep' && pv0.to === t.from && (!pv1 || !pv1.day)) {  // "m-f 11-7 -wed": an exception after days; else a later step
@@ -1736,30 +1809,42 @@
         // ("11a 7p": two times, each with am or pm, side by side are a range)
         if (sepT && sepT.k === 'num' && t1.ap && sepT.ap && (!t2 || t2.k !== 'num')) { t2 = sepT; sepT = {k: 'sep', v: '', from: t1.to, to: t1.to, virtual: true}; }
         var isSep = sepT && (sepT.k === 'sep' || (sepT.k === 'word' && sepT.v in RANGE_WORDS) || (sepT.k === 'num' && sepT.v === '2' && t2 && t2.k === 'num'));
-        if (isSep && t2 && t2.k === 'num') {
-          var a2t = atom(t2), next = tk[tk.indexOf(t2) + 1];
-          if (a2t && !t2.mm && !t2.ap && next && next.k === 'num' && /^(15|30|45)$/.test(next.v) && next.from - t2.to <= 1) { a2t = {h: +t2.v, m: +next.v, ap: next.ap}; next.used = true; }
+        var t2WordTime = t2 && t2.k === 'word' && (t2.v === 'midnight' || t2.v === 'medianoche' || t2.v === 'noon' || t2.v === 'mediodia');
+        if (isSep && t2 && (t2.k === 'num' || t2WordTime)) {
+          var a2t = t2WordTime ? (t2.v === 'midnight' || t2.v === 'medianoche' ? {h: 0, m: 0, h24: true} : {h: 12, m: 0, ap: 'p'}) : atom(t2);
+          var next = t2WordTime ? null : tk[tk.indexOf(t2) + 1];
+          if (a2t && !t2WordTime && !t2.mm && !t2.ap && next && next.k === 'num' && /^(15|30|45)$/.test(next.v) && next.from - t2.to <= 1) { a2t = {h: +t2.v, m: +next.v, ap: next.ap}; next.used = true; }
           if (!a1) { var rr = runReadings(t1.v, t1.ap).filter(function (x) { return !x.b; }); if (rr.length === 1) a1 = rr[0].a; }
-          if (!a2t) { var r2 = runReadings(t2.v, t2.ap).filter(function (x) { return !x.b; }); if (r2.length === 1) a2t = r2[0].a; }
+          if (!a2t && !t2WordTime) { var r2 = runReadings(t2.v, t2.ap).filter(function (x) { return !x.b; }); if (r2.length === 1) a2t = r2[0].a; }
           t1.time = sepT.time = t2.time = true;
           if (!a1 || !a2t) { timeAmbig = {t: t1, q: 'What times?'}; times = {}; break; }
           // ("5-10pm" is 5pm; "6-9am", "de 6 a 9 de la mañana" 6am: a start before a morning end is morning too)
           if (!a1.ap && a2t.ap && !a1.h24) a1 = {h: a1.h, m: a1.m, ap: a2t.ap === 'p' && a1.h <= a2t.h % 12 && a1.h !== 12 ? 'p' : a2t.ap === 'a' && a1.h % 12 < a2t.h % 12 && a1.h !== 12 ? 'a' : null, h24: a1.h24, inf: true};
-          if (a1.h % 12 === a2t.h % 12 && a1.m === a2t.m) { timeAmbig = {t: t1, q: say(mins(a1) % 720 + 0) + ' to ' + say(mins(a2t) % 720 + 720) + ', or 24 hours?'}; times = {}; break; }
+          // (MS 197, 222: explicit different AM/PM like 10a-10p is 12h, never 24h; bare 6-6 asks 6a–6p or 6p–6a with matching 1-tap buttons)
+          var explicit12 = (a1.ap && a2t.ap && a1.ap !== a2t.ap) || (a1.h24 && a2t.h24 && a1.h !== a2t.h);
+          if (!explicit12 && a1.h % 12 === a2t.h % 12 && a1.m === a2t.m) {
+            var mA = mins(a1) % 720, mP = mA + 720;
+            timeAmbig = {t: t1, q: say(mA) + '–' + say(mP) + ' or ' + say(mP) + '–' + say(mA) + '?',
+                         opts: [[say(mA) + '–' + say(mP), [{from: t1.from, to: t2.to, text: say(mA) + '-' + say(mP)}]],
+                                [say(mP) + '–' + say(mA), [{from: t1.from, to: t2.to, text: say(mP) + '-' + say(mA)}]]]};
+            times = {}; break;
+          }
           var rd = readTimes(ctx, wds, a1, a2t);
           times = pickTimes(rd, t1, a1, a2t);
           break;
         }
         if (isSep && (!t2 || t2.k !== 'num')) {  // "11-": a start only
           if (sepT.k === 'sep') sepT.time = true;
-          if (a1 && t2 && t2.gloss && t2.gloss.end && !t2.gloss.start) {  // "4-close", "4 til close": the start, and the word's end
+          var closeGloss = t2 && t2.gloss && t2.gloss.end && !t2.gloss.start ? t2.gloss
+            : (t2 && t2.k === 'word' && !t2.gloss && (t2.v === 'close' || t2.v === 'closing' || t2.v === 'cierre') && ctx.hours && !ctx.allDay) ? {word: t2.v, end: 'close'} : null;
+          if (a1 && closeGloss) {  // "4-close", "4 til close": the start, and the word's end or business closing time (MS 222)
             t1.time = sepT.time = t2.time = true;
-            var e0 = endsBy(t2.gloss, 0), w0 = (wds.length ? wds : [0])[0];
+            var e0 = endsBy(closeGloss, 0), w0 = (wds.length ? wds : [0])[0];
             if (!e0) { timeAmbig = {t: t2, q: 'When do you close those days? (Set your business hours on Shift times.)'}; times = {}; break; }
             var eh = e0[w0] % 1440;
             times = pickTimes(readTimes(ctx, wds, a1, {h: Math.floor(eh / 60), m: eh % 60, h24: true}), t1, a1, {h24: true});
             if (times && times.s != null && !times.pending) {
-              times.byDay = endsBy(t2.gloss, times.s); times.e = times.byDay[w0]; times.assumed = said(t2.gloss); times.assumedAp = !(a1.ap || a1.h24);
+              times.byDay = endsBy(closeGloss, times.s); times.e = times.byDay[w0]; times.assumed = t2.gloss ? said(closeGloss) : 'until closing time'; times.assumedAp = !(a1.ap || a1.h24);
             }
             break;
           }
@@ -1785,10 +1870,33 @@
         if (times) times.assumed = '“' + t1.v + '” read as ' + (runs[0].b ? 'a range' : 'a time');
         break;
       }
+      // An undefined shift word (e.g. "double"/"dbl"/"doble", MS 84, 109): when it's a double, no times are typed on the
+      // line yet, and business/usual hours are known, uniform (<24h) on the typed days, offer a one-tap button while still asking.
+      function askTeach(t) {
+        if (t.v in DOUBLE_W && !(times && times.s != null) && ctx.hours && !ctx.allDay) {
+          var ds = wds.length ? wds : [0, 1, 2, 3, 4, 5, 6], spans = [];
+          ds.forEach(function (wd) {
+            var h = ctx.hours[wd]; if (!h) return;
+            var o = hm2(h[0]), c = hm2(h[1]); if (c <= o) c += 1440;
+            var k = o + '-' + c;
+            if (!spans.some(function (x) { return x.k === k; })) spans.push({k: k, o: o, c: c});
+          });
+          if (spans.length === 1 && spans[0].c - spans[0].o < 1440) {
+            var s0 = spans[0], sp = say(s0.o) + '–' + say(s0.c);
+            var tag = ctx.hoursFrom === 'slots' ? ' (your usual shift times)' : ' (open to close)';
+            var edits = [{from: t.from, to: t.to, text: say(s0.o) + '-' + say(s0.c)}];
+            var fix = s0.c >= 1440 ? {edits: edits, yes: 'night|' + fmtM(s0.o) + '|' + fmtM(s0.c)} : edits;
+            ask('teach', 'What times is “' + t.v + '” at your business? Use ' + sp + ', or add it to your shift words on Shift times.',
+                [sp + tag], [fix]);
+            return;
+          }
+        }
+        ask('teach', 'What times is “' + t.v + '” at your business? Add it to your shift words on Shift times, then type it again.');
+      }
       // A change to shifts already in the schedule (move, swap, cover/give, new times, clear): an action, ready only when
       // everything in it is plain; anything else is asked, said, or held.
       function changes() {
-        if (teach.length && !later) ask('teach', 'What times is “' + teach[0].v + '” at your business? Add it to your shift words on Shift times, then type it again.');
+        if (teach.length && !later) askTeach(teach[0]);
         if (unknown.length && !later && !whois) ask('unknown', 'What does “' + unknown.map(function (t) { return t.v; }).join(' ') + '” mean here?', ['Ignore it'],
                                                     [unknown.map(function (t) { return {from: t.from, to: t.to, text: ''}; })]);
         var nm = function (p) { return p.name.split(' ')[0]; };
@@ -1867,13 +1975,37 @@
           if (typed) { ask('swap', 'A swap keeps both shifts as they are: change the times after.'); return; }
           var n = days[0], xa = pick(who[0], n, 'swap'), xb = xa && pick(who[1], n, 'swap');
           if (!xa || !xb) return;
-          var A = mm(xa), B = mm(xb), Ae = A.e == null ? A.s + 1 : A.e, Be = B.e == null ? B.s + 1 : B.e;
-          if (A.s < Be && B.s < Ae) {
-            if (xa.start === xb.start && xa.end === xb.end && xa.role === xb.role) { res.notes.push(nm(who[0]) + ' and ' + nm(who[1]) + ' work the same ' + DAYS[n] + ' shift: no change'); return; }
-            ask('swap', nm(who[0]) + '’s and ' + nm(who[1]) + '’s ' + DAYS[n] + ' shifts overlap, so they can’t be swapped by typing yet. Change them in the schedule.');
+          // (shifts at overlapping times swap too, Mystery Shopper 33 (Robert, Nov 20 2026): the server hands them over
+          // together, so nobody is double-booked even for a moment: builder.run_ops)
+          if (xa.start === xb.start && xa.end === xb.end && xa.role === xb.role) { res.notes.push(nm(who[0]) + ' and ' + nm(who[1]) + ' work the same ' + DAYS[n] + ' shift: no change'); return; }
+          out({type: 'swap', person: who[0].name, personId: who[0].id, other: who[1].name, otherId: who[1].id, days: [DAYS[n]], shift: xa, otherShift: xb});
+          return;
+        }
+        if (chg === 'role') {  // "derek is stock not sales": his shifts in that role, those days, become the other role
+          var pr = who[0], R1 = cue.rc.to, R2 = cue.rc.from;
+          if (!pr) return;
+          var inRole = function (n, r) { return theirs(pr.id, n).filter(function (x) { return x.role === r.key; }); };
+          if (!days) {  // (no day typed: this week's shifts, or their job? Asked; the tap writes the days)
+            var have = [0, 1, 2, 3, 4, 5, 6].filter(function (n) { return inRole(n, R2).length; });
+            if (!have.length) { ask('role', nm(pr) + ' has no ' + R2.label + ' shift this week. To change their roles, open their page under Team.'); return; }
+            var endAt = Math.max.apply(null, I.toks.map(function (x) { return x.to; }));
+            var dWords = have.map(function (n) { return [DAY_FULL[n], DAYS[n].toLowerCase()].filter(function (w) { return !(w in named); })[0] || DAY_FULL[n]; });
+            ask('role', 'Make ' + nm(pr) + '’s ' + R2.label + ' shifts this week ' + R1.label + ' (' + have.map(function (n) { return DAYS[n]; }).join(', ') + ')? To change their roles for good, open their page under Team.',
+                [have.map(function (n) { return DAYS[n]; }).join(', ')], [[{from: endAt, to: endAt, text: ' ' + dWords.join(' ')}]]);
             return;
           }
-          out({type: 'swap', person: who[0].name, personId: who[0].id, other: who[1].name, otherId: who[1].id, days: [DAYS[n]], shift: xa, otherShift: xb});
+          var gotR = [], sameR = [];
+          for (var qr = 0; qr < days.length; qr++) {
+            var lr = inRole(days[qr], R2);
+            if (!lr.length) {
+              if (inRole(days[qr], R1).length) { sameR.push(DAYS[days[qr]]); continue; }
+              ask('nothing', nm(pr) + ' has no ' + R2.label + ' shift on ' + DAYS[days[qr]] + '.'); return;
+            }
+            gotR = gotR.concat(lr);
+          }
+          if (sameR.length) res.notes.push(nm(pr) + '’s ' + sameR.join(', ') + ' is already ' + R1.label + ': no change');
+          if (!gotR.length) return;
+          out({type: 'change_role', person: pr.name, personId: pr.id, days: gotR.map(function (x) { return x.day; }), shifts: gotR, role: R1.key, roleLabel: R1.label});
           return;
         }
         if (chg === 'cover' || chg === 'give') {
@@ -2053,19 +2185,28 @@
       }
       function pickTimes(rd, tok, a, b, endAsked) {
         if (!rd.length) { timeAmbig = {t: tok, q: 'Those times can’t make a shift. What times?'}; return {}; }
-        var best = rd[0], close = rd.filter(function (x) { return ctx.allDay || !ctx.hours || Math.abs(x.score - best.score) < 0.15; });
+        var best = rd[0], close = rd.filter(function (x) {
+          return ctx.allDay || !ctx.hours || Math.abs(x.score - best.score) < 0.15
+            || (x.bareLong && best.e != null && best.e - best.s < 120);
+        });
         // AM/PM (or 24-hour) typed for every time given: what the manager typed comes first (plan, "AM/PM resolution
         // order"); outside the usual hours is said, not asked (a soft check, as in the Builder)
         var typed = rd.length === 1 && ((a.ap && !a.inf) || a.h24) && (!b || b.ap || b.h24);
         var nightKey = best.e != null ? 'night|' + fmtM(best.s) + '|' + fmtM(best.e) : '';
         // (an overnight reading said yes to is added: typed so, or the only reading there is, "11 a medianoche")
         var saidYes = !!nightKey && yes(nightKey) && (typed || rd.length === 1);
-        var night = best.e != null && best.e >= 1440 && !ctx.allDay && !saidYes;
+        var openLate = !!(ctx.hours && !ctx.allDay && (wds.length ? wds : [0, 1, 2, 3, 4, 5, 6]).some(function (wd) {
+          var h = ctx.hours[wd]; return h && h[1] <= h[0];
+        }));
+        var night = best.e != null && best.e >= 1440 && !ctx.allDay && !saidYes && !(openLate && best.score >= 0.9);
+        var pastClose = best.e != null && (wds.length ? wds : [0, 1, 2, 3, 4, 5, 6]).some(function (wd) { var c = closeOf(wd); return c != null && best.e > c; });
         if (typed && !night && ctx.hours && !ctx.allDay && best.score < 0.5) res.notes.push(say(best.s) + (best.e != null ? '–' + say(best.e) : '') + ' is outside your ' + hoursWord(wds));
-        // asked: two readings close together (or a 24/7 business, or no hours to tell by), a reading mostly outside the
+        else if (typed && !night && ctx.hours && !ctx.allDay && pastClose && best.score < 0.95) res.notes.push(say(best.s) + '–' + say(best.e) + ' runs past your ' + hoursWord(wds));
+        // asked: two readings close together (or a 24/7 business, or no hours to tell by), a bare-number shift over 12h
+        // (MS 85: "10-11" asks 10a-11p or 10a-11a rather than silently picking either), a reading mostly outside the
         // business's hours (unless am/pm was typed: then it's said), and any overnight shift at a business that isn't open
         // all night, even typed so (the golden set: confirm, never silent)
-        if (!saidYes && (close.length > 1 || (!typed && ctx.hours && !ctx.allDay && best.score < 0.5) || night)) {
+        if (!saidYes && (close.length > 1 || best.bareLong || (!typed && ctx.hours && !ctx.allDay && best.score < 0.5) || night)) {
           if (close.length < 2) close = rd.slice(0, 2);
           var lab = function (x) { return say(x.s) + (x.e != null ? '–' + say(x.e) : ''); };
           timeAmbig = {t: tok, q: close.map(lab).join(' or ') + '?', spanTimes: true,
@@ -2092,6 +2233,7 @@
         if (t.cueT || t.arrowMv) return;  // (a change's new start or end, a move's arrow: marked with the change)
         if ((wkW(n, THIS) && wkW(n + 1, WEEK)) || (wkW(n, {just: 1, only: 1, solo: 1}) && wkW(n + 1, THIS) && wkW(n + 2, WEEK))) { mark(t, 'ok'); return; }
         if (t.day || t.time || t.used || t.role || t.gloss) return;
+        if (t.rcLoose) { mark(t, 'assumed', '“' + t.v + '” read as ' + t.rcLoose.label); return; }  // ("sales": Sales associate)
         if (t.chg || t.mv || t.sel) { mark(t, 'ok'); return; }
         if (t.undo || t.except || t.act) { mark(t, t.typo ? 'assumed' : 'ok', t.typo ? '“' + t.v + '” read as off' : ''); return; }
         if (t.k === 'word' && t.v in TEACH) { teach.push(t); mark(t, 'unknown', 'not one of your shift words yet'); return; }
@@ -2303,7 +2445,7 @@
         var typedTimes = times && times.s != null;
         if (act === 'conflict' || typedTimes) ask('contradiction', (who[0] ? who[0].name.split(' ')[0] + ' ' : '') + (act === 'conflict' ? 'removed, or off?' : 'off, or working ' + say(times.s) + (times.e != null ? '–' + say(times.e) : '') + '?'));
         var aReady = !!(days && !dayAmbig && !later && !unknown.length && !teach.length && !typedTimes && act !== 'conflict' && who.length && who.every(Boolean) && !todayAsk && !scopeOpen);
-        if (teach.length && !later) ask('teach', 'What times is “' + teach[0].v + '” at your business? Add it to your shift words on Shift times, then type it again.');
+        if (teach.length && !later) askTeach(teach[0]);
         if (unknown.length && !later && !whois) ask('unknown', 'What does “' + unknown.map(function (t) { return t.v; }).join(' ') + '” mean here?', ['Ignore it'],
                                                     [unknown.map(function (t) { return {from: t.from, to: t.to, text: ''}; })]);
         who.forEach(function (p) {
@@ -2370,7 +2512,7 @@
         sh.inst = I.n;
         res.shifts.push(sh);
       }); });
-      if (teach.length && !later) ask('teach', 'What times is “' + teach[0].v + '” at your business? Add it to your shift words on Shift times, then type it again.');
+      if (teach.length && !later) askTeach(teach[0]);
       if (unknown.length && !later && !whois) ask('unknown', 'What does “' + unknown.map(function (t) { return t.v; }).join(' ') + '” mean here?', ['Ignore it'],
                                         [unknown.map(function (t) { return {from: t.from, to: t.to, text: ''}; })]);
     }
