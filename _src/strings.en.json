@@ -459,7 +459,7 @@
         },
         {
           "q": "Does AI make my schedule?",
-          "a": "No. Type to Build follows fixed rules. The one AI step is reading a photo at setup, if you choose it."
+          "a": "No. Type to Build follows fixed rules. AI helps only with other things, and only if you choose it: reading a photo of your schedule or an invoice, answering a typed question, or drafting a post."
         },
         {
           "q": "Do my staff need to download an app?",
@@ -471,7 +471,7 @@
         },
         {
           "q": "Is it only for restaurants?",
-          "a": "No. It was built at a restaurant, and it's ready for cafés, shops, salons, fitness studios and field crews, each with its own starting roles and shift times."
+          "a": "No. It was built at a restaurant, and it's ready for cafés, shops, salons, fitness studios and field crews, each with its own starting roles."
         },
         {
           "q": "Is it in Spanish?",

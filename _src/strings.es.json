@@ -459,7 +459,7 @@
         },
         {
           "q": "¿Una IA hace mi horario?",
-          "a": "No. Escribir turnos sigue reglas fijas. El único paso con IA es leer una foto al configurar, si tú lo eliges."
+          "a": "No. Escribir turnos sigue reglas fijas. La IA solo ayuda con otras cosas, y solo si tú lo eliges: leer una foto de tu horario o de una factura, responder una pregunta escrita o redactar una publicación."
         },
         {
           "q": "¿Mi equipo tiene que descargar una app?",
@@ -471,7 +471,7 @@
         },
         {
           "q": "¿Es solo para restaurantes?",
-          "a": "No. Se hizo en un restaurante, y está listo para cafés, tiendas, salones, estudios de ejercicio y cuadrillas de servicio, cada uno con sus propios puestos y horarios de turno para empezar."
+          "a": "No. Se hizo en un restaurante, y está listo para cafés, tiendas, salones, estudios de ejercicio y cuadrillas de servicio, cada uno con sus propios puestos para empezar."
         },
         {
           "q": "¿Está en español?",
