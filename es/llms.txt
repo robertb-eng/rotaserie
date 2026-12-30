@@ -20,7 +20,7 @@
 
 ## Qué no hace
 - No hace nómina, no paga propinas ni se conecta a un punto de venta. No rastrea por GPS.
-- Ninguna IA arma el horario; la IA solo ayuda con otras cosas, y solo si alguien lo elige: leer una foto de un horario o de una factura, responder una pregunta escrita o redactar una publicación.
+- Ninguna IA arma el horario; la IA solo ayuda con otras cosas, y solo si alguien lo elige, como leer una foto de un horario o de una factura, responder una pregunta escrita o redactar una publicación.
 - Las apps de tienda para iPhone, Android y Windows todavía no están disponibles.
 
 ## Precio

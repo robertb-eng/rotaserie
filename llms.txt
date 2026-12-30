@@ -19,7 +19,7 @@
 
 ## What it doesn't do
 - No payroll, tip payouts or point-of-sale connection. No GPS tracking.
-- No AI building the schedule; AI helps only with other things, and only if someone chooses it: reading a photo of a schedule or an invoice, answering a typed question, or drafting a post.
+- No AI building the schedule; AI helps only with other things, and only if someone chooses it, such as reading a photo of a schedule or an invoice, answering a typed question, or drafting a post.
 - Store apps for iPhone, Android and Windows aren't out yet.
 
 ## Price
