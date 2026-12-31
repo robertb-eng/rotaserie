@@ -44,8 +44,9 @@ are kept with the business's data; a person's nicknames are deleted with their a
 16-17), so the schedule follows minors' work-hour rules; a birth date in an imported staff list is used only to work
 that out and isn't kept.</li>
 <li><b>Business information:</b> business name, address, settings, and optionally daily sales figures
-imported from a point-of-sale export, typed in, or read from a photo of the cash register's closing slip (sent once to
-Anthropic to be read, checked by a person before the day's sales are saved, and not kept). If a business signed up with another's invite link, which business invited it and
+imported from a point-of-sale export, brought in from Square if an Admin connects it, typed in, or read from a photo of the cash register's closing slip (sent once to
+Anthropic to be read, checked by a person before the day's sales are saved, and not kept). If an Admin uses Money coming up: when payday is, the
+bills they type (rent, insurance) and the last amount they typed as being in the bank; we never connect to a bank. If a business signed up with another's invite link, which business invited it and
 whether the invite credit was given (kept with the business's billing record). The inviting business's Billing page shows
 the invited business's name and whether it pays yet, so the credit can be explained.</li>
 <li><b>Activity and security records:</b> a log of schedule changes (who changed each shift, and when), when each person first signed in and last opened the app (we
@@ -113,8 +114,8 @@ invoice it belongs to (never its prices), and isn't kept. Papers
 like these can show other people's details, so we ask people to cover card and account numbers before taking the photo, and
 we don't ask for those numbers or write them down; one left uncovered stays on the photo we keep until that photo is
 deleted.</li>
-<li><b>Tips, commission and bonuses:</b> if an Admin records them, the amounts per day and person (seen only by
-Admins, for payroll). Rotaserie doesn't pay them out.</li>
+<li><b>Tips, commission and bonuses:</b> if an Admin records them, the amounts per day and person (seen by
+Admins, for payroll; each person sees their own unless the business turns that off). Rotaserie doesn't pay them out.</li>
 <li><b>Pay rules:</b> pay rates per job, and the night, weekend, split-shift and call-in pay rules a business sets
 (seen only by its Admins).</li>
 <li><b>Requests to join:</b> if you ask to join a business from its welcome page, the name, email, jobs and note
@@ -122,6 +123,10 @@ you enter, the password you choose (kept only as a one-way hash, never as typed,
 decided), and your device's IP address (only to limit repeated requests: erased from the request once it's decided, and
 from the count of requests after a day).
 Requests nobody decides are deleted after 30 days.</li>
+<li><b>Job applications:</b> if you apply for a job through a business's hiring sign, the name, phone number, email, jobs, days and note
+you enter. Only that business's managers see them, in the order they came: nothing here scores or picks applicants. They're deleted about 13
+months after the business last moved them, or sooner if a manager deletes them. Your device's IP address is kept for a day, only to limit
+repeated forms.</li>
 <li><b>Sign-in links:</b> if a manager makes you a sign-in link, only a fingerprint of it is kept (it works once, for
 7 days). If you add your email on that link's page, it's kept with a confirmation link for up to
 7 days, and becomes your login email only once you confirm it from that inbox.</li>
@@ -138,6 +143,10 @@ phone number or pay are refused, not kept. Connecting, disconnecting, removing p
 by itself (with why) are also written in the business's activity log.</li>
 <li><b>Posts, signs and days off:</b> the business's logo, color and the last post, sign and message made; and for an Admin's planned
 day off, who is in charge, who to call and the note left for them.</li>
+<li><b>The business's own licenses and insurance:</b> if a manager lists them, each one's name, number, who gave it and its last day.</li>
+<li><b>A business's web page:</b> if an Admin puts it online, anyone can see the business's name, logo, hours, days closed, address,
+phone number, links and news. It never shows the team, their shifts or pay. Visitors don't sign in, and the page sets no cookies.
+If someone reports a page, we get what they write, and their email if they give it, to look into it.</li>
 <li><b>Notifications:</b> if you turn on push notifications, your browser's notification address (in the iPhone app,
 the phone's notification token from Apple).</li>
 </ul>
@@ -186,6 +195,9 @@ Admin includes chat, once each, to translate them for people who read the other 
 wrote them said yes, and never if they are under 18. The team's names, links, phone numbers and email addresses it recognizes are taken out first;
 and when a manager describes a page of the business's own for it to make, after agreeing to it (that description and the business's role
 names; we don't keep the description, and what the team fills in on the page is never sent).</li>
+<li><b>Square</b>, only if an Admin connects it: Rotaserie asks Square for each day's sales total of the business's location and
+keeps those totals, the location's name and an encrypted key that can only read reports. It gets no customers, cards or items, and Square
+receives nothing about the team. Disconnecting deletes the key.</li>
 <li><b>Stripe</b> processes subscription payments. An Admin enters card or bank details on Stripe's own
 pages, so they go to Stripe and never to Rotaserie. We keep the business's Stripe customer number, its plan
 and whether it's paid; Stripe receives the business's name and the Admin's email.</li>
