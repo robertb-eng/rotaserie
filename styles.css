@@ -496,6 +496,15 @@ button.ph-btn.go{outline:2px solid var(--fill);outline-offset:3px}
 .also-cards p:not(.label){color:var(--muted);font-size:var(--t-16);text-wrap:pretty}
 @media (min-width:700px){.also-cards{grid-template-columns:1fr 1fr}}
 @media (min-width:1100px){.also-cards{grid-template-columns:repeat(4,1fr)}}
+.also-cards.three{margin-top:0}
+@media (min-width:1100px){.also-cards.three{grid-template-columns:repeat(3,1fr)}}
+/* the day's tiles sit in rows of a pair and a single: the shorter text's pictures fill the row */
+@media (min-width:1024px){.day-tiles .tile-art{max-height:none}}
+/* on a phone two screens side by side are too small to read: the second one, what you get, stands alone */
+@media (max-width:699px){.day-tiles .t-pair .tile-art figure:first-child,.day-tiles .pair-arrow{display:none}.day-tiles .t-pair .tile-art figure{flex-basis:270px}}
+/* the same app at four kinds of business: all four in view from 1024px */
+@media (min-width:1024px){.phones.kinds{grid-auto-columns:calc((100% - 3*var(--sp-4))/4)}}
+.kinds-note{margin-top:var(--sp-3);color:var(--muted);font-size:var(--t-14)}
 
 /* the store apps, on their way: a dark band in both themes, a card for each platform */
 .store-band{margin-top:var(--sp-8);padding-block:var(--sp-8);background:#1c1a17;color:#f4f2ee}

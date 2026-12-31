@@ -50,7 +50,7 @@
   },
   "home": {
     "hero": {
-      "label": "Horarios para pequeños negocios, con equipos de cualquier tamaño",
+      "label": "Para tiendas, salones, estudios, cuadrillas, cafés y restaurantes",
       "title_a": "Escribe la semana.",
       "title_b": "Recibe el horario.",
       "lead": "Escribe los turnos como los mandarías en un mensaje. Rotaserie es la app de horarios que les devuelve el tiempo a dueños y gerentes. Escribe la semana, corrige lo que te marque y mándala al teléfono de todo tu equipo.",
@@ -169,7 +169,7 @@
           "k": "Hoy",
           "title": "Hoy.",
           "body": "Lo que te necesita primero: dónde falta gente, qué está esperando, el horario de la próxima semana.",
-          "alt": "La pantalla Hoy del gerente: faltan personas hoy, el próximo horario listo para revisar y publicar, y solicitudes pendientes."
+          "alt": "La pantalla Hoy del gerente: hoy está cubierto, una barra por cada media hora, quién trabaja ahora y una solicitud de días libres para revisar."
         },
         {
           "k": "Publicar",
@@ -307,65 +307,65 @@
       ]
     },
     "new": {
-      "label": "Nuevo en la app · 26 nov",
+      "label": "Chat del equipo",
       "title_a": "El chat del equipo,",
       "title_b": "dentro de la app de horarios.",
       "lead": "Se acabaron los grupos de mensajes para “¿quién me cubre el domingo?”. Tu equipo habla donde ya está el horario.",
       "points": [
         "Una sala para todo el equipo, con las notas para el personal de hoy fijadas arriba",
         "Una conversación privada entre cada persona y los gerentes",
-        "Chats para un solo puesto, como los cocineros o los ayudantes",
+        "Chats para un solo puesto, como los estilistas o la recepción",
         "Reporta u oculta un mensaje; el aviso al teléfono dice quién escribió, nunca qué"
       ],
-      "also": "También nuevo este mes",
+      "also": "Y los pequeños detalles",
       "items": [
         {
-          "k": "26 nov",
+          "k": "Horario",
           "title": "Días cerrados",
           "body": "Marca un día de la semana como Cerrado en el horario de atención y los horarios nuevos lo dejan vacío, cada semana. Un feriado puede durar unos días o una semana entera."
         },
         {
-          "k": "25 nov",
+          "k": "Hojas de cálculo",
           "title": "Excel y Google Sheets",
           "body": "Copiar para Excel pone la semana en el portapapeles como celdas. Pega una semana de una hoja de cálculo en Escribir turnos, y revisas cada línea antes de agregar nada."
         },
         {
-          "k": "25 nov",
+          "k": "Soporte",
           "title": "Ayuda desde cualquier página",
           "body": "El formulario de soporte está al pie de cada página de la app. Nos llega con la página donde estabas, y te responde una persona."
         },
         {
-          "k": "17 nov",
+          "k": "Voz",
           "title": "Mejor dilo",
           "body": "Toca Hablar en Escribir turnos, o el micrófono del teclado, y di “maya de lunes a viernes de once a siete”."
         }
       ],
       "chat": {
         "cap": "El chat del equipo, en su teléfono",
-        "alt": "El chat del equipo en el teléfono de un empleado: las notas para el personal de hoy fijadas arriba y luego mensajes de Lena, Diego y Maya.",
-        "forb": "para Harbor Street Bistro",
+        "alt": "El chat del equipo en el teléfono de un empleado: las notas para el personal de hoy fijadas arriba y luego mensajes de Noor, Luis y Maya.",
+        "forb": "para Willow Hair Studio",
         "team": "Equipo",
         "mgrs": "Gerentes",
         "sub": "Todo tu equipo ve estos mensajes.",
         "notes": "Notas para el personal",
-        "note": "Hoy: Lena lleva el pase desde las 4.",
+        "note": "Hoy: Luis está en recepción desde las 4.",
         "msgs": [
           {
-            "who": "Lena Park",
+            "who": "Noor Haddad",
             "at": "3:12 p. m.",
-            "text": "Ya surtí la cámara fría. El pescado llegó temprano.",
+            "text": "Llegaron las toallas y el champú nuevo.",
             "me": false
           },
           {
-            "who": "Diego Ruiz",
+            "who": "Luis Romero",
             "at": "3:20 p. m.",
             "text": "Llego 10 min tarde, el bus va lento",
             "me": false
           },
           {
-            "who": "Maya Torres",
+            "who": "Maya Chen",
             "at": "3:24 p. m.",
-            "text": "Tranquilo, yo preparo tu sección.",
+            "text": "Tranquilo, yo recibo a tu cita de las cuatro.",
             "me": true
           }
         ],
@@ -503,10 +503,10 @@
       "business_ph": "p. ej. Café Calle Lila",
       "kind": "Tipo de negocio",
       "kinds": [
-        "Restaurante",
-        "Café o panadería",
         "Tienda",
         "Salón",
+        "Café o panadería",
+        "Restaurante",
         "Estudio de ejercicio",
         "Servicio a domicilio",
         "Otro"
@@ -534,6 +534,111 @@
       "lead": "Primero hacemos tu sitio con lo que es público de tu negocio, y no pagas nada hasta que te guste. Después son $399 más impuestos por hacerlo y $49 al mes más impuestos por mantenerlo funcionando. Cancelas cuando quieras.",
       "go": "Ver Rotaserie Storefront (en inglés)",
       "alt": "Un sitio web de ejemplo en un teléfono"
+    },
+    "kinds": {
+      "label": "Tu tipo de negocio",
+      "title_a": "Salón, tienda, cuadrilla o café.",
+      "title_b": "Se ve como el tuyo.",
+      "lead": "Rotaserie empieza con los puestos que usa tu tipo de negocio. Agrega tu color o tu logo, y la app que abre tu equipo es la tuya.",
+      "phones": [
+        {
+          "shot": "look-salon",
+          "cap": "Un salón de belleza",
+          "sub": "quién trabaja, hora por hora",
+          "alt": "La pantalla Hoy de un salón inventado, en verde: el día está cubierto, una barra por cada media hora y las cinco personas que trabajan ahora."
+        },
+        {
+          "shot": "look-shop",
+          "cap": "Una tienda de regalos",
+          "sub": "la semana, con tus días marcados",
+          "alt": "El horario de una tienda de regalos inventada, en azul: una fila de días arriba y luego el turno de cada persona hoy."
+        },
+        {
+          "shot": "look-crew",
+          "cap": "Una cuadrilla de limpieza",
+          "sub": "todo el equipo de un vistazo",
+          "alt": "La pantalla Hoy de una empresa de limpieza inventada, en morado: el día está cubierto y las seis personas que trabajan ahora."
+        },
+        {
+          "shot": "look-cafe",
+          "cap": "Un café",
+          "sub": "los turnos de cada persona",
+          "alt": "La pantalla de inicio de una barista en un café inventado, en dorado: trabaja hasta la 1 p. m., quién más trabaja y sus próximos turnos."
+        }
+      ],
+      "note": "Estos negocios y personas son inventados. Las pantallas son de la app real."
+    },
+    "day": {
+      "label": "Más que el horario",
+      "title_a": "El resto del día,",
+      "title_b": "también resuelto.",
+      "lead": "El horario ya sabe quién trabaja, cuándo y cuánto cuesta. Por eso la app puede ayudar con todo lo demás.",
+      "tiles": [
+        {
+          "k": "Mira el sábado",
+          "title": "Mira el día antes de que pase.",
+          "body": "Pon más o menos cuántos clientes esperas y toca Ver el día. Mira crecer la fila, agrega una persona más y ve cuánto se acorta. Es un cálculo aproximado, a partir de tu propio número.",
+          "alt": "Mira el sábado en una tienda de regalos inventada: a las 4:20 p. m. trabajan dos personas y esperan diez clientes.",
+          "alt2": "El mismo sábado con una persona más: esperan cuatro clientes y la espera más larga pasa de unos 38 minutos a 16.",
+          "cap": "Como está planeado",
+          "cap2": "Con una persona más"
+        },
+        {
+          "k": "Pedidos grandes",
+          "title": "Escribes una línea y sale el precio.",
+          "body": "Escribe “6 limpiezas de mudanza, viernes 9 am” o “40 sándwiches, viernes al mediodía”. Lo revisas y tienes el total, un mensaje para el cliente y la gente extra que hace falta.",
+          "alt": "Un pedido grande en una empresa de limpieza inventada: seis limpiezas de mudanza por $1,500, con un mensaje listo para el cliente."
+        },
+        {
+          "k": "Hoy cerramos",
+          "title": "¿Nevó? Un botón.",
+          "body": "Avisa a todos los que iban a trabajar, quita sus turnos del horario y prepara un letrero para la puerta y una publicación en inglés y español. ¿Al final abren? Otro botón lo deja como estaba.",
+          "alt": "Hoy cerramos en un salón inventado, antes de tocar el botón: lo que va a hacer, desde avisar a las cuatro personas que trabajan hasta preparar un letrero.",
+          "alt2": "El letrero que preparó: cerrado por nieve, en inglés y español.",
+          "cap": "Antes de tocarlo",
+          "cap2": "El letrero"
+        },
+        {
+          "k": "Se descompuso",
+          "title": "Una etiqueta en todo lo que se descompone.",
+          "body": "Una camioneta, una silla del salón, un horno, una caja. Tu equipo la escanea para decir qué pasa, y ve qué intentar primero y a quién llamar. Tú ves cuánto han costado las reparaciones.",
+          "alt": "La página que abre la etiqueta de una camioneta que no arranca: desde cuándo, qué intentar primero y a quién llamar."
+        }
+      ],
+      "also": "También en la app",
+      "items": [
+        {
+          "k": "Cada jueves",
+          "title": "La próxima semana, ya hecha",
+          "body": "Te espera un borrador del horario de la próxima semana. Revísalo, cámbialo y publícalo."
+        },
+        {
+          "k": "Cada tarde",
+          "title": "Mañana, listo",
+          "body": "El clima de mañana, los eventos cercanos y lo que hay que preparar, en una sola página."
+        },
+        {
+          "k": "Cuando alguien renuncia",
+          "title": "Alguien se va",
+          "body": "Elige su último día. Ves cada turno que deja vacío y quién podría tomarlo."
+        },
+        {
+          "k": "Al cerrar",
+          "title": "Contar la caja",
+          "body": "Escribe el efectivo que hay y te dice si está todo. Funciona con cualquier caja registradora, o sin ninguna."
+        },
+        {
+          "k": "Mientras caminas",
+          "title": "Recorre el local",
+          "body": "Di lo que ves y se ordena en pedidos, tareas y mensajes. No se envía nada hasta que lo revisas."
+        },
+        {
+          "k": "Día de inventario",
+          "title": "Apunta y cuenta",
+          "body": "Una foto de un estante empieza el conteo por ti. Revisas cada número antes de guardarlo."
+        }
+      ],
+      "end": "¿No necesitas alguna? Un administrador puede apagarla en Configuración."
     }
   },
   "langbar": {
@@ -557,7 +662,7 @@
         "label": "Quiénes somos",
         "title_a": "Hecho en un restaurante,",
         "title_b": "para equipos pequeños.",
-        "lead": "Rotaserie es un sistema de horarios hecho por alguien que creció trabajando en el piso, para quien arma el horario de la próxima semana en el teléfono, entre una hora pico y otra, en un restaurante, café, tienda, salón o estudio.",
+        "lead": "Rotaserie es un sistema de horarios hecho por alguien que creció trabajando en el piso, para quien arma el horario de la próxima semana en el teléfono, entre un cliente y otro, en una tienda, salón, estudio, café o restaurante.",
         "founder_label": "Conoce al fundador",
         "founder_title": "Por qué hice Rotaserie.",
         "founder_alt": "El fundador con tres integrantes del equipo de cocina de Spiro's",

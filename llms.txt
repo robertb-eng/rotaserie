@@ -1,6 +1,6 @@
 # Rotaserie
 
-> Scheduling for independent restaurants and cafés (Washington State first), in English and Spanish. Build next
+> Scheduling for small businesses: shops, salons, studios, field crews, cafés and restaurants (Washington State first), in English and Spanish. Build next
 > week, send it to everyone's phone, and handle swaps, time off and call-outs. Built in Shoreline, Washington, by
 > TICO VENTURES LLC. The plain facts are on the [Facts page](https://rotaserie.com/facts.html) (the same as this file).
 

@@ -70,10 +70,22 @@
   </div>
 </section>
 
+<!-- YOUR KIND OF BUSINESS: the same app at four made-up businesses, each in its own color -->
+<section class="sec" id="yours">
+  <div class="wrap">
+    <header class="sec-head"><p class="label"><span class="idx">02</span>{{home.kinds.label}}</p><h2>{{home.kinds.title_a}} <em>{{home.kinds.title_b}}</em></h2><p class="lead">{{home.kinds.lead}}</p></header>
+    <div class="phones kinds" data-rail tabindex="0" role="group" aria-label="{{home.kinds.label}}">
+      {{#each home.kinds.phones}}<figure><div class="phone">{{shot =shot lang==lang alt=alt sizes="(min-width:1024px) 270px, (min-width:600px) 38vw, 68vw"}}</div><figcaption><b>{{cap}}</b><span>{{sub}}</span></figcaption></figure>
+      {{/each}}
+    </div>
+    <p class="kinds-note">{{home.kinds.note}}</p>
+  </div>
+</section>
+
 <!-- FOR OWNERS: ten things the app does, each with a real screen -->
 <section class="sec sec-alt" id="owners">
   <div class="wrap">
-    <header class="sec-head"><p class="label"><span class="idx">02</span>{{home.owners.label}}</p><h2>{{home.owners.title_a}} <em>{{home.owners.title_b}}</em></h2></header>
+    <header class="sec-head"><p class="label"><span class="idx">03</span>{{home.owners.label}}</p><h2>{{home.owners.title_a}} <em>{{home.owners.title_b}}</em></h2></header>
     <div class="pane week-demo" id="week" data-week data-lang="{{lang}}" data-live data-src="{{base}}demo/week.js?v={{v}}" data-needs="state.js">
       <div class="week-head">
         <div><p class="label">{{home.week.label}}</p><h3>{{home.week.title}}</h3></div>
@@ -146,11 +158,51 @@
   </div>
 </section>
 
+<!-- MORE THAN THE SCHEDULE: what the app does around it. Four with their real screens, six as cards. -->
+<section class="sec" id="day">
+  <div class="wrap">
+    <header class="sec-head"><p class="label"><span class="idx">04</span>{{home.day.label}}</p><h2>{{home.day.title_a}} <em>{{home.day.title_b}}</em></h2><p class="lead">{{home.day.lead}}</p></header>
+    <div class="tiles day-tiles" data-rail tabindex="0" role="group" aria-label="{{home.day.label}}">
+      <article class="tile t-wide t-pair">
+        <div class="tile-text"><p class="label">{{home.day.tiles.0.k}}</p><h3>{{home.day.tiles.0.title}}</h3><p>{{home.day.tiles.0.body}}</p></div>
+        <div class="tile-art">
+          <figure><div class="phone">{{shot watch-before alt=home.day.tiles.0.alt sizes="250px"}}</div><figcaption class="label">{{home.day.tiles.0.cap}}</figcaption></figure>
+          <span class="pair-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+          <figure><div class="phone">{{shot watch-after alt=home.day.tiles.0.alt2 sizes="250px"}}</div><figcaption class="label">{{home.day.tiles.0.cap2}}</figcaption></figure>
+        </div>
+      </article>
+      <article class="tile t-phone">
+        <div class="tile-text"><p class="label">{{home.day.tiles.1.k}}</p><h3>{{home.day.tiles.1.title}}</h3><p>{{home.day.tiles.1.body}}</p></div>
+        <div class="tile-art"><div class="phone">{{shot big-order alt=home.day.tiles.1.alt sizes="270px"}}</div></div>
+      </article>
+      <article class="tile t-phone">
+        <div class="tile-text"><p class="label">{{home.day.tiles.3.k}}</p><h3>{{home.day.tiles.3.title}}</h3><p>{{home.day.tiles.3.body}}</p></div>
+        <div class="tile-art"><div class="phone">{{shot broke-scan alt=home.day.tiles.3.alt sizes="270px"}}</div></div>
+      </article>
+      <article class="tile t-wide t-pair">
+        <div class="tile-text"><p class="label">{{home.day.tiles.2.k}}</p><h3>{{home.day.tiles.2.title}}</h3><p>{{home.day.tiles.2.body}}</p></div>
+        <div class="tile-art">
+          <figure><div class="phone">{{shot closed-plan alt=home.day.tiles.2.alt sizes="250px"}}</div><figcaption class="label">{{home.day.tiles.2.cap}}</figcaption></figure>
+          <span class="pair-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+          <figure><div class="phone">{{shot closed-sign alt=home.day.tiles.2.alt2 sizes="250px"}}</div><figcaption class="label">{{home.day.tiles.2.cap2}}</figcaption></figure>
+        </div>
+      </article>
+    </div>
+    <p class="rail-hint to-700" aria-hidden="true">{{swipe}}<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></p>
+    <p class="label also">{{home.day.also}}</p>
+    <ul class="also-cards three">
+      {{#each home.day.items}}<li><p class="label">{{k}}</p><h3>{{title}}</h3><p>{{body}}</p></li>
+      {{/each}}
+    </ul>
+    <p class="kinds-note">{{home.day.end}}</p>
+  </div>
+</section>
+
 <!-- THE SWAP: the app's four steps, with both phones -->
 <section class="sec" id="swap">
   <div class="wrap swap" data-swap data-lang="{{lang}}" data-live data-src="{{base}}demo/swap.js?v={{v}}">
     <div class="swap-text">
-      <header class="sec-head"><p class="label"><span class="idx">03</span>{{home.swap.label}}</p><h2>{{home.swap.title}}</h2><p class="lead">{{home.swap.lead}}</p></header>
+      <header class="sec-head"><p class="label"><span class="idx">05</span>{{home.swap.label}}</p><h2>{{home.swap.title}}</h2><p class="lead">{{home.swap.lead}}</p></header>
       <ol class="steps">
         {{#each home.swap.steps}}<li data-swap-step><span class="idx">{{@nn}}</span><div><b>{{k}}</b><p>{{body}}</p></div></li>{{/each}}
       </ol>
@@ -173,7 +225,7 @@
 <section class="sec sec-alt" id="staff">
   <div class="wrap">
     <div class="staff-top">
-      <header class="sec-head"><p class="label"><span class="idx">04</span>{{home.staff.label}}</p><h2>{{home.staff.title}}</h2></header>
+      <header class="sec-head"><p class="label"><span class="idx">06</span>{{home.staff.label}}</p><h2>{{home.staff.title}}</h2></header>
       <div class="staff-list">
         <ul class="checks">{{#each home.staff.points}}<li>{{this}}</li>{{/each}}</ul>
         <p class="join"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></svg>{{home.staff.join}}</p>
@@ -190,12 +242,12 @@
 </section>
 
 <!-- NEW IN THE APP: team chat as the feature (drawn with the app's own labels and the made-up demo team), then the
-     month's other new things as cards. Every line true of the app today. -->
+     app's smaller things as cards. Every line true of the app today. -->
 <section class="sec" id="new">
   <div class="wrap">
     <div class="chat-band">
       <div class="chat-band-text">
-        <header class="sec-head"><p class="label"><span class="idx">05</span>{{home.new.label}}</p><h2>{{home.new.title_a}} <em>{{home.new.title_b}}</em></h2><p class="lead">{{home.new.lead}}</p></header>
+        <header class="sec-head"><p class="label"><span class="idx">07</span>{{home.new.label}}</p><h2>{{home.new.title_a}} <em>{{home.new.title_b}}</em></h2><p class="lead">{{home.new.lead}}</p></header>
         <ul class="checks">{{#each home.new.points}}<li>{{this}}</li>{{/each}}</ul>
       </div>
       <figure class="news-art">
@@ -220,7 +272,7 @@
     </div>
     <p class="label also">{{home.new.also}}</p>
     <ul class="also-cards">
-      {{#each home.new.items}}<li><p class="label"><time>{{k}}</time></p><h3>{{title}}</h3><p>{{body}}</p></li>
+      {{#each home.new.items}}<li><p class="label">{{k}}</p><h3>{{title}}</h3><p>{{body}}</p></li>
       {{/each}}
     </ul>
   </div>
@@ -229,7 +281,7 @@
 <!-- EVERY SCREEN, and the store apps on their way -->
 <section class="sec" id="screens">
   <div class="wrap screens">
-    <header class="sec-head"><p class="label"><span class="idx">06</span>{{home.screens.label}}</p><h2>{{home.screens.title}}</h2><p class="lead">{{home.screens.body}}</p></header>
+    <header class="sec-head"><p class="label"><span class="idx">08</span>{{home.screens.label}}</p><h2>{{home.screens.title}}</h2><p class="lead">{{home.screens.body}}</p></header>
     <div class="devices">
       <figure class="browser">
         <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>app.rotaserie.com</span></div>
@@ -253,7 +305,7 @@
 <section class="sec sec-alt" id="spiros">
   <div class="wrap proof-in">
     <div>
-      <header class="sec-head"><p class="label"><span class="idx">07</span>{{home.proof.label}}</p><h2>{{home.proof.title}}</h2></header>
+      <header class="sec-head"><p class="label"><span class="idx">09</span>{{home.proof.label}}</p><h2>{{home.proof.title}}</h2></header>
       <p class="lead">{{home.proof.body}}</p>
       <div class="actions"><a class="btn" href="{{to.about}}">{{home.proof.story}}</a><a class="btn btn-ghost" href="https://ilovespiros.com/" target="_blank" rel="noopener">{{home.proof.visit}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
     </div>
@@ -267,7 +319,7 @@
 <!-- FAQ -->
 <section class="sec" id="faq">
   <div class="wrap faq-in">
-    <header class="sec-head"><p class="label"><span class="idx">{{#if pricing}}09{{else}}08{{/if}}</span>{{home.faq.label}}</p><h2>{{home.faq.title}}</h2></header>
+    <header class="sec-head"><p class="label"><span class="idx">{{#if pricing}}11{{else}}10{{/if}}</span>{{home.faq.label}}</p><h2>{{home.faq.title}}</h2></header>
     <div class="faq">
       {{#each home.faq.items}}<details><summary><span>{{q}}</span><i aria-hidden="true"></i></summary><p>{{a}}</p></details>
       {{/each}}

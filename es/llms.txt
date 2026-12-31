@@ -1,6 +1,6 @@
 # Rotaserie
 
-> Horarios para restaurantes y cafés independientes (primero en el estado de Washington), en inglés y en español.
+> Horarios para pequeños negocios: tiendas, salones, estudios, cuadrillas de servicio, cafés y restaurantes (primero en el estado de Washington), en inglés y en español.
 > Arma la próxima semana, mándala al teléfono de cada persona y atiende cambios, días libres y ausencias. Hecho en
 > Shoreline, Washington, por TICO VENTURES LLC. Los datos, línea por línea, están en la [página de datos](https://rotaserie.com/es/facts.html) (igual que este
 > archivo); la versión en inglés es la que se revisa contra la app.

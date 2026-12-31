@@ -50,7 +50,7 @@
   },
   "home": {
     "hero": {
-      "label": "Small business scheduling, for teams of any size",
+      "label": "For shops, salons, studios, crews, cafés and restaurants",
       "title_a": "Type the week.",
       "title_b": "Get the schedule.",
       "lead": "Write shifts the way you'd text them. Rotaserie is the scheduling app that gives owners and managers their time back. Type the week, fix anything it flags, and send it to every phone on your team.",
@@ -169,7 +169,7 @@
           "k": "Today",
           "title": "Today.",
           "body": "What needs you first: who's short, what's waiting, next week's schedule.",
-          "alt": "The manager's Today screen: short of the minimum today, the next schedule ready to review and publish, and requests waiting."
+          "alt": "The manager's Today screen: today is covered, a bar for each half hour, who is working now, and a time-off request to review."
         },
         {
           "k": "Publish",
@@ -307,65 +307,65 @@
       ]
     },
     "new": {
-      "label": "New in the app · Nov 26",
+      "label": "Team chat",
       "title_a": "Team chat,",
       "title_b": "in the schedule app.",
       "lead": "No more group texts for “who can cover Sunday?”. Your team talks where the schedule already is.",
       "points": [
         "A room for the whole team, with today's staff notes pinned on top",
         "A private thread between each person and the managers",
-        "Chats for one role, like the cooks or the bussers",
+        "Chats for one role, like the stylists or the front desk",
         "Report or hide a message; phone alerts say who wrote, never what"
       ],
-      "also": "Also new this month",
+      "also": "And the small things",
       "items": [
         {
-          "k": "Nov 26",
+          "k": "Hours",
           "title": "Closed days",
           "body": "Tick a weekday Closed in Business hours and new schedules leave it empty, every week. A holiday can cover a few days or a week at once."
         },
         {
-          "k": "Nov 25",
+          "k": "Spreadsheets",
           "title": "Excel and Google Sheets",
           "body": "Copy for Excel puts the week on your clipboard as cells. Paste a week from a spreadsheet into Type to Build, and you check every line before anything is added."
         },
         {
-          "k": "Nov 25",
+          "k": "Support",
           "title": "Help from any page",
           "body": "Contact support is at the foot of every page in the app. It comes to us with the page you were on, and a person answers."
         },
         {
-          "k": "Nov 17",
+          "k": "Voice",
           "title": "Say it instead",
           "body": "Tap Talk in Type to Build, or your keyboard's microphone, and say “maya monday to friday eleven to seven”."
         }
       ],
       "chat": {
         "cap": "Team chat, on their phone",
-        "alt": "The team chat on an employee's phone: today's staff notes pinned at the top, then messages from Lena, Diego and Maya.",
-        "forb": "for Harbor Street Bistro",
+        "alt": "The team chat on an employee's phone: today's staff notes pinned at the top, then messages from Noor, Luis and Maya.",
+        "forb": "for Willow Hair Studio",
         "team": "Team",
         "mgrs": "Managers",
         "sub": "Everyone on your team sees these messages.",
         "notes": "Staff notes",
-        "note": "Today: Lena runs the pass from 4.",
+        "note": "Today: Luis has the front desk from 4.",
         "msgs": [
           {
-            "who": "Lena Park",
+            "who": "Noor Haddad",
             "at": "3:12 PM",
-            "text": "Walk-in is restocked. Fish came early.",
+            "text": "The towels came, and the new shampoo.",
             "me": false
           },
           {
-            "who": "Diego Ruiz",
+            "who": "Luis Romero",
             "at": "3:20 PM",
             "text": "Running 10 min late, bus is slow",
             "me": false
           },
           {
-            "who": "Maya Torres",
+            "who": "Maya Chen",
             "at": "3:24 PM",
-            "text": "No problem, I'll set your section.",
+            "text": "No problem, I'll check in your four o'clock.",
             "me": true
           }
         ],
@@ -503,10 +503,10 @@
       "business_ph": "e.g. Lilac Street Café",
       "kind": "Kind of business",
       "kinds": [
-        "Restaurant",
-        "Café or bakery",
         "Shop",
         "Salon",
+        "Café or bakery",
+        "Restaurant",
         "Fitness studio",
         "Field service",
         "Something else"
@@ -534,6 +534,111 @@
       "lead": "We build your site first, from what's public about your business, and you pay nothing until you like it. Then it's $399 plus tax to build and $49 a month plus tax to keep it running. Cancel any time.",
       "go": "See Rotaserie Storefront",
       "alt": "A sample website on a phone"
+    },
+    "kinds": {
+      "label": "Your kind of business",
+      "title_a": "Salon, shop, crew or café.",
+      "title_b": "It looks like yours.",
+      "lead": "Rotaserie starts with the roles your kind of business uses. Add your color or logo, and the app your team opens is yours.",
+      "phones": [
+        {
+          "shot": "look-salon",
+          "cap": "A hair salon",
+          "sub": "who's on, hour by hour",
+          "alt": "Today at a made-up hair studio, in green: the day is covered, a bar for each half hour, and the five people working now."
+        },
+        {
+          "shot": "look-shop",
+          "cap": "A gift shop",
+          "sub": "the week, with your days marked",
+          "alt": "The schedule at a made-up gift shop, in blue: a row of days on top, then each person's shift today."
+        },
+        {
+          "shot": "look-crew",
+          "cap": "A cleaning crew",
+          "sub": "the whole crew at a glance",
+          "alt": "Today at a made-up cleaning company, in purple: the day is covered, and the six people working now."
+        },
+        {
+          "shot": "look-cafe",
+          "cap": "A café",
+          "sub": "each person's own shifts",
+          "alt": "A barista's home screen at a made-up café, in gold: on now until 1pm, who is working too, and the next shifts."
+        }
+      ],
+      "note": "These businesses and people are made up. The screens are the real app."
+    },
+    "day": {
+      "label": "More than the schedule",
+      "title_a": "The rest of the day,",
+      "title_b": "handled too.",
+      "lead": "The schedule already knows who works, when and what it costs. So the app can help with everything around it.",
+      "tiles": [
+        {
+          "k": "Watch Saturday",
+          "title": "See the day before it happens.",
+          "body": "Give it a rough number of customers and press play. Watch the line grow, add one more person, and see how much shorter it gets. It's an estimate, from your own guess.",
+          "alt": "Watch Saturday at a made-up gift shop: at 4:20 PM two people are working and ten customers are waiting.",
+          "alt2": "The same Saturday with one more person: four customers are waiting, and the longest wait goes from about 38 minutes to 16.",
+          "cap": "As planned",
+          "cap2": "With one more person"
+        },
+        {
+          "k": "Big orders",
+          "title": "One line in, a price out.",
+          "body": "Type “6 move-out cleanings, Friday 9 am” or “40 sandwiches, Friday noon”. You check it, and get the total, a message for the customer and the extra people it takes.",
+          "alt": "A big order at a made-up cleaning company: six move-out cleanings for $1,500, with a message ready to send to the customer."
+        },
+        {
+          "k": "Closed today",
+          "title": "Snow day? One button.",
+          "body": "It tells everyone who was working, takes their shifts off the schedule, and gets a door sign and a post ready in English and Spanish. Open after all? One more button puts it back.",
+          "alt": "Closed today at a made-up hair studio, before pressing the button: what it will do, from telling the four people working to getting a door sign ready.",
+          "alt2": "The door sign it made: Closed for snow, in English and Spanish.",
+          "cap": "Before you press it",
+          "cap2": "Your door sign"
+        },
+        {
+          "k": "It broke",
+          "title": "A sticker on anything that breaks.",
+          "body": "A van, a salon chair, an oven, a register. Your team scans it to say what's wrong, and sees what to try first and who to call. You see what repairs have cost.",
+          "alt": "The page a sticker opens, for a van that won't start: since when, what to try first, and who to call."
+        }
+      ],
+      "also": "Also in the app",
+      "items": [
+        {
+          "k": "Every Thursday",
+          "title": "Next week, already made",
+          "body": "A draft of next week's schedule is waiting for you. Check it, change it, publish it."
+        },
+        {
+          "k": "Every afternoon",
+          "title": "Tomorrow, sorted",
+          "body": "Tomorrow's weather, events nearby and what to get ready, on one page."
+        },
+        {
+          "k": "When someone quits",
+          "title": "Someone is leaving",
+          "body": "Pick their last day. You see every shift they leave empty and who could take each one."
+        },
+        {
+          "k": "At closing",
+          "title": "Count the drawer",
+          "body": "Type in the cash, and it says whether it's all there. It works with any register, or none."
+        },
+        {
+          "k": "On your way around",
+          "title": "Walk the shop",
+          "body": "Say what you see, and it's sorted into orders, jobs and messages. Nothing is sent until you've checked it."
+        },
+        {
+          "k": "Stock day",
+          "title": "Point and count",
+          "body": "A photo of a shelf starts the count for you. You check every number before it's saved."
+        }
+      ],
+      "end": "Don't need one of these? An admin can turn it off in Settings."
     }
   },
   "langbar": {
@@ -557,7 +662,7 @@
         "label": "About us",
         "title_a": "Built at a restaurant,",
         "title_b": "for small teams.",
-        "lead": "Rotaserie is scheduling made by someone who grew up working the floor, for the manager who makes next week's schedule on a phone between rushes at a restaurant, café, shop, salon or studio.",
+        "lead": "Rotaserie is scheduling made by someone who grew up working the floor, for the manager who makes next week's schedule on a phone between customers at a shop, salon, studio, café or restaurant.",
         "founder_label": "Meet the founder",
         "founder_title": "Why I built Rotaserie.",
         "founder_alt": "The founder with three members of the Spiro's kitchen team",
@@ -599,7 +704,7 @@
     },
     "facts": {
       "title": "Rotaserie: the facts",
-      "description": "What Rotaserie does and doesn't do, in plain words: scheduling for independent restaurants and cafés, in English and Spanish, built in Shoreline, Washington.",
+      "description": "What Rotaserie does and doesn't do, in plain words: scheduling for small businesses, in English and Spanish, built in Shoreline, Washington.",
       "og_title": "Rotaserie: the facts",
       "og_description": "What Rotaserie does and doesn't do, in plain words."
     },
