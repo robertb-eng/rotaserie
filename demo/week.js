@@ -22,9 +22,9 @@
       moved: 'Moved to {name}, {day}.', added: 'Added: {name}, {day} {a}–{b}.', removed: 'Removed: {name}, {day} {a}–{b}.', kept: 'Kept.',
       total: '{n} shifts · {h} hours', and: 'and',
       hello: 'Good afternoon, {name}', next: 'My next shift', inn: 'in {d}d {h}h', inh: 'in {h}h', none: 'No shifts this week',
-      at: 'Harbor Street Bistro', withp: 'With {names}', alone: 'First one in', swap: 'Request swap', give: 'Give away',
+      at: 'Harbor Street Gifts', withp: 'With {names}', alone: 'First one in', swap: 'Trade', give: 'Give away',
       week: 'This week', offday: 'off', of: '{h} of 40 hours', open1: '1 open shift you could pick up', openN: '{n} open shifts you could pick up',
-      open0: 'No open shifts for you this week', home: 'Home', sched: 'Schedule', shifts: 'Shifts', me: 'Me', forb: 'for Harbor Street Bistro',
+      open0: 'No open shifts for you this week', home: 'Home', sched: 'Schedule', shifts: 'Shifts', me: 'Me', forb: 'for Harbor Street Gifts',
       am: 'am', pm: 'pm'
     },
     es: {
@@ -41,9 +41,9 @@
       moved: 'Movido a {name}, {day}.', added: 'Agregado: {name}, {day} {a}–{b}.', removed: 'Quitado: {name}, {day} {a}–{b}.', kept: 'Se dejó así.',
       total: '{n} turnos · {h} horas', and: 'y',
       hello: 'Buenas tardes, {name}', next: 'Mi próximo turno', inn: 'en {d}d {h}h', inh: 'en {h}h', none: 'Sin turnos esta semana',
-      at: 'Harbor Street Bistro', withp: 'Con {names}', alone: 'Llegas primero', swap: 'Pedir cambio', give: 'Dejar turno',
+      at: 'Harbor Street Gifts', withp: 'Con {names}', alone: 'Llegas primero', swap: 'Intercambiar', give: 'Dejar turno',
       week: 'Esta semana', offday: 'libre', of: '{h} de 40 horas', open1: '1 turno abierto que podrías tomar', openN: '{n} turnos abiertos que podrías tomar',
-      open0: 'Sin turnos abiertos para ti esta semana', home: 'Inicio', sched: 'Horario', shifts: 'Turnos', me: 'Mi cuenta', forb: 'para Harbor Street Bistro',
+      open0: 'Sin turnos abiertos para ti esta semana', home: 'Inicio', sched: 'Horario', shifts: 'Turnos', me: 'Mi cuenta', forb: 'para Harbor Street Gifts',
       am: 'am', pm: 'pm'
     }
   };
@@ -155,7 +155,7 @@
   var grid = $('[data-week-grid]'), bar = $('[data-week-bar]'), warn = $('[data-week-warn]'), total = $('[data-week-total]'), live = $('[data-week-live]');
   var phone = $('[data-week-phone]'), who = $('[data-week-who]'), views = box.querySelectorAll('[data-week-view]'), panes = box.querySelectorAll('[data-week-pane]');
   var sel = null, adding = null, free = [], before = null, flagged = null, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var USUAL = [['11:00', '17:00'], ['16:00', '22:00'], ['17:00', '23:00']];
+  var USUAL = [['09:00', '15:00'], ['14:00', '20:00'], ['15:00', '21:00']];
 
   function week() { return ST.shifts; }
   function say(t) { live.textContent = ''; setTimeout(function () { live.textContent = t; }, 30); }

@@ -25,12 +25,12 @@ if (process.env.ROTASERIE_APP) {
 
 // 2
 const LINES = [
-  'maya wed 5-11', 'lena m-th 10-4', 'priya wensday 445-8 pls', 'tom mon-fri from 11', 'diego miércoles a viernes 9 a 5 mesero',
-  'sam fri sat 4p-10p', 'maya torres thursday 11am to 5pm', 'LENA FRI 10-4 COOK', 'tom sat sun 5-11 cook', 'diego lunes 4 a 10',
-  'priya martes y jueves 11 a 5', 'sam sab 4-10 ayudante', 'lena viernes 10 a 4 cocinera', 'maya mie 5-11', 'tom vie 5p-11p',
-  'maya & diego fri 5-10', 'lena th 9-5 cook, tom f 5-11', 'sam tues 430-9', 'priya weds 11-3', 'diego thurs 9a-1p',
-  'maya wed 5-11\nlena m-th 10-4', 'maya wed 5-11\nmaya wed 5-11', 'sam fri', 'maya 5-11', 'zzz blah', 'zzz fri 5-9',
-  'sam off tue', 'tom tomorrow 5-9', '2 servers sat 5-10', 'everyone sat 9-5', 'maya mon 1p-5p', 'hello', '   ', '<b>maya</b> wed 5-11',
+  'maya wed 1-7', 'lena m-th 9-3', 'priya wensday 445-8 pls', 'tom mon-fri from 11', 'diego miércoles a viernes 9 a 5 vendedor',
+  'sam fri sat 2p-8p', 'maya torres thursday 9am to 3pm', 'LENA FRI 9-3 STOCK', 'tom sat sun 1-7 stock', 'diego lunes 2 a 8',
+  'priya martes y jueves 9 a 3', 'sam sab 2-8 caja', 'lena viernes 9 a 3 inventario', 'maya mie 1-7', 'tom vie 3p-9p',
+  'maya & diego fri 1-6', 'lena th 9-5 stock, tom f 1-7', 'sam tues 430-9', 'priya weds 11-3', 'diego thurs 9a-1p',
+  'maya wed 1-7\nlena m-th 9-3', 'maya wed 1-7\nmaya wed 1-7', 'sam fri', 'maya 1-7', 'zzz blah', 'zzz fri 5-9',
+  'sam off tue', 'tom tomorrow 5-9', '2 cashiers sat 5-10', 'everyone sat 9-5', 'maya mon 1p-5p', 'hello', '   ', '<b>maya</b> wed 1-7',
 ];
 const brief = (text) => {
   const r = R.read(text, ST.fresh());
@@ -42,7 +42,7 @@ const expFile = path.join(__dirname, 'ttb.expected.json');
 if (process.argv.includes('--update')) { fs.writeFileSync(expFile, JSON.stringify(got, null, 1) + '\n'); console.log('wrote', path.relative(ROOT, expFile)); }
 const exp = JSON.parse(fs.readFileSync(expFile, 'utf8'));
 LINES.forEach((l) => ok('reads as recorded: ' + JSON.stringify(l), JSON.stringify(got[l]) === JSON.stringify(exp[l]), got[l]));
-ok('the same words always give the same shifts', JSON.stringify(brief('lena m-th 10-4')) === JSON.stringify(brief('lena m-th 10-4')));
+ok('the same words always give the same shifts', JSON.stringify(brief('lena m-th 9-3')) === JSON.stringify(brief('lena m-th 9-3')));
 
 // 3 and 4
 const site = JSON.parse(fs.readFileSync(path.join(ROOT, '_src', 'site.json'), 'utf8'));

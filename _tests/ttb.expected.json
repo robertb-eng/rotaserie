@@ -1,18 +1,18 @@
 {
- "maya wed 5-11": {
+ "maya wed 1-7": {
   "n": 1,
   "rows": [
-   "Maya Torres|Wed|17:00-23:00|server"
+   "Maya Torres|Wed|13:00-19:00|sales"
   ],
   "waiting": 0,
   "clash": 0,
   "other": false,
   "asks": []
  },
- "lena m-th 10-4": {
+ "lena m-th 9-3": {
   "n": 4,
   "rows": [
-   "Lena Park|Mon,Tue,Wed,Thu|10:00-16:00|cook"
+   "Lena Park|Mon,Tue,Wed,Thu|09:00-15:00|stock"
   ],
   "waiting": 0,
   "clash": 0,
@@ -22,7 +22,7 @@
  "priya wensday 445-8 pls": {
   "n": 1,
   "rows": [
-   "Priya Nair|Wed|16:45-20:00|busser"
+   "Priya Nair|Wed|16:45-20:00|cashier"
   ],
   "waiting": 0,
   "clash": 0,
@@ -39,17 +39,17 @@
    "until:Until 3p,Until 5p,Until 7p"
   ]
  },
- "diego miércoles a viernes 9 a 5 mesero": {
+ "diego miércoles a viernes 9 a 5 vendedor": {
   "n": 3,
   "rows": [
-   "Diego Ruiz|Wed,Thu,Fri|09:00-17:00|server"
+   "Diego Ruiz|Wed,Thu,Fri|09:00-17:00|sales"
   ],
   "waiting": 0,
   "clash": 0,
   "other": false,
   "asks": []
  },
- "sam fri sat 4p-10p": {
+ "sam fri sat 2p-8p": {
   "n": 0,
   "rows": [],
   "waiting": 0,
@@ -57,7 +57,7 @@
   "other": false,
   "asks": []
  },
- "maya torres thursday 11am to 5pm": {
+ "maya torres thursday 9am to 3pm": {
   "n": 0,
   "rows": [],
   "waiting": 0,
@@ -65,7 +65,7 @@
   "other": false,
   "asks": []
  },
- "LENA FRI 10-4 COOK": {
+ "LENA FRI 9-3 STOCK": {
   "n": 0,
   "rows": [],
   "waiting": 0,
@@ -73,7 +73,7 @@
   "other": false,
   "asks": []
  },
- "tom sat sun 5-11 cook": {
+ "tom sat sun 1-7 stock": {
   "n": 0,
   "rows": [],
   "waiting": 0,
@@ -81,7 +81,7 @@
   "other": false,
   "asks": []
  },
- "diego lunes 4 a 10": {
+ "diego lunes 2 a 8": {
   "n": 0,
   "rows": [],
   "waiting": 0,
@@ -89,7 +89,7 @@
   "other": false,
   "asks": []
  },
- "priya martes y jueves 11 a 5": {
+ "priya martes y jueves 9 a 3": {
   "n": 0,
   "rows": [],
   "waiting": 0,
@@ -97,7 +97,7 @@
   "other": false,
   "asks": []
  },
- "sam sab 4-10 ayudante": {
+ "sam sab 2-8 caja": {
   "n": 0,
   "rows": [],
   "waiting": 0,
@@ -105,7 +105,7 @@
   "other": false,
   "asks": []
  },
- "lena viernes 10 a 4 cocinera": {
+ "lena viernes 9 a 3 inventario": {
   "n": 0,
   "rows": [],
   "waiting": 0,
@@ -113,49 +113,52 @@
   "other": false,
   "asks": []
  },
- "maya mie 5-11": {
+ "maya mie 1-7": {
   "n": 1,
   "rows": [
-   "Maya Torres|Wed|17:00-23:00|server"
+   "Maya Torres|Wed|13:00-19:00|sales"
   ],
   "waiting": 0,
   "clash": 0,
   "other": false,
   "asks": []
  },
- "tom vie 5p-11p": {
-  "n": 0,
-  "rows": [],
+ "tom vie 3p-9p": {
+  "n": 1,
+  "rows": [
+   "Tom Becker|Fri|15:00-21:00|stock"
+  ],
   "waiting": 0,
-  "clash": 1,
+  "clash": 0,
   "other": false,
   "asks": []
  },
- "maya & diego fri 5-10": {
+ "maya & diego fri 1-6": {
   "n": 2,
   "rows": [
-   "Maya Torres|Fri|17:00-22:00|server",
-   "Diego Ruiz|Fri|17:00-22:00|server"
+   "Maya Torres|Fri|13:00-18:00|sales",
+   "Diego Ruiz|Fri|13:00-18:00|sales"
   ],
   "waiting": 0,
   "clash": 0,
   "other": false,
   "asks": []
  },
- "lena th 9-5 cook, tom f 5-11": {
-  "n": 1,
+ "lena th 9-5 stock, tom f 1-7": {
+  "n": 2,
   "rows": [
-   "Lena Park|Thu|09:00-17:00|cook"
+   "Lena Park|Thu|09:00-17:00|stock",
+   "Tom Becker|Fri|13:00-19:00|stock"
   ],
   "waiting": 0,
-  "clash": 1,
+  "clash": 0,
   "other": false,
   "asks": []
  },
  "sam tues 430-9": {
   "n": 1,
   "rows": [
-   "Sam Okafor|Tue|16:30-21:00|busser"
+   "Sam Okafor|Tue|16:30-21:00|cashier"
   ],
   "waiting": 0,
   "clash": 0,
@@ -165,7 +168,7 @@
  "priya weds 11-3": {
   "n": 1,
   "rows": [
-   "Priya Nair|Wed|11:00-15:00|busser"
+   "Priya Nair|Wed|11:00-15:00|cashier"
   ],
   "waiting": 0,
   "clash": 0,
@@ -175,28 +178,28 @@
  "diego thurs 9a-1p": {
   "n": 1,
   "rows": [
-   "Diego Ruiz|Thu|09:00-13:00|server"
+   "Diego Ruiz|Thu|09:00-13:00|sales"
   ],
   "waiting": 0,
   "clash": 0,
   "other": false,
   "asks": []
  },
- "maya wed 5-11\nlena m-th 10-4": {
+ "maya wed 1-7\nlena m-th 9-3": {
   "n": 5,
   "rows": [
-   "Maya Torres|Wed|17:00-23:00|server",
-   "Lena Park|Mon,Tue,Wed,Thu|10:00-16:00|cook"
+   "Maya Torres|Wed|13:00-19:00|sales",
+   "Lena Park|Mon,Tue,Wed,Thu|09:00-15:00|stock"
   ],
   "waiting": 0,
   "clash": 0,
   "other": false,
   "asks": []
  },
- "maya wed 5-11\nmaya wed 5-11": {
+ "maya wed 1-7\nmaya wed 1-7": {
   "n": 1,
   "rows": [
-   "Maya Torres|Wed|17:00-23:00|server"
+   "Maya Torres|Wed|13:00-19:00|sales"
   ],
   "waiting": 0,
   "clash": 0,
@@ -213,7 +216,7 @@
    "times:"
   ]
  },
- "maya 5-11": {
+ "maya 1-7": {
   "n": 0,
   "rows": [],
   "waiting": 1,
@@ -261,7 +264,7 @@
    "later:"
   ]
  },
- "2 servers sat 5-10": {
+ "2 cashiers sat 5-10": {
   "n": 0,
   "rows": [],
   "waiting": 0,
@@ -308,7 +311,7 @@
   "other": false,
   "asks": []
  },
- "<b>maya</b> wed 5-11": {
+ "<b>maya</b> wed 1-7": {
   "n": 0,
   "rows": [],
   "waiting": 1,

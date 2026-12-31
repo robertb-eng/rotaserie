@@ -65,14 +65,14 @@
       "pane_title": "Escribir turnos",
       "pane_label": "Pruébalo · no se guarda nada",
       "box_label": "Turnos para agregar, como los escribirías en un mensaje",
-      "example": "maya mié 5-11\nlena lun a jue 10 a 4",
+      "example": "maya mié 1-7\nlena lun a jue 9 a 3",
       "chips_label": "Prueba uno",
       "chips": [
-        "maya mié 5-11",
-        "lena lun a jue 10 a 4",
+        "maya mié 1-7",
+        "lena lun a jue 9 a 3",
         "priya miercoles 445-8 porfa",
         "tom lun a vie desde 11",
-        "diego wed-fri 9-5 server"
+        "diego wed-fri 9-5 sales"
       ],
       "reset": "Reiniciar",
       "week_label": "Una semana de ejemplo",
@@ -108,14 +108,14 @@
           "title": "Escríbelo como un mensaje.",
           "body": "Una línea por persona.",
           "examples": [
-            "maya mié 5-11"
+            "maya mié 1-7"
           ]
         },
         {
           "title": "Tú revisas antes de que se guarde nada.",
           "body": "Te muestra lo que entendió y lo que supuso.",
           "examples": [
-            "lena lun a jue 10 a 4"
+            "lena lun a jue 9 a 3"
           ]
         },
         {
@@ -130,14 +130,14 @@
           "body": "",
           "examples": [
             "priya miercoles 445-8 porfa",
-            "diego wed-fri 9-5 server"
+            "diego wed-fri 9-5 sales"
           ]
         }
       ],
       "try": "Probar esta línea",
       "no_ai_title": "Ninguna IA arma tu horario.",
       "no_ai": "Escribir turnos sigue reglas fijas, así que las mismas palabras siempre dan los mismos turnos.",
-      "other": "¿No quieres escribir? Arrastra los turnos en la semana, copia la semana pasada o usa un horario fijo.",
+      "other": "¿No quieres escribir? Arrastra los turnos en la semana, copia la semana pasada o usa turnos habituales que se llenan solos.",
       "shot_alt": "El creador de horarios de Rotaserie con Escribir turnos abierto: tres líneas escritas, lo que entendió y una tarjeta por persona, listo para agregar 9 turnos.",
       "shot_cap": "El Creador real, con Escribir turnos abierto",
       "phone_alt": "Escribir turnos en un teléfono: tres líneas escritas y los turnos que Rotaserie entendió."
@@ -202,9 +202,9 @@
         },
         {
           "k": "Cada semana",
-          "title": "Horarios fijos.",
+          "title": "Turnos habituales.",
           "body": "Los turnos que alguien trabaja cada semana se llenan solos.",
-          "alt": "El horario fijo de Maya: los turnos que trabaja cada semana."
+          "alt": "Los turnos habituales de Maya: de lunes a jueves, de 9 a 3, cada semana."
         },
         {
           "k": "Horas y pago",
@@ -220,8 +220,8 @@
       "lead": "Cuatro pasos, como lo hace la app.",
       "steps": [
         {
-          "k": "Pedir cambio",
-          "body": "En su turno, tocan Pedir cambio."
+          "k": "Empiezan el cambio",
+          "body": "En su turno, tocan Intercambiar."
         },
         {
           "k": "Pedírselo a un compañero",
@@ -455,7 +455,7 @@
       "items": [
         {
           "q": "¿Tengo que escribir el horario?",
-          "a": "No. Escribir es la forma más rápida, pero también puedes arrastrar turnos en la semana, tocar tus horarios de turno habituales, copiar la semana pasada o usar un horario fijo que se llena solo. También puedes pegar una semana desde Excel o Google Sheets."
+          "a": "No. Escribir es la forma más rápida, pero también puedes arrastrar turnos en la semana, tocar tus horarios de turno habituales, copiar la semana pasada o usar turnos habituales que se llenan solos. También puedes pegar una semana desde Excel o Google Sheets."
         },
         {
           "q": "¿Una IA hace mi horario?",
@@ -525,7 +525,7 @@
       "note": "Una semana simplificada. El Creador real hace más.",
       "whose": "El teléfono de",
       "phone_note": "Su teléfono muestra la misma semana. Agrega o mueve un turno y aquí también cambia.",
-      "week_label": "Harbor Street Bistro · 16 – 22 nov"
+      "week_label": "Harbor Street Gifts · 16 – 22 nov"
     },
     "storefront": {
       "label": "Rotaserie Storefront",

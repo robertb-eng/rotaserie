@@ -65,14 +65,14 @@
       "pane_title": "Type to Build",
       "pane_label": "Try it · nothing is saved",
       "box_label": "Shifts to add, as you'd text them",
-      "example": "maya wed 5-11\nlena m-th 10-4",
+      "example": "maya wed 1-7\nlena m-th 9-3",
       "chips_label": "Try one",
       "chips": [
-        "maya wed 5-11",
-        "lena m-th 10-4",
+        "maya wed 1-7",
+        "lena m-th 9-3",
         "priya wensday 445-8 pls",
         "tom mon-fri from 11",
-        "diego miércoles a viernes 9 a 5 mesero"
+        "diego miércoles a viernes 9 a 5 vendedor"
       ],
       "reset": "Reset",
       "week_label": "A sample week",
@@ -108,14 +108,14 @@
           "title": "Type it like a text.",
           "body": "One line per person.",
           "examples": [
-            "maya wed 5-11"
+            "maya wed 1-7"
           ]
         },
         {
           "title": "You check before anything is saved.",
           "body": "It shows what it read and what it assumed.",
           "examples": [
-            "lena m-th 10-4"
+            "lena m-th 9-3"
           ]
         },
         {
@@ -130,14 +130,14 @@
           "body": "",
           "examples": [
             "priya wensday 445-8 pls",
-            "diego miércoles a viernes 9 a 5 mesero"
+            "diego miércoles a viernes 9 a 5 vendedor"
           ]
         }
       ],
       "try": "Try this line",
       "no_ai_title": "No AI builds your schedule.",
       "no_ai": "Type to Build follows fixed rules, so the same words always give the same shifts.",
-      "other": "Don't want to type? Drag shifts on the week, copy last week, or keep a consistent schedule.",
+      "other": "Don't want to type? Drag shifts on the week, copy last week, or keep regular shifts that fill themselves in.",
       "shot_alt": "The Rotaserie schedule builder with Type to Build open: three typed lines, what it read, and a card for each person, ready to add 9 shifts.",
       "shot_cap": "The real Builder, with Type to Build open",
       "phone_alt": "Type to Build on a phone: three typed lines and the shifts Rotaserie read from them."
@@ -202,9 +202,9 @@
         },
         {
           "k": "Every week",
-          "title": "Consistent schedules.",
+          "title": "Regular shifts.",
           "body": "Shifts someone works every week fill themselves in.",
-          "alt": "Maya's consistent schedule: the shifts she works every week."
+          "alt": "Maya's regular shifts: Monday to Thursday, 9 to 3, every week."
         },
         {
           "k": "Hours and pay",
@@ -220,8 +220,8 @@
       "lead": "Four steps, as the app does it.",
       "steps": [
         {
-          "k": "Request swap",
-          "body": "On their shift, they tap Request swap."
+          "k": "Start a swap",
+          "body": "On their shift, they tap Trade."
         },
         {
           "k": "Ask a coworker",
@@ -455,7 +455,7 @@
       "items": [
         {
           "q": "Do I have to type the schedule?",
-          "a": "No. Typing is the fastest way, but you can also drag shifts on the week, tap your usual shift times, copy last week, or keep a consistent schedule that fills itself in. You can also paste a week from Excel or Google Sheets."
+          "a": "No. Typing is the fastest way, but you can also drag shifts on the week, tap your usual shift times, copy last week, or keep regular shifts that fill themselves in. You can also paste a week from Excel or Google Sheets."
         },
         {
           "q": "Does AI make my schedule?",
@@ -525,7 +525,7 @@
       "note": "A simplified week. The real Builder does more.",
       "whose": "Whose phone",
       "phone_note": "Their phone shows the same week. Add or move a shift and it changes here too.",
-      "week_label": "Harbor Street Bistro · Nov 16 – 22"
+      "week_label": "Harbor Street Gifts · Nov 16 – 22"
     },
     "storefront": {
       "label": "Rotaserie Storefront",

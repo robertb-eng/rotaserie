@@ -1,4 +1,4 @@
-/* The swap, both sides: the app's four steps as a walkthrough a visitor taps through. Request swap, ask a coworker,
+/* The swap, both sides: the app's four steps as a walkthrough a visitor taps through. Trade, ask a coworker,
    they accept, the manager approves. The screens are drawn here with the app's own labels (its Trade page, the
    coworker's home page, the manager's Requests page); the people and shifts are made up. Nothing is stored or sent. */
 (function (root) {
@@ -7,13 +7,13 @@
   var W = {
     en: {
       who: ['Maya\'s phone', 'Maya\'s phone', 'Diego\'s phone', 'Your phone', 'Done'],
-      forb: 'for Harbor Street Bistro', hello: 'Good afternoon, {name}', next: 'My next shift', inn: 'in 5d 1h',
-      mine: 'Thursday, November 19 · 11am–5pm', role: 'Server', at: 'Harbor Street Bistro', withp: 'With Priya and Sam',
-      swap: 'Request swap', give: 'Give away', trade: 'Trade your shift', yougive: 'You give:', a: 'Thu, Nov 19 · 11am', b: 'Sat, Nov 21 · 4pm', b2: 'Sun, Nov 22 · 4pm',
-      pick: 'Pick the shift you\'d like in return. The other person accepts, then a manager approves.', ask: 'Ask Diego',
+      forb: 'for Harbor Street Gifts', hello: 'Good afternoon, {name}', next: 'My next shift', inn: 'in 5d 17h',
+      mine: 'Thursday, November 19 · 9am–3pm', role: 'Sales', at: 'Harbor Street Gifts', withp: 'With Priya and Sam',
+      swap: 'Trade', give: 'Give away', trade: 'Trade your shift', yougive: 'You give:', a: 'Thu, Nov 19 · 9am', b: 'Sat, Nov 21 · 2pm', b2: 'Sun, Nov 22 · 2pm',
+      pick: 'Pick the shift you want. They say yes first, then a manager approves.', ask: 'Ask them',
       sent: 'Trade request sent to Diego.', reqs: 'Trade requests for you', wants: 'wants to trade:', youget: 'You get:', theyget: 'They get:',
       accept: 'Accept', decline: 'Decline', accepted: 'Trade accepted. A manager will approve it and you\'ll both get an email.',
-      requests: 'Requests', kind: 'Trade', takes: '{name} takes', along: 'Thu, Nov 19 · 11am–5pm', blong: 'Sat, Nov 21 · 4pm–10pm', b2long: 'Sun, Nov 22 · 4pm–9pm',
+      requests: 'Requests', kind: 'Trade', takes: '{name} takes', along: 'Thu, Nov 19 · 9am–3pm', blong: 'Sat, Nov 21 · 2pm–8pm', b2long: 'Sun, Nov 22 · 2pm–7pm',
       valid: 'Valid: no double booking, overtime or time off', approve: 'Approve', declinem: 'Decline...',
       done: 'Shift trade approved', now: '{name} now works {gets} instead of {gives}.', both: 'Both people get an email.',
       declined: 'Trade declined.', declined2: 'Maya still has her shift. Nothing changed on the schedule.',
@@ -22,13 +22,13 @@
     },
     es: {
       who: ['El teléfono de Maya', 'El teléfono de Maya', 'El teléfono de Diego', 'Tu teléfono', 'Listo'],
-      forb: 'para Harbor Street Bistro', hello: 'Buenas tardes, {name}', next: 'Mi próximo turno', inn: 'en 5d 1h',
-      mine: 'jueves, 19 de noviembre · 11am–5pm', role: 'Mesero', at: 'Harbor Street Bistro', withp: 'Con Priya y Sam',
-      swap: 'Pedir cambio', give: 'Dejar turno', trade: 'Cambia tu turno', yougive: 'Das:', a: 'jue, 19 nov · 11am', b: 'sáb, 21 nov · 4pm', b2: 'dom, 22 nov · 4pm',
-      pick: 'Elige el turno que quieres a cambio. La otra persona acepta y luego un gerente lo aprueba.', ask: 'Pedir a Diego',
+      forb: 'para Harbor Street Gifts', hello: 'Buenas tardes, {name}', next: 'Mi próximo turno', inn: 'en 5d 17h',
+      mine: 'jueves, 19 de noviembre · 9am–3pm', role: 'Vendedor', at: 'Harbor Street Gifts', withp: 'Con Priya y Sam',
+      swap: 'Intercambiar', give: 'Dejar turno', trade: 'Cambia tu turno', yougive: 'Das:', a: 'jue, 19 nov · 9am', b: 'sáb, 21 nov · 2pm', b2: 'dom, 22 nov · 2pm',
+      pick: 'Elige el turno que quieres. Primero acepta la otra persona y luego aprueba un gerente.', ask: 'Pedírselo',
       sent: 'Solicitud de cambio enviada a Diego.', reqs: 'Solicitudes de cambio para ti', wants: 'quiere cambiar:', youget: 'Recibes:', theyget: 'Recibe:',
       accept: 'Aceptar', decline: 'Rechazar', accepted: 'Cambio aceptado. Un gerente lo aprobará y a los dos les llegará un correo.',
-      requests: 'Solicitudes', kind: 'Cambio', takes: '{name} toma', along: 'jue, 19 nov · 11am–5pm', blong: 'sáb, 21 nov · 4pm–10pm', b2long: 'dom, 22 nov · 4pm–9pm',
+      requests: 'Solicitudes', kind: 'Cambio', takes: '{name} toma', along: 'jue, 19 nov · 9am–3pm', blong: 'sáb, 21 nov · 2pm–8pm', b2long: 'dom, 22 nov · 2pm–7pm',
       valid: 'Válido: sin doble turno, tiempo extra ni días libres', approve: 'Aprobar', declinem: 'Rechazar...',
       done: 'Cambio de turno aprobado', now: '{name} ahora trabaja el {gets} en lugar del {gives}.', both: 'A las dos personas les llega un correo.',
       declined: 'Cambio rechazado.', declined2: 'Maya conserva su turno. No cambió nada en el horario.',
