@@ -50,7 +50,7 @@ WHAT'S HERE
   fonts/        the app's fonts (Atkinson Hyperlegible Next and Mono), self-hosted. Licenses in fonts/OFL.txt
                 and Fraunces (fraunces.woff2, the Storefront page's headings; licence in fonts/OFL-Fraunces.txt)
   img/storefront/  the Storefront page's pictures: what each is and which are stand-ins, in its README.txt
-  img/app/      real screenshots of the app with the made-up "Harbor Street Bistro" demo:
+  img/app/      real screenshots of the app with made-up businesses (a gift shop, a salon, a cleaning crew, a café):
                 <screen>-<en|es>-<light|dark>-<pixel width>.webp and .avif
   img/film/     the film, its posters, captions (WebVTT) and chapter times
   robots.txt, sitemap.xml, llms.txt   for search engines and assistants (sitemap.xml is written by the build)
