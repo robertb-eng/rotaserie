@@ -71,9 +71,20 @@ correction a manager makes (with who made it and why). Admins can turn these int
 collect Social Security numbers, home addresses or bank details for payroll.</li>
 <li><b>Checklists and handover notes:</b> if a business uses them, who ticked each item and when, and the short notes
 staff leave for the next shift. Both are deleted after 90 days.</li>
+<li><b>Walk the shop and jobs:</b> if a manager uses it, what they said, sorted, waits up to 2 days for them to check it. A job keeps its words, who it
+is for, who gave it and who did it and when; it is deleted 14 days after it's done, or about 90 days after its day if nobody does it, or sooner
+when a manager removes it.</li>
+<li><b>Big orders:</b> if a manager writes one down (a catering, a cleaning), what they type: what was ordered, its day and price, and the
+customer's name if they add it. Only that business's managers see it, and it's deleted about 13 months after the order's day, or sooner if they delete it.</li>
 <li><b>Pages a business makes itself:</b> if a manager makes one (a fridge log, a waste list), what staff fill in on it, with who
 did it and when, and a photo if the page asks for one (never from someone under 18). The business's managers see all of it; staff who
 work that day see that day's. Photos are deleted after 12 months and the rest after 2 years, or sooner when a manager removes it.</li>
+<li><b>Counting the cash drawer:</b> if a business uses it, the amounts typed in at closing, who counted and when, and a short note if someone
+writes one. The business's managers see all of it; the people working that day see who counted and when. Deleted after about 3 years, or sooner when an Admin
+removes a count.</li>
+<li><b>Equipment and repairs:</b> if a business uses It broke, what staff write when something breaks, with who wrote it and when, a photo if
+they add one (never from someone under 18), who the business calls for repairs, and what was done and what it cost. Everyone on the team sees the reports; managers
+see the costs. Photos are deleted after 12 months, the rest when a manager removes it.</li>
 <li><b>Kudos and the monthly pulse check:</b> thank-you notes staff send each other (deleted after 90 days; anyone can report a note, which hides it until a
 manager restores or removes it, and who reported it isn't kept), and
 answers to "How was work this month?", stored without who gave them (only a one-way code that stops answering twice,
@@ -109,7 +120,8 @@ written the same way; with a statement, the vendors' names), and nothing is save
 be chosen in place of photos: it goes to Anthropic whole, first to be measured and then to be read. Staff under 18 type papers in: they can't
 send photos or PDFs. We keep a smaller copy of those photos, and a PDF as it came, for 365
 days, so the paper can be looked at again; those nobody finishes checking are deleted after 14 days, and
-deleting an entry deletes its photos. A photo of a delivery slip is sent once to Anthropic the same way, with the names, codes and units on the
+deleting an entry deletes its photos. A photo of a shelf, taken to count the stock on it, is sent once to Anthropic the same way, with the names of
+the business's products and what each is counted in (never its prices), and isn't kept; we ask people to keep others out of the picture. A photo of a delivery slip is sent once to Anthropic the same way, with the names, codes and units on the
 invoice it belongs to (never its prices), and isn't kept. Papers
 like these can show other people's details, so we ask people to cover card and account numbers before taking the photo, and
 we don't ask for those numbers or write them down; one left uncovered stays on the photo we keep until that photo is
@@ -151,6 +163,9 @@ The hours and wages for it come from the business's own records, are never sent 
 <li><b>A business's web page:</b> if an Admin puts it online, anyone can see the business's name, logo, hours, days closed, address,
 phone number, links and news. It never shows the team, their shifts or pay. Visitors don't sign in, and the page sets no cookies.
 If someone reports a page, we get what they write, and their email if they give it, to look into it.</li>
+<li><b>The Walk-in Café:</b> anyone can look around in a made-up café without signing up. What a visitor types there is kept apart
+from every real business and from other visitors, is never sent to anyone, and is deleted a few hours after they stop using it. It sets the same
+few cookies as the app, to keep them in their own café. Please don't type anything private there.</li>
 <li><b>Notifications:</b> if you turn on push notifications, your browser's notification address (in the iPhone app,
 the phone's notification token from Apple).</li>
 </ul>
@@ -184,7 +199,7 @@ until that move is complete, <b>GitHub</b> does. They are scrambled before they 
 <li><b>Anthropic</b> (Claude): only if someone at the business takes a photo or chooses a PDF for Rotaserie to read, after agreeing to
 it on that page, or asks it something (below). It receives the photo once (a PDF twice: to be measured, then read). With a photo of a schedule it also receives the names of the people already
 on the team and the business's role names; with an invoice, the names of the business's vendors and products; with a vendor's statement, the vendors' names; with a delivery
-slip, what that invoice lists (never its prices); with a staff member's card, the names of the kinds of credentials the business uses; with a letter about an insurance audit, nothing else. It reads what's on the paper and sends that
+slip, what that invoice lists (never its prices); with a photo of a shelf, the names of the business's products and what each is counted in; with a staff member's card, the names of the kinds of credentials the business uses; with a letter about an insurance audit, nothing else. It reads what's on the paper, or counts what's on the shelf, and sends that
 back to us. Everything can be typed in instead, and then nothing goes to Anthropic. The other times it receives anything:
 when someone who sees the business's invoices types a question about them, after agreeing to it (the question, with the names of the
 business's vendors, products and recipes, never a price or an amount), or has it search the web for other suppliers of a product (that
@@ -198,10 +213,15 @@ and when an Admin has turned on Two languages: the words of announcements, check
 Admin includes chat, once each, to translate them for people who read the other language. Notes and chat messages are sent only if the person who
 wrote them said yes, and never if they are under 18. The team's names, links, phone numbers and email addresses it recognizes are taken out first;
 and when a manager describes a page of the business's own for it to make, after agreeing to it (that description and the business's role
-names; we don't keep the description, and what the team fills in on the page is never sent).</li>
+names; we don't keep the description, and what the team fills in on the page is never sent);
+and when a manager has what they said or typed on Walk the shop sorted, after agreeing to it (those words, with the names of people on the team
+replaced by numbers, and the names of the products the business buys; a name it doesn't recognize could still be in the words).</li>
 <li><b>Square</b>, only if an Admin connects it: Rotaserie asks Square for each day's sales total of the business's location and
 keeps those totals, the location's name and an encrypted key that can only read reports. It gets no customers, cards or items, and Square
 receives nothing about the team. Disconnecting deletes the key.</li>
+<li><b>The US Census Bureau and the National Weather Service</b>, only if an Admin types the business's address under Tomorrow, sorted: the
+address goes to the Census Bureau once to find where it is on the map, and that place goes to the Weather Service for the forecast. Neither is
+told whose it is, and neither receives anything about the team.</li>
 <li><b>Stripe</b> processes subscription payments. An Admin enters card or bank details on Stripe's own
 pages, so they go to Stripe and never to Rotaserie. We keep the business's Stripe customer number, its plan
 and whether it's paid; Stripe receives the business's name and the Admin's email.</li>
@@ -210,7 +230,7 @@ and whether it's paid; Stripe receives the business's name and the Admin's email
 receive the message itself: a browser gets an empty signal and then fetches the message from us; the iPhone app gets only
 a notice that you have an update, and you see it in Rotaserie when you open it.</li>
 <li><b>Your browser's speech feature</b> (for example Google's in Chrome, or Apple's in Safari): only if a manager taps
-Talk in Type to Build. The speech feature built into the browser or phone turns what's said into words; the browser's
+Talk in Type to Build or on Walk the shop. The speech feature built into the browser or phone turns what's said into words; the browser's
 maker handles the sound under its own terms and privacy policy, and depending on the device it may send the sound to
 that company to do this. Rotaserie never receives or keeps the sound, only the words that appear in the box, which are
 then handled like typed text.</li>
